@@ -1,9 +1,7 @@
 source 'https://rubygems.org'
-gem 'nanoc', '3.6.2'
+
+gem 'nanoc', '~> 4.13'  # includes nanoc live
 gem 'RedCloth'
-gem 'typogruby', '1.0.18'
-gem 'rainpress'
-gem 'builder', '3.2.2'
-gem 'adsf'
-gem 'cri', '2.6.1'
-gem "html_truncator", "~>0.2"
+gem 'builder'
+gem 'html_truncator'
+gem 'webrick' # needed by `nanoc live` on Ruby 3
