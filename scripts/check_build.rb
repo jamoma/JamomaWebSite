@@ -17,7 +17,8 @@ OUT = File.expand_path(ARGV[0] || File.join(ROOT, 'output'))
 def file_for(path)
   rel = CGI.unescape(path.sub(%r{\A/}, ''))
   candidates = [rel, File.join(rel, 'index.html'), File.join(rel, 'index.php')]
-  candidates.map { |c| File.join(OUT, c) }.find { |f| File.file?(f) }
+  # The case must match too: macOS and Windows find /fancybox/ when the folder is fancyBox, the web server does not.
+  candidates.map { |c| File.join(OUT, c) }.find { |f| File.file?(f) && File.realpath(f) == File.join(File.realpath(OUT), f.delete_prefix(OUT + '/')) }
 end
 
 KNOWN = File.exist?(File.join(ROOT, 'scripts', 'known_broken.txt')) ? File.readlines(File.join(ROOT, 'scripts', 'known_broken.txt'), chomp: true).reject { |l| l.empty? || l.start_with?('#') } : []
