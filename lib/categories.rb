@@ -1,6 +1,4 @@
 module Categories
-  extend Nanoc::Memoization
-
   # Collect all categories from articles
   #
   # :call-seq:
@@ -20,7 +18,6 @@ module Categories
     end
     cats.flatten.sort_by { |x| x.to_s.downcase }.compact.uniq
   end
-  memoize :all_categories
 
   # Check if a given article has a category
   #
@@ -44,7 +41,6 @@ module Categories
   def articles_with_category(category, posts=sorted_articles)
     posts.select { |article| has_category?(category, article) }
   end
-  memoize :articles_with_category
 
   # Collect all articles and return them in sub-arrays by category.
   #
@@ -61,7 +57,6 @@ module Categories
     end
     cats
   end
-  memoize :articles_by_category
 
   # Turn a collection of categories into HTML links.
   #
@@ -86,17 +81,15 @@ module Categories
   # article is added to nanoc's +@items+ array for further processing.
   def create_category_pages
     articles_by_category.each do |category, posts|
-      puts category.inspect
-      @items << Nanoc::Item.new(
+      @items.create(
           "<%= render('category', :category => '#{category}') %>",
           {
               :title => "All <span class=\"text-lowercase\">posts in the <strong>#{category}</strong> category</span>",
               :h1 => "#{category} posts",
               :menu => "blog",
-              :posts => posts
+              :post_ids => posts.map { |p| p.identifier.to_s }
           },
-          "/categories/#{category}",
-          :binary => false
+          Nanoc::Core::Identifier.new("/categories/#{category}/", type: :legacy)
       )
     end
   end

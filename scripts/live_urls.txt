@@ -37,7 +37,7 @@
 /blog/2014-03-04-swapping_inlet&outlet_order/
 /blog/2014-09-03-jamoma-0.6.0-a42/
 /blog/2016-04-07-happy-new-website/
-/categories/
+/blog/categories/
 /categories/AES/
 /categories/release/
 /categories/Asbjørn-Scaatun/

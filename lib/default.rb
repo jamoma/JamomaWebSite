@@ -25,31 +25,12 @@ def item_title(item)
   item.attributes[:title] || "(No title - man, that's odd)"
 end
 
-#############################################################
-#
-# Workaround preventing lots of hacking in order for 
-# route and compile to work properly with fancyBox filenames
-#
-#############################################################
-def copyFancyBox  
-  puts "  Copying .htaccess"
-  puts " "
-  `cp -r "content/.htaccess" "output/.htaccess"`
-  puts " "
-  
-  puts "  Copying fancyBox "
-  puts " "
-  `cp -r "preParsedContent/fancyBox" "output"`
-  puts " "
-  
-  puts "  Copying module documentation "
-  puts " "
-  `cp -r "preParsedContent/modules" "output/tutorials/modules"`
-  
-  puts "  Copying Prism "
-  puts " "
-  `cp -r "preParsedContent/prism" "output"`
-  puts " "
+# An article without created_at takes the date from its folder name
+# (/blog/2013-01-09-slug/); one without a date in its name gets 1970-01-01.
+# Without this the blog helpers and the layouts fail on the whole site.
+def fill_missing_dates
+  @items.each do |item|
+    next unless item[:kind] == 'article' && item[:created_at].nil?
+    item[:created_at] = item.identifier.to_s[%r{/(\d{4}-\d{2}-\d{2})-}, 1] || '1970-01-01'
+  end
 end
-
-copyFancyBox

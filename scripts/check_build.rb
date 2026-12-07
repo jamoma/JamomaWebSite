@@ -31,6 +31,11 @@ File.readlines(File.join(ROOT, 'scripts', 'live_urls.txt'), chomp: true).reject(
   problems << "missing: #{url}" unless file_for(url)
 end
 
+Dir.glob(File.join(ROOT, 'content', 'blog', '20*', 'index.*')).each do |f|
+  slug = File.basename(File.dirname(f))
+  problems << "post not built: #{slug}" unless File.file?(File.join(OUT, 'blog', slug, 'index.html'))
+end
+
 pages = ['/', '/blog/archive/']
 post = File.readlines(File.join(ROOT, 'scripts', 'live_urls.txt'), chomp: true).find { |u| u =~ %r{\A/blog/20} }
 pages << post if post
