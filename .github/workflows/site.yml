@@ -1,0 +1,62 @@
+# Builds the site on every pull request and push to master, and publishes it
+# (rsync over SSH to the Domeneshop web host) on push to master.
+#
+# Repository secrets needed for publishing (Settings > Secrets and variables > Actions):
+#   DEPLOY_SSH_KEY  private key whose public half is in ~/.ssh/authorized_keys on the server
+#   DEPLOY_USER     the Domeneshop FTP/SSH user name
+#   DEPLOY_PATH     the web root folder, relative to the home folder on the server
+# The host key of login.domeneshop.no is pinned in scripts/known_hosts.
+name: site
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only list what would be uploaded (master only)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+          bundler-cache: true
+
+      - name: Unit tests
+        run: bundle exec ruby -e 'Dir["test/*_test.rb"].each { |f| require File.expand_path(f) }'
+
+      - name: Compile the site
+        run: bundle exec nanoc compile
+
+      - name: Check the build
+        run: ruby scripts/check_build.rb
+
+      - name: Publish
+        if: github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        env:
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          key="$RUNNER_TEMP/deploy_key"
+          install -m 600 /dev/null "$key"
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$key"
+          export DEPLOY_KEY_FILE="$key"
+          if [ "$DRY_RUN" = "true" ]; then scripts/deploy.sh --dry-run; else scripts/deploy.sh; fi
+          rm -f "$key"
