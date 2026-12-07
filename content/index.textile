@@ -18,11 +18,11 @@ p(lead). Explore Jamoma’s powerful communication, automation, and signal proce
 
 <div class="row equal">
     <div class="col-sm-4">
-        <div class="panel panel-default">
-            <div class="panel-heading">
-                <h1 class="panel-title text-center">Jamoma for Max</h1>
+        <div class="card">
+            <div class="card-header">
+                <h1 class="card-title text-center">Jamoma for Max</h1>
             </div>
-            <div class="panel-body">
+            <div class="card-body">
                 <p class="text-center"><img src="images/max.png" width="50%" /></p>
                 <p class="text-center">Control your installations and live performances with Jamoma for Cycling'74 Max.</p>
                 <p class="text-center">
@@ -35,11 +35,11 @@ p(lead). Explore Jamoma’s powerful communication, automation, and signal proce
         </div>
     </div>
     <div class="col-sm-4">
-        <div class="panel panel-default">
-            <div class="panel-heading">
-                <h1 class="panel-title text-center">Jamoma for Pure Data</h1>
+        <div class="card">
+            <div class="card-header">
+                <h1 class="card-title text-center">Jamoma for Pure Data</h1>
             </div>
-            <div class="panel-body">
+            <div class="card-body">
                 <p class="text-center"><img src="images/pd.png" width="50%" /></p>
                 <p class="text-center">Control your embedded systems using Jamoma with the PureData environment.</p>
                 <p class="text-center">
@@ -52,11 +52,11 @@ p(lead). Explore Jamoma’s powerful communication, automation, and signal proce
         </div>
     </div>
     <div class="col-sm-4">
-        <div class="panel panel-default">
-            <div class="panel-heading">
-                <h1 class="panel-title text-center">Jamoma C++</h1>
+        <div class="card">
+            <div class="card-header">
+                <h1 class="card-title text-center">Jamoma C++</h1>
             </div>
-            <div class="panel-body">
+            <div class="card-body">
                 <p class="text-center"><img src="images/cpp.png" width="50%" /></p>
                 <p class="text-center">Extend your favourite media processing tool using the Jamoma C++ framework.</p>
                 <p class="text-center">

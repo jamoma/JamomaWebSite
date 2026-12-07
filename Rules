@@ -34,7 +34,7 @@ route '/download/JamomaMax/releases/' do
 end
 
 # Do not filter or layout css files:
-compile '/lavish/' do
+compile '/theme/' do
   # css file - don't do anything
 end
 
@@ -72,8 +72,8 @@ end
 # Style sheets
 ##############################################################################
 
-route '/css/lavish/' do
-  '/css/lavish.css'
+route '/css/theme/' do
+  '/css/theme.css'
 end
 
 route '/css/styles/' do
