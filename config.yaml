@@ -1,3 +1,6 @@
+# Nanoc 4: keep the Nanoc 3 pattern syntax used in Rules ('*' matches across slashes).
+string_pattern_type: legacy
+
 # A list of file extensions that nanoc will consider to be textual rather than
 # binary. If an item with an extension not in this list is found,  the file
 # will be considered as binary.
@@ -17,7 +20,6 @@ index_filenames: [ 'index.html' ]
 # Whether or not to generate a diff of the compiled content when compiling a
 # site. The diff will contain the differences between the compiled content
 # before and after the last site compilation.
-enable_output_diff: false
 
 prune:
   # Whether to automatically remove files not managed by nanoc from the output
@@ -37,7 +39,8 @@ data_sources:
   -
     # The type is the identifier of the data source. By default, this will be
     # `filesystem_unified`.
-    type: filesystem_unified
+    type: filesystem
+    identifier_type: legacy
     
     # This will let nanoc interpret all files as UTF-8 instead of guessing the encoding from the environment.
     encoding: utf-8
@@ -66,20 +69,3 @@ base_url: "http://www.jamoma.org"
 author_name: "Jamoma developers"
 author_uri: "http://www.jamoma.org"
 
-# Configuration for the “watch” command, which watches a site for changes and
-# recompiles if necessary.
-watcher:
-  # A list of directories to watch for changes. When editing this, make sure
-  # that the “output/” and “tmp/” directories are _not_ included in this list,
-  # because recompiling the site will cause these directories to change, which
-  # will cause the site to be recompiled, which will cause these directories
-  # to change, which will cause the site to be recompiled again, and so on.
-  dirs_to_watch: [ 'content', 'layouts', 'lib' , 'fancyBox' ]
-
-  # A list of single files to watch for changes. As mentioned above, don’t put
-  # any files from the “output/” or “tmp/” directories in here.
-  files_to_watch: [ 'config.yaml', 'Rules' ]
-
-  # When to send notifications (using Growl or notify-send).
-  notify_on_compilation_success: true
-  notify_on_compilation_failure: true

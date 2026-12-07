@@ -10,12 +10,13 @@
         <div class="row">
           <div class="col-md-12">
         
-		        <% if @item[:posts].length > 0 %>
+		        <% category_posts = @item[:post_ids].map { |id| @items[id] } %>
+		        <% if category_posts.length > 0 %>
 		          <h1>
                 Blog archive by category<br/>
 			          <small><%= @item[:title] %></small>
               </h1>
-			        <% @item[:posts].each do |post| %>
+			        <% category_posts.each do |post| %>
             
                 
                 
@@ -33,7 +34,7 @@
               	     <% if !post[:categories].nil? %>
               	       <ul class="list-inline text-center">
               	         <% post[:categories].sort.each do |category| %>
-                        <li class="text-capitalize category">
+                        <li class="list-inline-item text-capitalize category">
               	             <a href="/categories/<%= category %>"><%= category%></a> &nbsp;
                         </li>
               	        	<% end %>
@@ -44,7 +45,7 @@
                 </div> <!-- row -->
             
                 <div class="row">
-                  <div class="col-xs-12" style="height:2em;"></div>
+                  <div class="col-12" style="height:2em;"></div>
                 </div> <!-- row -->
             
                 <div class="row">
@@ -66,7 +67,7 @@
                 </div> <!-- row -->
             
                 <div class="row">
-                  <div class="col-xs-12" style="height:8em;"></div>
+                  <div class="col-12" style="height:8em;"></div>
                 </div> <!-- row -->
                 
 			        <% end %>
@@ -84,7 +85,7 @@
             </div> <!-- row -->
 
             <div class="row">
-              <div class="col-xs-12" style="height:8em;"></div>
+              <div class="col-12" style="height:8em;"></div>
             </div> <!-- row -->
             
 		        

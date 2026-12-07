@@ -2,6 +2,9 @@
 tmp/*
 output/*
 crash.log
+.bundle/
+.superpowers/
 blogTransfer/*/page.html
 blogTransfer/*/page.plist
 blogTransfer/*/revisions.db
+.output-2016-backup/

@@ -1,0 +1,5 @@
+# Links that are already broken on the live site (old content). check_build.rb ignores them.
+/groups/jamoma/weblog/21170/TextMate_bundle_for_cue_scripts.html
+/groups/jamoma/weblog/5aa61/Last_months_in_Jamoma.html
+/groups/jamoma/weblog/aa50a/Jamoma_Modular_051_RC8_available_to_download.html
+www.gmea.net

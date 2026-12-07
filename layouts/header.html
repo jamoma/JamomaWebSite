@@ -3,122 +3,111 @@
   <a href="https://github.com/jamoma"><img style="position: absolute; top: 50px; right: 0; border: 0;" src="https://camo.githubusercontent.com/365986a132ccd6a44c23a9169022c0b5c890c387/68747470733a2f2f73332e616d617a6f6e6177732e636f6d2f6769746875622f726962626f6e732f666f726b6d655f72696768745f7265645f6161303030302e706e67" alt="Fork me on GitHub" data-canonical-src="https://s3.amazonaws.com/github/ribbons/forkme_right_red_aa0000.png"></a>
 
   <!-- Navigation -->
-  <nav class="navbar navbar-inverse navbar-fixed-top" role="navigation">
+  <nav class="navbar navbar-expand-md navbar-dark fixed-top" role="navigation">
       <div class="container">
-        <div class="row">
-          <div class="col-md-12">
-            <!-- Brand and toggle get grouped for better mobile display -->
-            <div class="navbar-header">
-                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
-                    <span class="sr-only">Toggle navigation</span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
-                <a class="navbar-brand" href="/"><img src="/images/Jamoma_Logo_Negative.svg" height="18"></a>
-            </div>
-            <!-- Collect the nav links, forms, and other content for toggling -->
-            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
-                <ul class="nav navbar-nav navbar-right">
+        <a class="navbar-brand" href="/"><img src="/images/Jamoma_Logo_Negative.svg" height="18" alt="Jamoma"></a>
+        <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="main-navbar">
+                <ul class="navbar-nav ms-auto">
                     
-                    <li class="dropdown">
-                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">News <b class="caret"></b></a>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" role="button" aria-expanded="false">News</a>
                         <ul class="dropdown-menu">
                             <li>
-                                <a href="/blog/">News</a>
+                                <a class="dropdown-item" href="/blog/">News</a>
                             </li>
                             <li>
-                                <a href="/blog/archive/">Archive</a>
+                                <a class="dropdown-item" href="/blog/archive/">Archive</a>
                             </li>
                         </ul>
                     </li>
                     
-                    <li class="dropdown">
-                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Download <b class="caret"></b></a>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" role="button" aria-expanded="false">Download</a>
                         <ul class="dropdown-menu">
                             <li>
-                                <a href="/download/">Jamoma for Max</a>
+                                <a class="dropdown-item" href="/download/">Jamoma for Max</a>
                             </li>
                             <li>
-                                <a href="/pd/download/">Jamoma for Pd</a>
+                                <a class="dropdown-item" href="/pd/download/">Jamoma for Pd</a>
                             </li>
                             <li>
-                                <a href="https://github.com/jamoma/JamomaCore" target="_blank">Jamoma C++</a>
+                                <a class="dropdown-item" href="https://github.com/jamoma/JamomaCore" target="_blank">Jamoma C++</a>
                             </li>
                         </ul>
                     </li>
                     
-                    <li class="dropdown">
-                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Documentation <b class="caret"></b></a>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" role="button" aria-expanded="false">Documentation</a>
                         <ul class="dropdown-menu">
                             <li>
-                                <a href="/max/">Jamoma for Max</a>
+                                <a class="dropdown-item" href="/max/">Jamoma for Max</a>
                             </li>
                             <li>
-                                <a href="/max/tutorials/">Jamoma for Max - Tutorials</a>
+                                <a class="dropdown-item" href="/max/tutorials/">Jamoma for Max - Tutorials</a>
                             </li>
                             <li>
-                                <a href="/pd/">Jamoma for Pd</a>
+                                <a class="dropdown-item" href="/pd/">Jamoma for Pd</a>
                             </li>
                             <li>
-                                <a href="/pd/tutorials/">Jamoma for Pd - Tutorials</a>
+                                <a class="dropdown-item" href="/pd/tutorials/">Jamoma for Pd - Tutorials</a>
                             </li>
                             <li>
-                                <a href="/cplusplus/">Jamoma C++</a>
+                                <a class="dropdown-item" href="/cplusplus/">Jamoma C++</a>
                             </li>
                             <li>
-                                <a href="http://api.jamoma.org/" target="_blank">Jamoma C++ - API</a>
+                                <a class="dropdown-item" href="http://api.jamoma.org/" target="_blank">Jamoma C++ - API</a>
                             </li>
                             <li>
-                                <a href="/publications/">Publications</a>
+                                <a class="dropdown-item" href="/publications/">Publications</a>
                             </li>
                         </ul>
                     </li>
                     
-                    <li class="dropdown">
-                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Forums <b class="caret"></b></a>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" role="button" aria-expanded="false">Forums</a>
                         <ul class="dropdown-menu">
                             <li>
-                                <a href="/forums/users/">User Forum</a>
+                                <a class="dropdown-item" href="/forums/users/">User Forum</a>
                             </li>
                             <li>
-                                <a href="/forums/developers/">Developer Forum</a>
+                                <a class="dropdown-item" href="/forums/developers/">Developer Forum</a>
                             </li>
                         </ul>
                     </li>
                     
-                    <li class="dropdown">
-                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Contact <b class="caret"></b></a>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" role="button" aria-expanded="false">Contact</a>
                         <ul class="dropdown-menu">
                             <li>
-                                <a href="https://www.facebook.com/jamoma.project/" target="_blank">Facebook</a>
+                                <a class="dropdown-item" href="https://www.facebook.com/jamoma.project/" target="_blank">Facebook</a>
                             </li>
                             <li>
-                                <a href="https://twitter.com/jamomaproject" target="_blank">Twitter</a>
+                                <a class="dropdown-item" href="https://twitter.com/jamomaproject" target="_blank">Twitter</a>
                             </li>
                             <li>
-                                <a href="mailto:jamoma@jamoma.org">Email</a>
+                                <a class="dropdown-item" href="mailto:jamoma@jamoma.org">Email</a>
                             </li>
                         </ul>
                     </li>
                     
-                    <li class="dropdown">
-                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Credits <b class="caret"></b></a>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" role="button" aria-expanded="false">Credits</a>
                         <ul class="dropdown-menu">
                             <li>
-                                <a href="/about/team/">Developers</a>
+                                <a class="dropdown-item" href="/about/team/">Developers</a>
                             </li>
                             <li>
-                                <a href="/about/support/">Supported by</a>
+                                <a class="dropdown-item" href="/about/support/">Supported by</a>
                             </li>
                         </ul>
                     </li>
                     
                     
                 </ul>
-            </div> <!-- /.navbar-collapse -->
-          </div> <!-- column -->
-        </div> <!-- row -->
+        </div> <!-- /.navbar-collapse -->
       </div>  <!-- /.container -->
   </nav>
 

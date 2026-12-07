@@ -1,4 +1,4 @@
-# class RefLinksFilter < Nanoc3::Filter
+# class RefLinksFilter < Nanoc::Filter
 # identifier :addref
 # 
 #   def run(content, params={})
@@ -8,7 +8,7 @@
 #   end
 # end
 
-class PreTextileFilter < Nanoc3::Filter
+class PreTextileFilter < Nanoc::Filter
   identifier :pretextile
   type :text
 # TODO turn these rules in a class extenting Redcloth -> should be more easily usable in non-nanoc generated html
@@ -19,7 +19,7 @@ class PreTextileFilter < Nanoc3::Filter
   end
 end
 
-# class ZoomboxFilter < Nanoc3::Filter
+# class ZoomboxFilter < Nanoc::Filter
 # identifier :zoomify
 #   def run(content, params={})
 #     nil

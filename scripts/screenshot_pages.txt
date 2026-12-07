@@ -1,0 +1,14 @@
+/
+/blog/
+/blog/2013-01-06-happy-new-web-site/
+/blog/2016-04-07-happy-new-website/
+/blog/archive/
+/categories/website/
+/download/
+/max/
+/max/tutorials/
+/pd/
+/cplusplus/
+/about/team/
+/publications/
+/404.html

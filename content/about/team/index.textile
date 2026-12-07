@@ -16,7 +16,7 @@ In order of the "amount of commits":https://www.openhub.net/p/jamoma/contributor
 * "Trond Lossius":http://www.trondlossius.no/bio
 * Théo De La Hogue
 * "Nils Peters":http://nilspeters.info/research
-* "Pascal Baltazar":http://www.zkrx.org/content/view/12/27/lang,en/
+* "Pia Baltazar":http://www.zkrx.org/content/view/12/27/lang,en/
 * Julien Rabin
 * "Nathan Wolek":http://www.nathanwolek.com/about/
 * Antoine Villeret
