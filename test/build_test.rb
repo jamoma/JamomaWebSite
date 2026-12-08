@@ -92,4 +92,12 @@ class BuildTest < Minitest::Test
     html = File.read(File.join(ROOT, 'output', 'blog', '2011-03-12-jamoma-modular-052-released', 'index.html'), encoding: 'UTF-8')
     assert_includes html, 'og:description" content="Jamoma Modular 0.5.2 for Mac is released.'
   end
+
+  # image_alt: in a post header overrides the alt text taken from the picture (here the caption was copied from another post).
+  def test_image_alt_in_a_post_header_is_used
+    compile('SITE_DEPRECATED' => nil)
+    html = File.read(File.join(ROOT, 'output', 'blog', '2013-06-03-swapping-jamoma-versions', 'index.html'), encoding: 'UTF-8')
+    assert_includes html, 'og:image:alt" content="A packages.txt file open in Max 6.1: a list of package folders, one of them commented out with a #."'
+    assert_includes html, 'twitter:image:alt" content="A packages.txt file open in Max 6.1'
+  end
 end
