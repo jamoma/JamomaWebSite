@@ -171,4 +171,28 @@ class PortTest < Minitest::Test
     assert desc.end_with?('word…'), desc
     assert_includes open_graph_tags(title: 't', url: 'u', description: ' '), 'og:description" content="Jamoma'
   end
+
+  # og:image comes from the first picture in the page (lib/open_graph.rb).
+  def test_open_graph_image_prefers_the_full_size_picture_linked_from_the_thumbnail
+    html = '<p>x</p><div class="imageZoom"><a href="images/big.png" class="glightbox"><img src="images/small.png" alt=""></a></div><img src="/images/other.png">'
+    assert_equal 'https://jamoma.org/blog/post/images/big.png', open_graph_image(html, 'https://jamoma.org/blog/post/')
+  end
+
+  def test_open_graph_image_uses_the_first_plain_picture_and_resolves_addresses
+    assert_equal 'https://jamoma.org/images/a.jpg', open_graph_image('<img class="x" src="/images/a.jpg"><img src="/images/b.jpg">', 'https://jamoma.org/blog/post/')
+    assert_equal 'https://jamoma.org/cplusplus/images/c.png', open_graph_image('<img src="images/c.png">', 'https://jamoma.org/cplusplus/')
+    # pictures from other sites are badges and widgets (some long dead), not the page's own picture
+    assert_equal 'https://www.jamoma.org/own.png', open_graph_image('<img src="https://example.com/p.png"><img src="//example.com/q.png"><img src="https://www.jamoma.org/own.png">', 'https://jamoma.org/x/')
+  end
+
+  def test_open_graph_image_skips_pictures_a_preview_cannot_show_and_may_find_none
+    assert_equal 'https://jamoma.org/y.png', open_graph_image('<img src="/x.svg"><img src="data:image/gif;base64,AAAA"><img src="/y.png">', 'https://jamoma.org/')
+    assert_nil open_graph_image('<p>no pictures</p>', 'https://jamoma.org/')
+    assert_nil open_graph_image(nil, 'https://jamoma.org/')
+  end
+
+  def test_open_graph_tags_use_the_given_image_and_fall_back_to_the_default
+    assert_includes open_graph_tags(title: 't', url: 'u', image: 'https://jamoma.org/blog/p/i.png'), '<meta property="og:image" content="https://jamoma.org/blog/p/i.png">'
+    assert_includes open_graph_tags(title: 't', url: 'u', image: '/images/a.png'), 'content="https://jamoma.org/images/a.png"'
+  end
 end

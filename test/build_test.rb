@@ -49,5 +49,9 @@ class BuildTest < Minitest::Test
       %w[og:title og:url og:description og:image twitter:card].each { |p| assert_match(/(property|name)="#{p}" content="[^"]+"/, html, "#{page}: #{p}") }
     end
     assert File.exist?(File.join(ROOT, 'output', 'images', 'og-image.png'))
+    post = File.read(File.join(ROOT, 'output', 'blog', '2013-01-06-happy-new-web-site', 'index.html'), encoding: 'UTF-8')
+    assert_includes post, 'og:image" content="https://jamoma.org/blog/2013-01-06-happy-new-web-site/images/cal.png"'
+    team = File.read(File.join(ROOT, 'output', 'about', 'team', 'index.html'), encoding: 'UTF-8')
+    assert_includes team, 'og:image" content="https://jamoma.org/images/og-image.png"' # no picture of its own: the default
   end
 end
