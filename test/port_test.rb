@@ -97,4 +97,11 @@ class PortTest < Minitest::Test
     bad = Dir[File.join(ROOT, 'content', 'blog', '**', '*.{textile,html}')].select { |f| File.read(f, encoding: 'UTF-8') =~ pattern }
     assert_empty bad.map { |f| f.sub(ROOT + '/', '') }, 'use /about/team/, /about/support/, /forums/developers/, /forums/users/'
   end
+
+  def test_no_page_links_to_the_offline_pages_that_have_no_replacement
+    pattern = %r{":(?:https?://(?:www\.)?jamoma\.org)?/(?:core|projects|newsletter|issues)(?:/|(?![\w-]))|href="(?:https?://(?:www\.)?jamoma\.org)?/(?:core|projects|newsletter|issues)(?:/|(?![\w-]))}
+    bad = Dir[File.join(ROOT, 'content', '**', '*.{textile,html}')].reject { |f| f.include?('/deprecated_pages/') }
+                                                              .select { |f| File.read(f, encoding: 'UTF-8') =~ pattern }
+    assert_empty bad.map { |f| f.sub(ROOT + '/', '') }, 'these link to /core/, /projects/, /newsletter/ or /issues/ (offline)'
+  end
 end
