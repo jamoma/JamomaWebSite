@@ -52,7 +52,7 @@ More text in [textile](https://textile-lang.com/).
 a post without `created_at` takes the date from its folder name. Run `bundle exec nanoc live` and open `/blog/` to see it.
 
 Link previews (Open Graph and Twitter card tags) are made automatically: the title, the first paragraph and the first picture of the page.
-To override them, add `description:` (put it in quotes if it contains a colon) and/or `image:` (for example `/images/something.png`, hosted on jamoma.org) to the header of the page.
+To override them, add `description:` (put it in quotes if it contains a colon) and/or `image:` (for example `/images/something.png`, hosted on jamoma.org) to the header of the page. The picture's alt text is the `alt` of the picture in the page (the caption of a `fancyImage`), else the page title; `image_alt:` sets it.
 
 ## How publishing works
 

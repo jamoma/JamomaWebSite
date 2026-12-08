@@ -220,6 +220,9 @@ class PortTest < Minitest::Test
     assert_equal 'summary_large_image', open_graph_card([1200, 630])
     assert_equal 'summary_large_image', open_graph_card([1500, 1000])
     assert_equal 'summary', open_graph_card([900, 900])
+    assert_equal 'summary_large_image', open_graph_card([600, 300])
+    assert_equal 'summary', open_graph_card([590, 300]) # wide but too small: the large card would blow it up
+    assert_equal 'summary', open_graph_card([279, 178])
     assert_equal 'summary', open_graph_card([600, 800])
     assert_equal 'summary', open_graph_card(nil)
   end
@@ -259,5 +262,34 @@ class PortTest < Minitest::Test
   def test_no_page_has_a_capital_textile_block_modifier
     bad = Dir[File.join(ROOT, 'content', '**', '*.textile')].select { |f| File.read(f, encoding: 'UTF-8') =~ /^P[=<>]?\.(\s|\z)/ }
     assert_empty bad.map { |f| f.sub(ROOT + '/', '') }, 'use p=. (lower case)'
+  end
+
+  # Alt text for the preview picture: the alt of the picture chosen, if it says something; else the page title.
+  def test_open_graph_image_alt_is_the_alt_of_the_chosen_picture
+    html = '<a href="images/big.png" class="glightbox"><img alt="A calendar &amp; a page" src="images/small.png"></a>'
+    assert_equal 'A calendar & a page', open_graph_image_alt(html, 'https://jamoma.org/blog/p/')
+    assert_equal 'Jamoma', open_graph_image_alt('<img src="/a.png" alt="Jamoma">', 'https://jamoma.org/')
+  end
+
+  def test_open_graph_image_alt_ignores_alt_text_that_is_only_a_file_name
+    assert_nil open_graph_image_alt('<img src="/a.png" alt="images/cal.png">', 'https://jamoma.org/')
+    assert_nil open_graph_image_alt('<img src="/a.png" alt="cal-thumb.png">', 'https://jamoma.org/')
+    assert_nil open_graph_image_alt('<img src="/a.png" alt="">', 'https://jamoma.org/')
+    assert_nil open_graph_image_alt('<img src="/a.png">', 'https://jamoma.org/')
+    assert_nil open_graph_image_alt('<p>none</p>', 'https://jamoma.org/')
+  end
+
+  def test_open_graph_tags_have_alt_text_and_the_size_of_the_picture
+    html = open_graph_tags(title: 'My <b>post</b>', url: 'u', image: '/images/og-image.png', image_alt: 'A "picture"')
+    assert_includes html, '<meta property="og:image:alt" content="A &quot;picture&quot;">'
+    assert_includes html, '<meta name="twitter:image:alt" content="A &quot;picture&quot;">'
+    assert_includes html, '<meta property="og:image:width" content="1200">'
+    assert_includes html, '<meta property="og:image:height" content="630">'
+    # no alt given for a picture of the page: the title
+    assert_includes open_graph_tags(title: 'My <b>post</b>', url: 'u', image: '/blog/2013-01-06-happy-new-web-site/images/cal.png'), '<meta property="og:image:alt" content="My post">'
+    # the default picture has a description of its own
+    assert_includes open_graph_tags(title: 't', url: 'u'), %(<meta property="og:image:alt" content="#{OpenGraphHelper::DEFAULT_IMAGE_ALT}">)
+    # a picture of unknown size: no width and height
+    refute_includes open_graph_tags(title: 't', url: 'u', image: 'https://example.com/x.png'), 'og:image:width'
   end
 end

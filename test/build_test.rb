@@ -55,6 +55,9 @@ class BuildTest < Minitest::Test
     team = File.read(File.join(ROOT, 'output', 'about', 'team', 'index.html'), encoding: 'UTF-8')
     assert_includes team, 'og:image" content="https://jamoma.org/images/og-image.png"' # no picture of its own: the default
     assert_includes team, 'og:description" content="The people behind Jamoma: its core developers, the others who have contributed since 2005, and how to join in."'
+    assert_includes team, 'og:image:alt" content="Windows of Jamoma modules for Max'
+    assert_includes post, 'og:image:alt" content="2013 page"' # the caption of the picture in the post
+    assert_includes post, 'og:image:width" content="900"'
     assert_includes team, 'twitter:card" content="summary_large_image"'                 # 1200x630: wide
     assert_includes post, 'twitter:card" content="summary"'                              # cal.png is square: the small card
   end
