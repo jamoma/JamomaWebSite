@@ -74,4 +74,28 @@ class DeployTest < Minitest::Test
     assert st.success?
     assert_match(%r{-i /tmp/k}, recorded)
   end
+
+  def test_delete_preview_is_always_a_dry_run_and_protects_the_keep_list
+    _, st = run_deploy({ 'DEPLOY_USER' => 'u', 'DEPLOY_PATH' => 'www/jamoma' }, '--delete-preview')
+    assert st.success?
+    assert_match(/--delete/, recorded)
+    assert_match(/--dry-run|(\A| )-n( |\z)/, recorded)
+    assert_match(/--exclude-from=.*keep\.txt/, recorded)
+  end
+
+  def test_delete_preview_lists_only_the_deletions
+    File.write(File.join(@bin, 'rsync'), "#!/bin/sh\necho '>f+++++++++ new.html'\necho '*deleting   old/page.html'\n")
+    out, st = run_deploy({ 'DEPLOY_USER' => 'u', 'DEPLOY_PATH' => 'www/jamoma' }, '--delete-preview')
+    assert st.success?
+    assert_includes out, 'old/page.html'
+    refute_includes out, 'new.html'
+    assert_match(/1 file/, out)
+  end
+
+  def test_plain_deploy_still_never_deletes
+    _, st = run_deploy({ 'DEPLOY_USER' => 'u', 'DEPLOY_PATH' => 'www/jamoma' })
+    assert st.success?
+    refute_match(/--delete/, recorded)
+    refute_match(/exclude-from/, recorded)
+  end
 end

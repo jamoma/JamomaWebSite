@@ -1,0 +1,3 @@
+# Paths on the server that "scripts/deploy.sh --delete-preview" (and a later rsync --delete) must never remove.
+# One rsync pattern per line, relative to the web root; a trailing / means a folder. Lines starting with # are comments.
+.well-known/
