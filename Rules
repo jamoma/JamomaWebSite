@@ -219,8 +219,13 @@ route '/blog/archive/' do
   '/blog/archive.html'
 end
 
+# /categories/ is only a redirect to /blog/categories/ (the folder would otherwise show a plain file listing).
+compile '/categories/' do
+  # nothing - the page is complete, no layout
+end
+
 route '/categories/' do
-  '/categories.html'
+  '/categories/index.html'
 end
 
 compile '/categories/*/' do
