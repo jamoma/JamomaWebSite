@@ -1,0 +1,591 @@
+<!DOCTYPE HTML>
+<html lang="en">
+
+  <head>
+	<meta charset="utf-8">
+	<link rel="shortcut icon" href="/images/favicon.ico" type="image/x-icon" />
+	<link href="http://feeds.feedburner.com/Jamoma" rel="alternate" title="Jamoma News" type="application/atom+xml" />
+	<title>Jamoma - </title>
+	
+	<link rel="stylesheet" type="text/css" href="/css/style.css" media="screen">
+
+	<!-- Add jQuery library -->
+<script type="text/javascript" src="/fancyBox/lib/jquery-1.8.2.min.js"></script>
+
+<!-- Add mousewheel plugin (this is optional) -->
+<script type="text/javascript" src="/fancyBox/lib/jquery.mousewheel-3.0.6.pack.js"></script>
+
+<!-- Add fancyBox main JS and CSS files -->
+<script type="text/javascript" src="/fancyBox/source/jquery.fancybox.js?v=2.1.3"></script>
+<link rel="stylesheet" type="text/css" href="/fancyBox/source/jquery.fancybox.css?v=2.1.2" media="screen" />
+
+<!-- Add Button helper (this is optional) -->
+<link rel="stylesheet" type="text/css" href="/fancyBox/source/helpers/jquery.fancybox-buttons.css?v=1.0.5" />
+<script type="text/javascript" src="/fancyBox/source/helpers/jquery.fancybox-buttons.js?v=1.0.5"></script>
+
+<!-- Add Thumbnail helper (this is optional) -->
+<link rel="stylesheet" type="text/css" href="/fancyBox/source/helpers/jquery.fancybox-thumbs.css?v=1.0.7" />
+<script type="text/javascript" src="/fancyBox/source/helpers/jquery.fancybox-thumbs.js?v=1.0.7"></script>
+
+<!-- Add Media helper (this is optional) -->
+<script type="text/javascript" src="/fancyBox/source/helpers/jquery.fancybox-media.js?v=1.0.5"></script>
+
+<script type="text/javascript">
+	$(document).ready(function() {
+		/*
+		 *  Simple image gallery. Uses default settings
+		 */
+
+		$('.fancybox').fancybox();
+
+		/*
+		 *  Different effects
+		 */
+
+		// Change title type, overlay closing speed
+		$(".fancybox-effects-a").fancybox({
+			helpers: {
+				title : {
+					type : 'outside'
+				},
+				overlay : {
+					speedOut : 0
+				}
+			}
+		});
+
+		// Disable opening and closing animations, change title type
+		$(".fancybox-effects-b").fancybox({
+			openEffect  : 'none',
+			closeEffect	: 'none',
+
+			helpers : {
+				title : {
+					type : 'over'
+				}
+			}
+		});
+
+		// Set custom style, close if clicked, change title type and overlay color
+		$(".fancybox-effects-c").fancybox({
+			wrapCSS    : 'fancybox-custom',
+			closeClick : true,
+
+			openEffect : 'none',
+
+			helpers : {
+				title : {
+					type : 'inside'
+				},
+				overlay : {
+					css : {
+						'background' : 'rgba(238,238,238,0.85)'
+					}
+				}
+			}
+		});
+
+		// Remove padding, set opening and closing animations, close if clicked and disable overlay
+		$(".fancybox-effects-d").fancybox({
+			padding: 0,
+
+			openEffect : 'elastic',
+			openSpeed  : 150,
+
+			closeEffect : 'elastic',
+			closeSpeed  : 150,
+
+			closeClick : true,
+
+			helpers : {
+				overlay : null
+			}
+		});
+
+		/*
+		 *  Button helper. Disable animations, hide close button, change title type and content
+		 */
+
+		$('.fancybox-buttons').fancybox({
+			openEffect  : 'none',
+			closeEffect : 'none',
+
+			prevEffect : 'none',
+			nextEffect : 'none',
+
+			closeBtn  : false,
+
+			helpers : {
+				title : {
+					type : 'inside'
+				},
+				buttons	: {}
+			},
+
+			afterLoad : function() {
+				this.title = 'Image ' + (this.index + 1) + ' of ' + this.group.length + (this.title ? ' - ' + this.title : '');
+			}
+		});
+
+
+		/*
+		 *  Thumbnail helper. Disable animations, hide close button, arrows and slide to next gallery item if clicked
+		 */
+
+		$('.fancybox-thumbs').fancybox({
+			prevEffect : 'none',
+			nextEffect : 'none',
+
+			closeBtn  : false,
+			arrows    : false,
+			nextClick : true,
+
+			helpers : {
+				thumbs : {
+					width  : 50,
+					height : 50
+				}
+			}
+		});
+
+		/*
+		 *  Media helper. Group items, disable animations, hide arrows, enable media and button helpers.
+		*/
+		$('.fancybox-media')
+			.attr('rel', 'media-gallery')
+			.fancybox({
+				openEffect : 'none',
+				closeEffect : 'none',
+				prevEffect : 'none',
+				nextEffect : 'none',
+
+				arrows : false,
+				helpers : {
+					media : {},
+					buttons : {}
+				}
+			});
+
+		/*
+		 *  Open manually
+		 */
+
+		$("#fancybox-manual-a").click(function() {
+			$.fancybox.open('1_b.jpg');
+		});
+
+		$("#fancybox-manual-b").click(function() {
+			$.fancybox.open({
+				href : 'iframe.html',
+				type : 'iframe',
+				padding : 5
+			});
+		});
+
+		$("#fancybox-manual-c").click(function() {
+			$.fancybox.open([
+				{
+					href : '1_b.jpg',
+					title : 'My title'
+				}, {
+					href : '2_b.jpg',
+					title : '2nd title'
+				}, {
+					href : '3_b.jpg'
+				}
+			], {
+				helpers : {
+					thumbs : {
+						width: 75,
+						height: 50
+					}
+				}
+			});
+		});
+
+
+	});
+</script>
+<style type="text/css">
+	.fancybox-custom .fancybox-skin {
+		box-shadow: 0 0 50px #222;
+	}
+</style>
+	
+	<!-- you don't need to keep this, but it's cool for stats! -->
+	<meta name="generator" content="nanoc 3.6.2"> 
+</head>
+
+
+
+
+
+ 		
+
+  <body>
+	  	<header id="header">
+		<p align="center"><a href="/"><img alt="Jamoma" src="/images/jamoma-main.png"/></a></p>
+		<h1 align="center">Jamoma</h1>
+		<p align="center">Modular Patching and Programming for Realtime&nbsp;Media</p>
+	</header>
+
+	  
+	  <section id="main">
+		  <h1 class="top"></h1>
+		  <p>/*</p>
+<ul>
+	<li>FancyBox &#8211; jQuery&nbsp;Plugin</li>
+	<li>Simple and fancy lightbox alternative<br />
+ *</li>
+	<li>Examples and documentation at:&nbsp;http://fancybox.net</li>
+	<li></li>
+	<li>Copyright &#169; 2008 &#8211; 2010 Janis&nbsp;Skarnelis</li>
+	<li>That said, it is hardly a one-person project. Many people have submitted bugs, code, and offered their advice freely. Their support is greatly&nbsp;appreciated.</li>
+	<li></li>
+	<li>Version: <span class="caps">1.3.4</span>&nbsp;(11/11/2010)</li>
+	<li>Requires: jQuery v<span class="caps">1.3</span>+<br />
+ *</li>
+	<li>Dual licensed under the <span class="caps"><span class="caps">MIT</span></span> and <span class="caps"><span class="caps">GPL</span></span>&nbsp;licenses:</li>
+	<li>http://www.opensource.org/licenses/mit-license.php</li>
+	<li>http://www.gnu.org/licenses/gpl.html<br />
+ */</li>
+</ul>
+<p>#fancybox-loading {<br />
+	position: fixed;<br />
+	top: 50%;<br />
+	left: 50%;<br />
+	width: 40px;<br />
+	height: 40px;<br />
+	margin-top: -20px;<br />
+	margin-left: -20px;<br />
+	cursor: pointer;<br />
+	overflow: hidden;<br />
+	z-index: 1104;<br />
+	display: none;<br />
+}</p>
+<p>#fancybox-loading div {<br />
+	position: absolute;<br />
+	top: 0;<br />
+	left: 0;<br />
+	width: 40px;<br />
+	height: 480px;<br />
+	background-image: url(&#8216;fancybox.png&#8217;);<br />
+}</p>
+<p>#fancybox-overlay {<br />
+	position: absolute;<br />
+	top: 0;<br />
+	left: 0;<br />
+	width: 100%;<br />
+	z-index: 1100;<br />
+	display: none;<br />
+}</p>
+<p>#fancybox-tmp {<br />
+	padding: 0;<br />
+	margin: 0;<br />
+	border: 0;<br />
+	overflow: auto;<br />
+	display: none;<br />
+}</p>
+<p>#fancybox-wrap {<br />
+	max-height:90%;<br />
+	max-width:90%;<br />
+	position: absolute;<br />
+	top: 0;<br />
+	left: 0;<br />
+	padding: 20px;<br />
+	z-index: 1101;<br />
+	outline: none;<br />
+	display: none;<br />
+}</p>
+<p>#fancybox-outer {<br />
+	position: relative;<br />
+	width: 100%;<br />
+	height: 100%;<br />
+	background: rgba(0,0,0,<span class="caps">0.30</span>);<br />
+	border: 1px solid #d5d5d5;<br />
+	padding: 10px;<br />
+	border-radius:8px;<br />
+	-webkit-border-radius:8px;<br />
+	-moz-border-radius:8px;<br />
+}</p>
+<p>#fancybox-content {<br />
+	width: 0;<br />
+	height: 0;<br />
+	padding: 0;<br />
+	outline: none;<br />
+	position: relative;<br />
+	overflow: hidden;<br />
+	z-index: 1102;<br />
+	border: 1px solid #fff;<br />
+	border-radius:2px;<br />
+}</p>
+<p>#fancybox-hide-sel-frame {<br />
+	position: absolute;<br />
+	top: 0;<br />
+	left: 0;<br />
+	width: 100%;<br />
+	height: 100%;<br />
+	background: transparent;<br />
+	z-index: 1101;<br />
+}</p>
+<p>#fancybox-close {<br />
+	position: absolute;<br />
+	top: -15px;<br />
+	right: -15px;<br />
+	width: 30px;<br />
+	height: 30px;<br />
+	background: transparent url(&#8216;fancybox.png&#8217;) -40px 0px;<br />
+	cursor: pointer;<br />
+	z-index: 1103;<br />
+	display: none;<br />
+	border-style: none;<br />
+}</p>
+<p>#fancybox-error {<br />
+	color: #444;<br />
+	font: normal 12px/20px Arial;<br />
+	padding: 14px;<br />
+	margin: 0;<br />
+}</p>
+<p>#fancybox-img {<br />
+	width: 100%;<br />
+	height: 100%;<br />
+	padding: 0px;<br />
+	margin: 0;<br />
+	outline: none;<br />
+	line-height: 0;<br />
+	vertical-align: top;<br />
+	border: 0px solid #d5d5d5;<br />
+}</p>
+<p>#fancybox-frame {<br />
+	width: 100%;<br />
+	height: 100%;<br />
+	border: none;<br />
+	display: block;<br />
+}</p>
+<p>#fancybox-left, #fancybox-right {<br />
+	position: absolute;<br />
+	bottom: 0px;<br />
+	height: 100%;<br />
+	width: 35%;<br />
+	cursor: pointer;<br />
+	outline: none;<br />
+	background: transparent url(&#8216;blank.gif&#8217;);<br />
+	z-index: 1102;<br />
+	display: none;<br />
+	border-style: none;<br />
+}</p>
+<p>#fancybox-left {<br />
+	left: 0px;<br />
+}</p>
+<p>#fancybox-right {<br />
+	right: 0px;<br />
+}</p>
+<p>#fancybox-left-ico, #fancybox-right-ico {<br />
+	position: absolute;<br />
+	top: 50%;<br />
+	left: -9999px;<br />
+	width: 30px;<br />
+	height: 30px;<br />
+	margin-top: -15px;<br />
+	cursor: pointer;<br />
+	z-index: 1102;<br />
+	display: block;<br />
+}</p>
+<p>#fancybox-left-ico {<br />
+	background-image: url(&#8216;fancybox.png&#8217;);<br />
+	background-position: -40px -30px;<br />
+}</p>
+<p>#fancybox-right-ico {<br />
+	background-image: url(&#8216;fancybox.png&#8217;);<br />
+	background-position: -40px -60px;<br />
+}</p>
+<p>#fancybox-left:hover, #fancybox-right:hover {<br />
+	visibility: visible; /* <span class="caps">IE6</span> */<br />
+}</p>
+<p>#fancybox-left:hover span {<br />
+	left: 20px;<br />
+}</p>
+<p>#fancybox-right:hover span {<br />
+	left: auto;<br />
+	right: 20px;<br />
+}</p>
+<p>.fancybox-bg {<br />
+	position: absolute;<br />
+	padding: 0;<br />
+	margin: 0;<br />
+	border: 0;<br />
+	width: 20px;<br />
+	height: 20px;<br />
+	z-index: 1001;<br />
+}</p>
+<p>/<strong>#fancybox-bg-n {<br />
+	top: -20px;<br />
+	left: 0;<br />
+	width: 100%;<br />
+	background-image: url(&#8216;fancybox-x.png&#8217;);<br />
+}</strong>/</p>
+<p>/<strong>#fancybox-bg-ne {<br />
+	top: -20px;<br />
+	right: -20px;<br />
+	background-image: url(&#8216;fancybox.png&#8217;);<br />
+	background-position: -40px -162px;<br />
+}</strong>/</p>
+<p>/<strong>#fancybox-bg-e {<br />
+	top: 0;<br />
+	right: -20px;<br />
+	height: 100%;<br />
+	background-image: url(&#8216;fancybox-y.png&#8217;);<br />
+	background-position: -20px 0px;<br />
+}</strong>/</p>
+<p>/<strong>#fancybox-bg-se {<br />
+	bottom: -20px;<br />
+	right: -20px;<br />
+	background-image: url(&#8216;fancybox.png&#8217;);<br />
+	background-position: -40px -182px; <br />
+}</strong>/</p>
+<p>/<strong>#fancybox-bg-s {<br />
+	bottom: -20px;<br />
+	left: 0;<br />
+	width: 100%;<br />
+	background-image: url(&#8216;fancybox-x.png&#8217;);<br />
+	background-position: 0px -20px;<br />
+}</strong>/</p>
+<p>/<strong>#fancybox-bg-sw {<br />
+	bottom: -20px;<br />
+	left: -20px;<br />
+	background-image: url(&#8216;fancybox.png&#8217;);<br />
+	background-position: -40px -142px;<br />
+}</strong>/</p>
+<p>/<strong>#fancybox-bg-w {<br />
+	top: 0;<br />
+	left: -20px;<br />
+	height: 100%;<br />
+	background-image: url(&#8216;fancybox-y.png&#8217;);<br />
+}</strong>/</p>
+<p>/<strong>#fancybox-bg-nw {<br />
+	top: -20px;<br />
+	left: -20px;<br />
+	background-image: url(&#8216;fancybox.png&#8217;);<br />
+	background-position: -40px -122px;<br />
+}</strong>/</p>
+<p>#fancybox-title {<br />
+	font-family: Helvetica;<br />
+	font-size: 12px;<br />
+	z-index: 1102;<br />
+}</p>
+<p>.fancybox-title-inside {<br />
+	padding-bottom: 10px;<br />
+	text-align: center;<br />
+	color: #333;<br />
+	background: #fff;<br />
+	position: relative;<br />
+}</p>
+<p>.fancybox-title-outside {<br />
+	padding-top: 10px;<br />
+	color: #fff;<br />
+}</p>
+<p>.fancybox-title-over {<br />
+	position: absolute;<br />
+	bottom: 0;<br />
+	left: 0;<br />
+	color: #<span class="caps"><span class="caps">FFF</span></span>;<br />
+	text-align: left;<br />
+}</p>
+<p>#fancybox-title-over {<br />
+	padding: 10px;<br />
+	background-image: url(&#8216;fancy_title_over.png&#8217;);<br />
+	display: block;<br />
+}</p>
+<p>.fancybox-title-float {<br />
+	position: absolute;<br />
+	left: 0;<br />
+	bottom: -20px;<br />
+	height: 32px;<br />
+}</p>
+<p>#fancybox-title-float-wrap {<br />
+	border: none;<br />
+	border-collapse: collapse;<br />
+	width: auto;<br />
+}</p>
+<p>#fancybox-title-float-wrap td {<br />
+	border: none;<br />
+	white-space: nowrap;<br />
+}</p>
+<p>#fancybox-title-float-left {<br />
+	padding: 0 0 0 15px;<br />
+	background: url(&#8216;fancybox.png&#8217;) -40px -90px no-repeat;<br />
+}</p>
+<p>#fancybox-title-float-main {<br />
+	color: #<span class="caps"><span class="caps">FFF</span></span>;<br />
+	line-height: 29px;<br />
+	font-weight: bold;<br />
+	padding: 0 0 3px 0;<br />
+	background: url(&#8216;fancybox-x.png&#8217;) 0px -40px;<br />
+}</p>
+<p>#fancybox-title-float-right {<br />
+	padding: 0 0 0 15px;<br />
+	background: url(&#8216;fancybox.png&#8217;) -55px -90px no-repeat;<br />
+}</p>
+<p>/* <span class="caps">IE6</span>&nbsp;*/</p>
+<p>.fancybox-ie6 #fancybox-close { background: transparent; filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src=&#8216;fancybox/fancy_close.png&#8217;, sizingMethod=&#8216;scale&#8217;);&nbsp;}</p>
+<p>.fancybox-ie6 #fancybox-left-ico { background: transparent; filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src=&#8216;fancybox/fancy_nav_left.png&#8217;, sizingMethod=&#8216;scale&#8217;); }<br />
+.fancybox-ie6 #fancybox-right-ico { background: transparent; filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src=&#8216;fancybox/fancy_nav_right.png&#8217;, sizingMethod=&#8216;scale&#8217;);&nbsp;}</p>
+<p>.fancybox-ie6 #fancybox-title-over { background: transparent; filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src=&#8216;fancybox/fancy_title_over.png&#8217;, sizingMethod=&#8216;scale&#8217;); zoom: 1; }<br />
+.fancybox-ie6 #fancybox-title-float-left { background: transparent; filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src=&#8216;fancybox/fancy_title_left.png&#8217;, sizingMethod=&#8216;scale&#8217;); }<br />
+.fancybox-ie6 #fancybox-title-float-main { background: transparent; filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src=&#8216;fancybox/fancy_title_main.png&#8217;, sizingMethod=&#8216;scale&#8217;); }<br />
+.fancybox-ie6 #fancybox-title-float-right { background: transparent; filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src=&#8216;fancybox/fancy_title_right.png&#8217;, sizingMethod=&#8216;scale&#8217;);&nbsp;}</p>
+<p>.fancybox-ie6 #fancybox-bg-w, .fancybox-ie6 #fancybox-bg-e, .fancybox-ie6 #fancybox-left, .fancybox-ie6 #fancybox-right, #fancybox-hide-sel-frame {<br />
+	height: expression(this.parentNode.clientHeight + &#8220;px&#8221;);<br />
+}</p>
+<p>#fancybox-loading.fancybox-ie6 {<br />
+	position: absolute; margin-top: 0;<br />
+	top: expression( (-20 + (document.documentElement.clientHeight ? document.documentElement.clientHeight/2 : document.body.clientHeight/2 ) + ( ignoreMe = document.documentElement.scrollTop ? document.documentElement.scrollTop : document.body.scrollTop )) + &#8216;px&#8217;);<br />
+}</p>
+<p>#fancybox-loading.fancybox-ie6 div	{ background: transparent; filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src=&#8216;fancybox/fancy_loading.png&#8217;, sizingMethod=&#8216;scale&#8217;);&nbsp;}</p>
+<p>/* <span class="caps">IE6</span>, <span class="caps">IE7</span>, <span class="caps">IE8</span>&nbsp;*/</p>
+<p>.fancybox-ie .fancybox-bg { background: transparent !important;&nbsp;}</p>
+<p>.fancybox-ie #fancybox-bg-n { filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src=&#8216;fancybox/fancy_shadow_n.png&#8217;, sizingMethod=&#8216;scale&#8217;); }<br />
+.fancybox-ie #fancybox-bg-ne { filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src=&#8216;fancybox/fancy_shadow_ne.png&#8217;, sizingMethod=&#8216;scale&#8217;); }<br />
+.fancybox-ie #fancybox-bg-e { filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src=&#8216;fancybox/fancy_shadow_e.png&#8217;, sizingMethod=&#8216;scale&#8217;); }<br />
+.fancybox-ie #fancybox-bg-se { filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src=&#8216;fancybox/fancy_shadow_se.png&#8217;, sizingMethod=&#8216;scale&#8217;); }<br />
+.fancybox-ie #fancybox-bg-s { filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src=&#8216;fancybox/fancy_shadow_s.png&#8217;, sizingMethod=&#8216;scale&#8217;); }<br />
+.fancybox-ie #fancybox-bg-sw { filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src=&#8216;fancybox/fancy_shadow_sw.png&#8217;, sizingMethod=&#8216;scale&#8217;); }<br />
+.fancybox-ie #fancybox-bg-w { filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src=&#8216;fancybox/fancy_shadow_w.png&#8217;, sizingMethod=&#8216;scale&#8217;); }<br />
+.fancybox-ie #fancybox-bg-nw { filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src=&#8216;fancybox/fancy_shadow_nw.png&#8217;, sizingMethod=&#8216;scale&#8217;);&nbsp;}</p>
+		  	<footer id="footer">
+		<hr/>
+		
+		<p class="contact">	<a href="https://www.facebook.com/jamoma.project/">Facebook</a>&nbsp;| 
+							<a href="https://twitter.com/jamomaproject">Twitter</a>&nbsp;| 
+							<a href="https://github.com/jamoma">Github</a>&nbsp;| 
+							<a href="/forum-users">Forum</a>&nbsp;|
+							<a href="/forum-developers/">Developers</a>
+							<br/>
+							<a href="/blog/">Blog</a>&nbsp;| 
+							<a href="/publications/">Research</a>&nbsp;|  
+							<a href="/support/">Support</a>&nbsp;|  
+							<a href="mailto:jamoma@jamoma.org">Email</a>&nbsp;|
+							<a href="/privacy/">Privacy&nbsp;Policy</a>
+		</p>
+
+		<p>	Copyright © 2003-2015 by the contributing authors.<br/>
+			This site is generously hosted by <a href="http://www.bek.no"><span class="caps">BEK</span></a>.
+		</p>
+
+	</footer>
+
+	  </section> <!-- id="main" -->  
+
+	  <script type="text/javascript">
+var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+</script>&nbsp;<script type="text/javascript">
+try {
+var pageTracker = _gat._getTracker("UA-7627003-4");
+pageTracker._trackPageview();
+} catch(err) {}
+</script>
+
+
+  </body>
+</html>
