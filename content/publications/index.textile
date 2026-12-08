@@ -26,7 +26,7 @@ menu: whatIsJamoma
     Jensenius, A. R (2013): "Some Video Abstraction Techniques for Displaying Body Movement in Analysis and Performance":http://www.mitpressjournals.org/doi/abs/10.1162/LEON_a_00485. Leonardo Music Journal, Vol. 46, No. 1, pp. 53-60.
   </li>
   <li class="list-publications">
-    Jensenius, A. R &amp; V. Johnson (2012): "Performing the electric violin in a sonic space":http://muse.jhu.edu/login?auth=0&type=summary&url=/journals/computer_music_journal/v036/36.4.jensenius.html. Computer Music Journal, Vol. 36, No. 4, pp. 28-39.
+    Jensenius, A. R &amp; V. Johnson (2012): "Performing the electric violin in a sonic space":https://web.archive.org/web/20150721123538/http://muse.jhu.edu:80/login?auth=0&type=summary&url=/journals/computer_music_journal/v036/36.4.jensenius.html. Computer Music Journal, Vol. 36, No. 4, pp. 28-39.
   </li>
   <span class="anchor" id="testing-paper"></span>
   <li class="list-publications">
@@ -78,7 +78,7 @@ menu: whatIsJamoma
     T. Place, T. Lossius, A. R. Jensenius &amp; N. Peters (2008): "Flexible control of composite parameters in Max/MSP":attachments/jamoma-icmc2008.pdf. Proceedings of the International Computer Music Conference, 24-29 August 2008, Belfast. 
   </li>
   <li class="list-publications">
-    N. Peters, T. Matthews, J. Braasch &amp; S. McAdams (2008): "Spatial sound rendering in Max/MSP with ViMiC":http://www.music.mcgill.ca/%7Enils/papers/ICMC08-VIMIC_final.pdf. Proceedings of the International Computer Music Conference, 24-29 August 2008, Belfast. 
+    N. Peters, T. Matthews, J. Braasch &amp; S. McAdams (2008): "Spatial sound rendering in Max/MSP with ViMiC":https://web.archive.org/web/20121021073053/http://www.music.mcgill.ca:80/~nils/papers/ICMC08-VIMIC_final.pdf. Proceedings of the International Computer Music Conference, 24-29 August 2008, Belfast. 
   </li>
   <li class="list-publications">
     Lossius, T. (2008): "Controlling spatial sound within an installation art context":attachments/lossius-icmc2008.pdf. Proceedings of the International Computer Music Conference, 24-29 August 2008, Belfast. 
@@ -96,13 +96,13 @@ menu: whatIsJamoma
     Nymoen, K. (2008): "SID Short Term Scientific Mission from University of Oslo to McGill University Montreal (Canada)":attachments/Jensenius_stsm_report_Call4.pdf; 2/3/2008 - 29/3/2008 
   </li>
   <li class="list-publications">
-    N. Peters, S. Ferguson, S. McAdams (2007): "Towards a Spatial Sound Description Interchange Format (SpatDIF).":http://www.music.mcgill.ca/~nils/papers/CAA2007_Peters_et_al-SpatDIF.pdf Canadian Acoustic, Vol. 35:3, pp. 64-65. 
+    N. Peters, S. Ferguson, S. McAdams (2007): "Towards a Spatial Sound Description Interchange Format (SpatDIF).":https://web.archive.org/web/20081001040738/http://www.music.mcgill.ca:80/~nils/papers/CAA2007_Peters_et_al-SpatDIF.pdf Canadian Acoustic, Vol. 35:3, pp. 64-65. 
   </li>
   <li class="list-publications">
-    N. Peters, M. Evans &amp; E. Britton (2007): "Trakhue Intuitive gestural control of live electronics.":http://www.music.mcgill.ca/~nils/papers/ICMC2007_TrakHue.pdf Proceedings of the International Computer Music Conference, 27-31 August 2007, Copenhagen. 
+    N. Peters, M. Evans &amp; E. Britton (2007): "Trakhue Intuitive gestural control of live electronics.":https://web.archive.org/web/20081001040744/http://www.music.mcgill.ca:80/~nils/papers/ICMC2007_TrakHue.pdf Proceedings of the International Computer Music Conference, 27-31 August 2007, Copenhagen. 
   </li>
   <li class="list-publications">
-    Jensenius, A. R. (2007). "Action - Sound: Developing Methods and Tools to Study Music-related Body Movement.":http://folk.uio.no/alexanje/phd/jensenius-phd.pdf PhD thesis. Department of Musicology. University of Oslo, Norway. 
+    Jensenius, A. R. (2007). "Action - Sound: Developing Methods and Tools to Study Music-related Body Movement.":https://web.archive.org/web/20150720073549/http://folk.uio.no/alexanje/phd/jensenius-phd.pdf PhD thesis. Department of Musicology. University of Oslo, Norway. 
   </li>
   <li class="list-publications">
     Lossius, T. (2007). "Sound - Space - Body. Reflections on Artistic Practice.":http://www.trondlossius.no/system/fileattachments/6/original/main_web.pdf Submitted in partial fulfillment for Research Fellowship in the Arts. Bergen National Academy of the Arts 

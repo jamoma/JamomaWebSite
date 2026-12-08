@@ -11,7 +11,7 @@ categories:
 - mapping
 - dot-mapper
 ---
-"Joseph Malloch":http://www.music.mcgill.ca/~mallochj/ recently created a new mapping module based on his "DOT Mapper":http://www.idmil.org/software/mappingtools.
+"Joseph Malloch":https://web.archive.org/web/20140501073718/http://www.music.mcgill.ca:80/~mallochj/ recently created a new mapping module based on his "DOT Mapper":https://web.archive.org/web/20160404093721/http://idmil.org/software/mappingtools.
 
 p=. <iframe src="https://player.vimeo.com/video/6789877" width="500" height="312" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
 

@@ -15,7 +15,7 @@ categories:
 
 <%= fancyImage @item, "images/textmate-bundle.png", "images/textmate-bundle-thumb.png", "TextMate bundle", "textmate-bundle" %>
 
-Everyone that has been doing a bit of coding, know that syntax highlighting is extremely useful. In order to simplify manual editing of Jamoma cue scripts, I've just added a OSC "TextMate":http://macromates.com/ bundle to the "Documentation":https://github.com/jamoma/JamomaDoc repository.
+Everyone that has been doing a bit of coding, know that syntax highlighting is extremely useful. In order to simplify manual editing of Jamoma cue scripts, I've just added a OSC "TextMate":https://web.archive.org/web/20140102141334/http://macromates.com/ bundle to the "Documentation":https://github.com/jamoma/JamomaDoc repository.
 
 If you want to start using it straight away, you can download it here:
 

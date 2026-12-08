@@ -120,4 +120,22 @@ class PortTest < Minitest::Test
                                                               .select { |f| File.read(f, encoding: 'UTF-8').lines.any? { |l| l =~ pattern && l !~ /^(url = |\s*url = )/ } }
     assert_empty bad.map { |f| f.sub(ROOT + '/', '') }, 'dead GitHub link: use jamoma/JamomaCore (master) or drop the link'
   end
+
+  # Dead external links are replaced by Wayback Machine snapshots (test/archived_urls.json: original => snapshot).
+  def test_dead_external_links_point_to_their_wayback_snapshot
+    require 'json'
+    map = JSON.parse(File.read(File.join(ROOT, 'test', 'archived_urls.json'), encoding: 'UTF-8'))
+    files = Dir[File.join(ROOT, 'content', '**', '*.{textile,html}')].reject { |f| f.include?('/deprecated_pages/') }
+    bad = []
+    files.each do |f|
+      text = File.read(f, encoding: 'UTF-8')
+      map.each_key do |url|
+        [url, url.gsub('&', '&amp;')].uniq.each do |u|
+          bad << "#{f.sub(ROOT + '/', '')}: #{u}" if text =~ /(?<![\/\w])#{Regexp.escape(u)}(?![\w\/%~#?&=-]|\.\w|\":|<\/a>)/
+        end
+      end
+    end
+    assert_empty bad, 'link to the snapshot in test/archived_urls.json instead'
+    assert(map.values.all? { |v| v.start_with?('https://web.archive.org/web/') })
+  end
 end

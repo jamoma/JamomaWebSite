@@ -15,7 +15,7 @@ categories:
 
 <%= fancyImage @item, "images/moviestar.jpg", "images/moviestar.jpg", "Moviestar" %>
 
-The interactive installation Moviestar by Marieke Verbiesen & co was presented at the recent "Meteor festival":http://bit-teatergarasjen.no/meteor-2013/meteor-2013/ in Bergen. In the installation Max, Jitter and Jamoma is used for live interactive video processing, making use of chromakeying and blob tracking.
+The interactive installation Moviestar by Marieke Verbiesen & co was presented at the recent "Meteor festival":https://web.archive.org/web/20140106045239/http://bit-teatergarasjen.no/meteor-2013/meteor-2013/ in Bergen. In the installation Max, Jitter and Jamoma is used for live interactive video processing, making use of chromakeying and blob tracking.
 
 p=. <iframe src="//player.vimeo.com/video/76657431?title=0&amp;byline=0&amp;portrait=0" width="500" height="281" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe> <p><a href="http://vimeo.com/76657431">Moviestar v2 Work in progress - Premiere METEOR Festival 2013</a> from <a href="http://vimeo.com/marieke">marieke v</a> on <a href="https://vimeo.com">Vimeo</a>.</p>
 

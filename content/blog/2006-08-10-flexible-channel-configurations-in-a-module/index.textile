@@ -17,7 +17,7 @@ categories:
 ---
 For the last few years I’ve been trying to figure out a good way to make modules in Max that have flexible channel configurations (mono, stereo, quad, etc.).
 
-At present in Jamoma (and Jade for that matter) a separate module is needed for every different channel configuration. "Trond found an interesting alternative":http://electrotap.net/blog/show/108 that I think he used in Jamoma’s ambisonic modules.
+At present in Jamoma (and Jade for that matter) a separate module is needed for every different channel configuration. "Trond found an interesting alternative":https://web.archive.org/web/20090105223741/http://electrotap.net/blog/show/108 that I think he used in Jamoma’s ambisonic modules.
 
 As a tangent I had also been thinking about making our own externals for remote communication of signals in a module, similar to how Jamoma’s remote communication for control data works. Then we wouldn’t neccessarily be tethered to inlets and outlets, which could be handy.
 

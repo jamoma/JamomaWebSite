@@ -17,7 +17,7 @@ categories:
 <%= fancyImage @item, "images/sonData1.png", "images/sonData1.png", "SonData" %>
 <%= fancyImage @item, "images/sonData2.png", "images/sonData2.png", "SonData" %>
 
-At the upcoming "Code Control":http://code-control.com/ Max meetup in Leicester 22-24th March "João Menezes":http://cargocollective.com/joaomenezes will be presenting the SonData Interactive Data Sonification toolkit as part of the Catalyst Science Fair. In addition he will conduct a workshop on "Automatic generation of parameter data":http://code-control.com/2013/02/25/joao-menezes_get-parametrical/.
+At the upcoming "Code Control":http://code-control.com/ Max meetup in Leicester 22-24th March "João Menezes":http://cargocollective.com/joaomenezes will be presenting the SonData Interactive Data Sonification toolkit as part of the Catalyst Science Fair. In addition he will conduct a workshop on "Automatic generation of parameter data":https://web.archive.org/web/20130414070421/http://code-control.com:80/2013/02/25/joao-menezes_get-parametrical/.
 
 h2. SonData
 

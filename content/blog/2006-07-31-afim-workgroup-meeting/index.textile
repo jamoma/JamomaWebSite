@@ -41,7 +41,7 @@ The developers in the team are:
 * Mathieu Chamagne, Nicolas Carrière and Pascal Baltazar, composers.
 * Olivier Pfeiffer and François Weber, sound managers for theatre.
 * Jean-Michel Couturier, interactive systems designer,
-"http://www.blueyeti.fr/en/":http://www.blueyeti.fr/en/
+"http://www.blueyeti.fr/en/":https://web.archive.org/web/20190723023255/http://www.blueyeti.fr/en/
 * Jean-Louis Larcebeau and Guy Levesque, sound managers, Tom Mays,
 composer, Anne Sedes, academic and composer, Georges Gagneré, stage
 director, who will mainly observe the development, and give some

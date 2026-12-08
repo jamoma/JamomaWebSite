@@ -12,19 +12,19 @@ h2. Core developers
 
 In order of the "amount of commits":https://www.openhub.net/p/jamoma/contributors to our code repository, Jamoma is what it is through the efforts of:
 
-* "Tim Place":http://74objects.com
+* "Tim Place":https://web.archive.org/web/20131023102246/http://74objects.com/
 * "Trond Lossius":http://www.trondlossius.no/bio
 * Théo De La Hogue
-* "Nils Peters":http://nilspeters.info/research
+* "Nils Peters":https://web.archive.org/web/20131231134250/http://nilspeters.info/research
 * "Pia Baltazar":http://www.zkrx.org/content/view/12/27/lang,en/
 * Julien Rabin
 * "Nathan Wolek":http://www.nathanwolek.com/about/
 * Antoine Villeret
-* "Alexander Refsum Jensenius":http://www.arj.no/bio/
+* "Alexander Refsum Jensenius":https://web.archive.org/web/20130814174638/http://www.arj.no:80/bio/
 * Renaud Rubiano
 * Dave Watson
 * Mathieu Chamagne
-* "Adrian Gierakowski":http://www.audibledata.com/About.html
+* "Adrian Gierakowski":https://web.archive.org/web/20110426164447/http://www.audibledata.com:80/About.html
 * "Henrique Matias":http://hems.io
 
 h2. Additional contributions

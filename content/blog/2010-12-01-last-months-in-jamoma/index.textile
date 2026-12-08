@@ -38,7 +38,7 @@ Jamoma Modular now also has a "new module":https://github.com/jamoma/JamomaCore/
 
 h3. New features
 
-An exciting feature has been added to jcom.hub. Thanks to "Diemo Schwarz":http://diemo.concatenative.net/, that you probably know as the author of the great "CataRT software":http://imtr.ircam.fr/imtr/CataRT, jcom.hub now offers the possibility to interpolate between various presets.
+An exciting feature has been added to jcom.hub. Thanks to "Diemo Schwarz":http://diemo.concatenative.net/, that you probably know as the author of the great "CataRT software":https://web.archive.org/web/20140101173902/http://imtr.ircam.fr:80/imtr/CataRT, jcom.hub now offers the possibility to interpolate between various presets.
 
 Speaking of jcom.hub’s built-in features, one can now export modules’ documentation as LaTeX formatted files. The documentation creation is fully backward compatible and options are defined as arguments to /documentation/generate message as detailed below:
 
@@ -54,9 +54,9 @@ h3. User Library
 
 The UserLib welcomes "Ricardo Del Pozo":http://www.rdpozo.no who shares some useful and "elegant":http://www.rdpozo.no/rdp/news/Entries/2010/10/21_New_updated_rdp.modules.html modules. No doubt some of you will enjoy Ricardo’s audio and video modules resulting from his efforts to implement "HC Gilje’s Video Projection Tools in Jamoma":http://www.rdpozo.no/rdp/news/Entries/2010/8/26_VPT_development_for_Jamoma.html.
 
-Thanks to Julien Rabin and Nils Peters’s combined efforts, the UserLib has a handy package of modules wrapped around Soundhack externals. If you have been enjoying Tom Erbe’s now famous "FX plugins":http://soundhack.com/shapers.php, chances are that you will also like his Max externals. Please direct your browser to "Soundhack.com":http://www.soundhack.com/externs.php and download this nice set of externals to start enjoying the modules.
+Thanks to Julien Rabin and Nils Peters’s combined efforts, the UserLib has a handy package of modules wrapped around Soundhack externals. If you have been enjoying Tom Erbe’s now famous "FX plugins":https://web.archive.org/web/20110525035903/http://www.soundhack.com/shapers.php, chances are that you will also like his Max externals. Please direct your browser to "Soundhack.com":https://web.archive.org/web/20100715192408/http://www.soundhack.com:80/externs.php and download this nice set of externals to start enjoying the modules.
 
-Finally, Nils Peters also started working on a "Jamoma bridge":https://github.com/Nilson/Jamoma.MusicSpace to MusicSpace developed by François Pachet’s team at Sony CSL lab in Paris. Be sure to visit its "dedicated page":http://www.csl.sony.fr/~pachet/MusicSpace/ to learn more about this interesting project and its implementation for Max/MSP.
+Finally, Nils Peters also started working on a "Jamoma bridge":https://github.com/Nilson/Jamoma.MusicSpace to MusicSpace developed by François Pachet’s team at Sony CSL lab in Paris. Be sure to visit its "dedicated page":https://web.archive.org/web/20120904104948/http://www.csl.sony.fr/%7Epachet/MusicSpace/ to learn more about this interesting project and its implementation for Max/MSP.
 
 And a one more thing: best of all, the UserLib now has an independent installer that you can get at the usual "Jamoma download page":/download/.
 
@@ -69,7 +69,7 @@ p=. <object width="480" height="385"><param name="movie" value="http://www.youtu
 
 We are really happy to see developments using some of the Jamoma framework possibilities and we hope to hear from yours.
 
-On the artistic side, "Trond Lossius":http://www.trondlossius.no/ collaborated with Jon Arne Mogstad and Jeremy Welsh for the installation named "PLEASE NOTE AFTER IMAGE":http://trondlossius.no/works/36-lmw-please-note-after-image-2010 which is "currently being exhibited at the Bergen Art Museum":http://www.kunstmuseene.no/?side=kalender&art=682&enhet=kunstmuseum&sp=1.
+On the artistic side, "Trond Lossius":http://www.trondlossius.no/ collaborated with Jon Arne Mogstad and Jeremy Welsh for the installation named "PLEASE NOTE AFTER IMAGE":http://trondlossius.no/works/36-lmw-please-note-after-image-2010 which is "currently being exhibited at the Bergen Art Museum":https://web.archive.org/web/20101007152855/http://www.kunstmuseene.no:80/?side=kalender&art=682&enhet=kunstmuseum&sp=1.
 
 <%= fancyImage @item, "images/pleasenote.png" %>
 
@@ -77,8 +77,8 @@ Based on processed B-format recordings, the sound is generated in realtime using
 
 h2. Public appearance
 
-At the beginning of the month, "Timothy Place":http://www.74objects.com/ was invited to give "some lectures for the Digital Arts Program of the Stetson University":http://www2.stetson.edu/diga/2010/10/timothy-place-lecture-111/.
+At the beginning of the month, "Timothy Place":https://web.archive.org/web/20131023102246/http://74objects.com/ was invited to give "some lectures for the Digital Arts Program of the Stetson University":https://web.archive.org/web/20120902131346/http://www2.stetson.edu:80/diga/2010/10/timothy-place-lecture-111/.
 
-Jamoma also had an appearance at the "last AES convention in San Francisco":http://www.aes.org/events/129/ in Nils’ "SpatDIF":http://www.spatdif.org/ presentation at the workshop on “Standards for Multichannel Audio Distribution":http://www.aes.org/events/129/workshops/?ID=2471.
+Jamoma also had an appearance at the "last AES convention in San Francisco":http://www.aes.org/events/129/ in Nils’ "SpatDIF":https://web.archive.org/web/20140102180129/http://spatdif.org/ presentation at the workshop on “Standards for Multichannel Audio Distribution":http://www.aes.org/events/129/workshops/?ID=2471.
 
 As always, thanks to all of you for your support. We look forward to hear from you on "Jamoma forums":/forums/users/ and other "social":http://twitter.com/jamomaproject "places":http://www.facebook.com/pages/Jamoma/124254017590168.

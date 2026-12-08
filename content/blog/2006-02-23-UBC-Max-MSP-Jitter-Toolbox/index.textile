@@ -21,4 +21,4 @@ categories:
 
 UBC Max/MSP/Jitter Toolbox is developed by among others Keith Hamel, Bob Pritchard, and Nancy Nisbet.
 
-*By way of "Alexander's blog":http://www.arj.no/blog.*
+*By way of "Alexander's blog":https://web.archive.org/web/20070824030638/http://arj.no/blog/.*
