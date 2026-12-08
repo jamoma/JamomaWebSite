@@ -14,7 +14,7 @@ categories:
 - publications
 - Ruby
 ---
-There are always lots of things going on with Jamoma development, thanks to the growing community of people contributing. These developments are available through the "source code repository":http://github.com/tap/Jamoma - these should also make it into future installers and releases. Here are a few highlights from the last month:
+There are always lots of things going on with Jamoma development, thanks to the growing community of people contributing. These developments are available through the "source code repository":https://github.com/jamoma/Jamoma - these should also make it into future installers and releases. Here are a few highlights from the last month:
 
 * A new window-function library has been introduced as a DSP extension
 * Expansion of the Ruby language bindings, including a Ruby on Rails example app using the Window Function Lib

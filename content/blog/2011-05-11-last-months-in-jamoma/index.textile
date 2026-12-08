@@ -26,11 +26,11 @@ h2. Recent developments
 
 Jamoma saw some initial support for working with matrices. This will allow amongst other things to write objects for Jitter. Thanks to "Timothy Place":http://www.74objects.com/!
 
-Since the efforts initiated during the workshop, the trajectoryLib got more work done beside some new additions to the dataspaceLib. Thanks to Nils Peters’ efforts, it now offers “orientation” dataspace (euler / quaternion / axis/angle) and “speed” dataspace (mph / km/h, etc.). On a related subject, "Trond Lossius":http://www.trondlossius.no/ started working on new library that has been discussed for quite some time : "spatLib":https://github.com/jamoma/JamomaDSP/tree/51e895a1f84bf94e2ac6c9aa746d339f96e7d623/extensions/SpatLib.
+Since the efforts initiated during the workshop, the trajectoryLib got more work done beside some new additions to the dataspaceLib. Thanks to Nils Peters’ efforts, it now offers “orientation” dataspace (euler / quaternion / axis/angle) and “speed” dataspace (mph / km/h, etc.). On a related subject, "Trond Lossius":http://www.trondlossius.no/ started working on new library that has been discussed for quite some time : "spatLib":https://github.com/jamoma/JamomaCore/tree/51e895a1f84bf94e2ac6c9aa746d339f96e7d623/extensions/SpatLib.
 
 The previously code-named deviceManager received a amount of work by Théo De La Hogue. The now called Network Device Manager allows remote control of Jamoma applications or Max/MSP patches within the Jamoma network. Stay tuned for soon to come demo!
 
-Jamoma also received a nice contribution from "Nathan Wolek":http://www.nathanwolek.com/. The "WindowFunctionLib has been expanded":https://github.com/jamoma/JamomaDSP/commits/master?author=nwolek and will surely be a basis for more great stuff in the future. Thanks Nathan and welcome !
+Jamoma also received a nice contribution from "Nathan Wolek":http://www.nathanwolek.com/. The "WindowFunctionLib has been expanded":https://github.com/jamoma/JamomaCore/commits/master?author=nwolek and will surely be a basis for more great stuff in the future. Thanks Nathan and welcome !
 
 Finally, beside all these improvements or features additions, it is worth noting that a lot of attention and work has been done on Unit Testing. This should really help release fully tested and stable Jamoma versions. Of course, you are still more than welcome to report any bug that may have escaped from our attention on Jamoma "forum":/forums/users/.
 

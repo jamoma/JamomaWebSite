@@ -17,6 +17,6 @@ Watch the movie to see how easy it is to do slit-scanning with Jamoma now.
 
 p=. <iframe width="480" height="360" src="https://www.youtube.com/embed/qPR21-FPGuM" frameborder="0" allowfullscreen></iframe>
  
-This feature will be available in the next Jamoma Modular update. You can also see the "commit":http://github.com/tap/JamomaModular/commit/c470edf782b020906e70a7462acaa888192b4438 on Github and clone
+This feature will be available in the next Jamoma Modular update. You can also see the "commit":https://github.com/jamoma/JamomaCore/commit/c470edf782b020906e70a7462acaa888192b4438 on Github and clone
 Jamoma Modular repository.
 
