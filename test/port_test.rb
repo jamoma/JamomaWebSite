@@ -195,4 +195,44 @@ class PortTest < Minitest::Test
     assert_includes open_graph_tags(title: 't', url: 'u', image: 'https://jamoma.org/blog/p/i.png'), '<meta property="og:image" content="https://jamoma.org/blog/p/i.png">'
     assert_includes open_graph_tags(title: 't', url: 'u', image: '/images/a.png'), 'content="https://jamoma.org/images/a.png"'
   end
+
+  # The large Twitter card crops to a wide picture: only wide pictures get it, others the small thumbnail card.
+  def test_image_size_reads_png_jpeg_and_gif_headers
+    png = "\x89PNG\r\n\x1a\n".b + [13].pack('N') + 'IHDR'.b + [900, 450].pack('NN') + "\x08\x06\x00\x00\x00".b
+    jpeg = "\xFF\xD8".b + "\xFF\xE0".b + [16].pack('n') + ("\x00".b * 14) + "\xFF\xC0".b + [17].pack('n') + "\x08".b + [300, 600].pack('nn') + ("\x00".b * 10)
+    gif = 'GIF89a'.b + [40, 20].pack('vv') + "\x00\x00\x00".b
+    assert_equal [900, 450], open_graph_image_size(png)
+    assert_equal [600, 300], open_graph_image_size(jpeg)
+    assert_equal [40, 20], open_graph_image_size(gif)
+    assert_nil open_graph_image_size('not an image'.b)
+    assert_nil open_graph_image_size(''.b)
+  end
+
+  def test_image_size_of_the_real_pictures
+    assert_equal [1200, 630], open_graph_image_size(File.binread(File.join(ROOT, 'content/images/og-image.png')))
+    assert_equal [900, 900], open_graph_image_size(File.binread(File.join(ROOT, 'content/blog/2013-01-06-happy-new-web-site/images/cal.png')))
+    w, h = open_graph_image_size(File.binread(File.join(ROOT, 'content/blog/2016-02-11-ximena-alcaron/images/PhotoXimena.jpg')))
+    assert_operator w, :>, 0
+    assert_operator h, :>, 0
+  end
+
+  def test_card_is_large_only_for_wide_pictures
+    assert_equal 'summary_large_image', open_graph_card([1200, 630])
+    assert_equal 'summary_large_image', open_graph_card([1500, 1000])
+    assert_equal 'summary', open_graph_card([900, 900])
+    assert_equal 'summary', open_graph_card([600, 800])
+    assert_equal 'summary', open_graph_card(nil)
+  end
+
+  def test_card_of_a_picture_on_the_site_is_read_from_its_file
+    assert_equal 'summary', open_graph_card_for('https://jamoma.org/blog/2013-01-06-happy-new-web-site/images/cal.png')
+    assert_equal 'summary_large_image', open_graph_card_for('https://jamoma.org/images/og-image.png')
+    assert_equal 'summary', open_graph_card_for('https://jamoma.org/images/does-not-exist.png')
+    assert_equal 'summary', open_graph_card_for('https://example.com/p.png')
+  end
+
+  def test_open_graph_tags_set_the_given_card
+    assert_includes open_graph_tags(title: 't', url: 'u', card: 'summary'), '<meta name="twitter:card" content="summary">'
+    assert_includes open_graph_tags(title: 't', url: 'u'), '<meta name="twitter:card" content="summary_large_image">'
+  end
 end
