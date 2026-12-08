@@ -34,7 +34,7 @@ A lot of work has been done over the last year in order to implement new feature
 * The issue of interdependencies of frameworks between Jamoma and TapTools has been resolved once and for all. If you also use TapTools, be sure to install "the latest beta":http://74objects.com/taptools4/. From there on Jamoma and TapTools should be able to happily co-exist, without future updates to one of them also requiring the other to be updated.
 * Several issues have been addressed relating to "AudioGraph":/publications/attachments/jamoma-audiograph-DAFx.pdf, the multi-channel audio solution used for all of the spatialisation modules, improving stability and performance.
 * Full support for "dataspaces":/blog/2012-07-11-Ramping-and-dataspace/ has been implemented. This means that e.g. gain levels in modules can now be specified as MIDI, linear or decibel values.
-* The Jamoma web site has been overhauled. We now have a growing number of "tutorials":/tutorials/ on how to use Jamoma. If you have questions or suggestions, we encourage you to make use of the new possibilities for commenting on tutorials and blog posts.
+* The Jamoma web site has been overhauled. We now have a growing number of "tutorials":/max/tutorials/ on how to use Jamoma. If you have questions or suggestions, we encourage you to make use of the new possibilities for commenting on tutorials and blog posts.
 * We've done extended work on implementing "systematic unit and integration testing":http://www.jamoma.org/publications/attachments/smc2012-testing.pdf. We believe this to have a major impact on the stability and reliability of Jamoma.
 
 If you experience any problems with this installer, please report, either in the comment field for this post, or via the "forums and mailing lists":/forum/.
