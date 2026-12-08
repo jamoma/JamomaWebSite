@@ -26,6 +26,10 @@ on:
         description: 'Upload AND delete what is on the server but not in the site, except scripts/keep.txt (at most 110 items; overrides the other two options)'
         type: boolean
         default: false
+      max_delete:
+        description: 'With delete_now: the most items that may be deleted (a safety limit)'
+        type: string
+        default: '110'
       delete_preview:
         description: 'List what is on the server but not in the site (changes nothing; overrides the dry run option)'
         type: boolean
@@ -87,6 +91,7 @@ jobs:
           DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+          DEPLOY_MAX_DELETE: ${{ github.event_name == 'workflow_dispatch' && inputs.max_delete || '110' }}
           DELETE_NOW: ${{ github.event_name == 'workflow_dispatch' && inputs.delete_now }}
           DELETE_PREVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.delete_preview }}
         run: |

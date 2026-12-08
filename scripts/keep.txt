@@ -1,22 +1,5 @@
-# Paths on the server that "scripts/deploy.sh --delete-preview" (and a later rsync --delete) must never remove.
+# Paths on the server that "scripts/deploy.sh --delete-preview" and "--delete-now" (rsync --delete) must never remove.
 # One rsync pattern per line; a leading / anchors it to the web root, a trailing / means a folder. Lines starting with # are comments.
 /.well-known/
 # Release and nightly archives, uploaded by hand (not in this repository).
 /download/
-# Module documentation pages, uploaded by hand: the repository only holds placeholders in preParsedContent/modules.
-/tutorials/modules/
-# The old Jamoma Modular tutorials: still online, linked from the module pages and old posts. The repository only has their
-# sources in content/deprecated_pages/tutorials/, which the build writes to /deprecated_pages/tutorials/.
-/tutorials/
-# Old pages that older posts and module pages still link to (current versions of some are under /about/).
-/team/
-/core/
-/projects/
-/issues/
-/newsletter/
-/support/
-/modular/
-/overview/
-/sources/
-/forum-users/
-/forum-developers/

@@ -13,6 +13,15 @@
 #   item, use the pattern “/about/*/”; “/about/*” will also select the parent,
 #   because “*” matches zero or more characters.
 
+# The old pages (content/deprecated_pages/) and the old module pages (preParsedContent/modules) are offline: they are
+# only built when asked for (SITE_DEPRECATED=1 bundle exec nanoc compile, or nanoc live), so a normal build, and
+# therefore the upload, does not contain them.
+route '/deprecated_pages/*' do
+  if ENV['SITE_DEPRECATED'] == '1'
+    item.binary? ? item.identifier.to_s.chop + '.' + item[:extension] : item.identifier.to_s + 'index.html'
+  end
+end
+
 route '/download/0.6' do
   item.identifier.to_s + 'index.php'
 end
@@ -306,8 +315,9 @@ postprocess do
   require 'fileutils'
   out = @config[:output_dir] || 'output'
   { 'content/.htaccess'           => "#{out}/.htaccess",
-    'preParsedContent/modules'    => "#{out}/tutorials/modules",
-    'preParsedContent/prism'      => "#{out}/prism" }.each do |src, dest|
+    'preParsedContent/prism'      => "#{out}/prism" }
+    .merge(ENV['SITE_DEPRECATED'] == '1' ? { 'preParsedContent/modules' => "#{out}/tutorials/modules" } : {})
+    .each do |src, dest|
     next unless File.exist?(src)
     if File.directory?(src)
       FileUtils.mkdir_p(dest)
