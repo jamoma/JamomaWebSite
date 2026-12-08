@@ -235,4 +235,16 @@ class PortTest < Minitest::Test
     assert_includes open_graph_tags(title: 't', url: 'u', card: 'summary'), '<meta name="twitter:card" content="summary">'
     assert_includes open_graph_tags(title: 't', url: 'u'), '<meta name="twitter:card" content="summary_large_image">'
   end
+
+  def test_open_graph_text_drops_scripts_styles_and_non_breaking_spaces
+    assert_equal 'a b c', open_graph_text('a&nbsp;b <style>p { color: red }</style><script>var x = 1;</script>&#160;c')
+    assert_equal 'Tom & Jerry', open_graph_text('<b>Tom</b> &amp; Jerry')
+  end
+
+  def test_open_graph_first_paragraph_skips_empty_ones
+    html = '<p>&nbsp;</p><p class="x"> </p><p><style>.a{}</style></p><p>The <em>real</em> one.</p><p>Another.</p>'
+    assert_equal 'The <em>real</em> one.', open_graph_first_paragraph(html)
+    assert_nil open_graph_first_paragraph('<h1>none</h1>')
+    assert_nil open_graph_first_paragraph(nil)
+  end
 end

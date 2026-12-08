@@ -1,5 +1,6 @@
 ---
 title: Download Jamoma for Max
+description: "Download Jamoma for Max: install it with the Package Manager in Max 7.1 or newer, or manually."
 menu: getStarted
 ---
 

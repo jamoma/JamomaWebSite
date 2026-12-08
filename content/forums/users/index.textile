@@ -1,5 +1,6 @@
 --- 
 title: Jamoma User Forum
+description: "The Jamoma user forum: ask questions and discuss using Jamoma."
 menu: forums
 ---
 

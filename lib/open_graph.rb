@@ -8,9 +8,15 @@ module OpenGraphHelper
   DEFAULT_IMAGE = '/images/og-image.png'.freeze
   DEFAULT_DESCRIPTION = 'Jamoma: modular patching and programming for realtime media.'.freeze
 
-  # Plain text of a bit of HTML: tags dropped, entities decoded, white space collapsed.
+  # Plain text of a bit of HTML: scripts and styles dropped, tags dropped, entities decoded, white space collapsed.
   def open_graph_text(html)
-    CGI.unescapeHTML(html.to_s.gsub(/<[^>]*>/, ' ')).gsub(/\s+/, ' ').strip
+    plain = html.to_s.gsub(%r{<(script|style)\b.*?</\1>}im, ' ').gsub(/<[^>]*>/, ' ')
+    CGI.unescapeHTML(plain.gsub(/&(nbsp|#160|#xa0);/i, ' ')).gsub(/\s+/, ' ').strip
+  end
+
+  # The HTML inside the first paragraph that has any text, or nil.
+  def open_graph_first_paragraph(html)
+    html.to_s.scan(%r{<p\b[^>]*>(.*?)</p>}im).flatten.find { |p| !open_graph_text(p).empty? }
   end
 
   # The text cut at a word so that it fits in 200 characters, with an ellipsis if cut.
