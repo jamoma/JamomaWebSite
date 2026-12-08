@@ -37,6 +37,9 @@ a { text-decoration: none; }
 a:hover, a:focus { text-decoration: underline; }
 .btn:hover, .navbar a:hover, .dropdown-menu a:hover, .card a:hover, a.glightbox:hover { text-decoration: none; }
 
+/* A heading that is also a link (post titles) keeps the heading colour. */
+.page-header a, .page-header a:hover { color: inherit; }
+
 h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   font-family: inherit; font-weight: 500; line-height: 1.1; color: inherit;
   margin-top: 20px; margin-bottom: 10px;

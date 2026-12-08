@@ -13,7 +13,7 @@ class PortTest < Minitest::Test
   # first one (figure pointers) was computed and thrown away. Keep that.
   def test_pretextile_keeps_only_image_rewrite
     out = PreTextileFilter.new({}).run('(1) see !a.png!')
-    assert_includes out, '<div class="imageZoom"><a href="a.png" class="glightbox" data-gallery="textile">'
+    assert_includes out, '<div class="imageZoom"><a href="a.png" class="glightbox fancybox" data-gallery="textile">'
     refute_includes out, 'figurePointer'
     assert_includes out, '(1) see'
   end
@@ -37,7 +37,7 @@ class PortTest < Minitest::Test
     assert_includes html, 'href="/blog/2013-01-06-x/a.png"'
     assert_includes html, 'src="/blog/2013-01-06-x/b.png"'
     assert_includes html, 'title="Cap"'
-    assert_includes html, 'class="glightbox"'
+    assert_includes html, 'class="glightbox fancybox"'  # browsers with the old cached styles.css only know .fancybox
     assert_includes html, 'data-title="Cap"'
     assert_includes html, 'data-gallery="fancybox"'
     refute_match(/fancybox-|data-fancybox/, html)
@@ -47,5 +47,16 @@ class PortTest < Minitest::Test
     @item = Struct.new(:identifier).new('/blog/x/')
     html = fancyImage(@item, 'a.png', 'a.png', 'Cap', 'nathan')
     assert_includes html, 'data-gallery="nathan"'
+  end
+
+  def test_asset_url_changes_with_the_file_content
+    require 'digest'
+    css = File.join(ROOT, 'content', 'css', 'styles.css')
+    expected = Digest::MD5.hexdigest(File.binread(css))[0, 8]
+    assert_equal "/css/styles.css?v=#{expected}", asset_url('/css/styles.css')
+  end
+
+  def test_asset_url_leaves_unknown_files_alone
+    assert_equal '/css/nope.css', asset_url('/css/nope.css')
   end
 end

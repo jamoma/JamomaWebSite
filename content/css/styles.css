@@ -25,18 +25,18 @@ p.fancy-paragraph {
     width: 100%;
 }
 
-a.image, a.glightbox{
+a.image, a.fancybox{
     /*display: inline-block;*/
 }
 
-a.image img, a.glightbox img{
+a.image img, a.fancybox img{
 	max-width: 100%;
 	margin-top: 1em;
 	margin-bottom: 2em;
 }
 
 @media (min-width: 750px) {
-    a.image img, a.glightbox img{
+    a.image img, a.fancybox img{
     	max-width: 80%;
     }
 }

@@ -9,4 +9,5 @@ include Nanoc::Helpers::Tagging
 include Nanoc::Helpers::Text
 include Nanoc::Helpers::XMLSitemap
 include FancyImageHelper
+include AssetHelper
 
