@@ -73,4 +73,22 @@ class PortTest < Minitest::Test
     end
     assert_empty bad.map { |f| f.sub(ROOT + '/', '') }, 'these posts link to the offline /tutorials/ (use /max/tutorials/)'
   end
+
+  OLD_PAGES = %w[team core projects issues newsletter support modular overview sources forum-users forum-developers].freeze
+
+  def offline_patterns
+    File.read(File.join(ROOT, 'content', '.htaccess')).scan(/^RedirectMatch 404 (\S+)$/).flatten.map { |re| Regexp.new(re) }
+  end
+
+  def test_old_root_pages_are_offline_but_their_current_versions_are_not
+    patterns = offline_patterns
+    OLD_PAGES.each do |name|
+      ["/#{name}", "/#{name}/", "/#{name}/index.html", "/#{name}/images/x.png"].each do |path|
+        assert patterns.any? { |re| re.match?(path) }, "#{path} should be offline"
+      end
+    end
+    %w[/about/team/ /about/support/ /forums/developers/ /forums/users/ /cplusplus/ /max/ /max/tutorials/ /blog/ /download/ /deprecated_pages/modular/].each do |path|
+      refute patterns.any? { |re| re.match?(path) }, "#{path} must stay online"
+    end
+  end
 end
