@@ -1,5 +1,6 @@
 --- 
 title: The development team
+description: "The people behind Jamoma: its core developers, the others who have contributed since 2005, and how to join in."
 menu: credits
 ---
 

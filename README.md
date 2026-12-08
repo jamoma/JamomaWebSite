@@ -51,6 +51,9 @@ More text in [textile](https://textile-lang.com/).
 `kind: article` is what puts it on the news page, in the archive and in the feed. `categories` is optional (each one gets a page under `/categories/`);
 a post without `created_at` takes the date from its folder name. Run `bundle exec nanoc live` and open `/blog/` to see it.
 
+Link previews (Open Graph and Twitter card tags) are made automatically: the title, the first paragraph and the first picture of the page.
+To override them, add `description:` (put it in quotes if it contains a colon) and/or `image:` (for example `/images/something.png`, hosted on jamoma.org) to the header of the page.
+
 ## How publishing works
 
 `.github/workflows/site.yml` runs on every pull request and every push to `master`: the tests, `nanoc compile` and `scripts/check_build.rb`.
