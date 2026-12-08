@@ -31,7 +31,7 @@ First of all, please note that the license under which Jamoma code is distribute
 
 In addition to being shorter and easier to understand, we believe this change of license will bring more flexibility to what can be done with Jamoma. If you have been holding-off from releasing software based on Jamoma, this is your chance.
 
-A summary and a link to the full BSD license can be found "here":http://creativecommons.org/licenses/BSD/).
+A summary and a link to the full BSD license can be found "here":https://web.archive.org/web/20110401183132/http://creativecommons.org/licenses/BSD/).
 
 h3. OSX: Dynamic Libraries
 
@@ -39,11 +39,11 @@ Jamoma frameworks are now compiled as ".dylib":http://developer.apple.com/librar
 
 h3. Jamoma Audio Graph
 
-More continuous work has been made by Tim Place, Trond Lossius and Nils Peters on Jamoma Audio Graph. Besides improvements with regards to performance, stability, and flexibility, the use of Jamoma Audio Graph has been extended by a new project called "Plugtastic":http://twitter.com/timothyplace/status/24424380354 by "74Objects":http://blog.74objects.com/. With Plugtastic, audio graphs designed in Max can now be exported not only to Ruby or C++, but also as fully functional AudioUnit plug-ins. Plugtastic is currently in the alpha testing phase of development.
+More continuous work has been made by Tim Place, Trond Lossius and Nils Peters on Jamoma Audio Graph. Besides improvements with regards to performance, stability, and flexibility, the use of Jamoma Audio Graph has been extended by a new project called "Plugtastic":http://twitter.com/timothyplace/status/24424380354 by "74Objects":https://web.archive.org/web/20100313113622/http://blog.74objects.com:80/. With Plugtastic, audio graphs designed in Max can now be exported not only to Ruby or C++, but also as fully functional AudioUnit plug-ins. Plugtastic is currently in the alpha testing phase of development.
 
 h3. Jamoma Node Lib
 
-Alongside with Audio Graph, Jamoma NodeLib which constitutes the second main development area leading to Jamoma Modular 0.6 is coming along very well. Thanks to Théo De La Hogue's efforts, the foundations of the next major release start to take a good shape and a "second prototype introducing patching in Max based on MVC principles has been shared":http://jamoma-forums-mailing-lists.3076123.n2.nabble.com/MVC-Prototyping-2-tp5514210p5514210.html. As big as the change will be, more design brainstormings and discussions has yet to happen on the "Developer forum/mail-list":http://jamoma-forums-mailing-lists.3076123.n2.nabble.com/Jamoma-Development-f3041650.html. If you want to keep yourself up-to-date or share your impressions, be sure to subscribe if you haven't done so already.
+Alongside with Audio Graph, Jamoma NodeLib which constitutes the second main development area leading to Jamoma Modular 0.6 is coming along very well. Thanks to Théo De La Hogue's efforts, the foundations of the next major release start to take a good shape and a "second prototype introducing patching in Max based on MVC principles has been shared":http://jamoma-forums-mailing-lists.3076123.n2.nabble.com/MVC-Prototyping-2-tp5514210p5514210.html. As big as the change will be, more design brainstormings and discussions has yet to happen on the "Developer forum/mail-list":https://web.archive.org/web/20130210022733/http://jamoma-forums-mailing-lists.3076123.n2.nabble.com:80/Jamoma-Development-f3041650.html. If you want to keep yourself up-to-date or share your impressions, be sure to subscribe if you haven't done so already.
 
 h3. Jamoma Modular 0.5.x
 
@@ -70,6 +70,6 @@ h3. Projects using Jamoma
 
 h3. Community
 
-As mentioned earlier on the blog, Jamoma made one more step in social networking! In addition to "Facebook page":http://www.facebook.com/pages/Jamoma/124254017590168, you can now find us on "identi.ca":http://identi.ca/group/jamoma, thanks to Andreas Tolf Tolfsen and on "Twitter":https://twitter.com/jamomaproject. For the geek amongst you, while the Twitter "jamomaproject":https://twitter.com/jamomaproject account is used to share various information related to Jamoma development or interests, follow "jamomadev":https://twitter.com/jamomadev to keep an eye on Jamoma development by reading on Twitter Git commits messages. Ain't it great?
+As mentioned earlier on the blog, Jamoma made one more step in social networking! In addition to "Facebook page":http://www.facebook.com/pages/Jamoma/124254017590168, you can now find us on "identi.ca":https://web.archive.org/web/20101119111543/http://identi.ca:80/group/jamoma, thanks to Andreas Tolf Tolfsen and on "Twitter":https://twitter.com/jamomaproject. For the geek amongst you, while the Twitter "jamomaproject":https://twitter.com/jamomaproject account is used to share various information related to Jamoma development or interests, follow "jamomadev":https://twitter.com/jamomadev to keep an eye on Jamoma development by reading on Twitter Git commits messages. Ain't it great?
 
 As always, thank you all for your support and feedback.

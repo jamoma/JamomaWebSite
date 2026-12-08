@@ -17,7 +17,7 @@ Jamoma introductory workshop in Paris : March 23rd, Ars Longa
 
 The Jamoma collective will hold an introductory workshop on the Jamoma framework for the French Max community. This workshop will take place at the Ars Longa gallery in Paris, on March the 23rd, from 10AM to 6PM, and will be free. Participants are encouraged to bring their own laptops with Max installed, and to help us prepare for their presence by sending a mail to info AT seeusoon DOT net
 
-This workshop has been made possible by the kind welcoming "Ars Longa gallery":http://www.seeusoon.net/, and by the invitation of the Jamoma collective to France by the "GMEA":http://www.gmea.net/ and "Incidents Mémorables":http://www.incidentsmemorables.org/.
+This workshop has been made possible by the kind welcoming "Ars Longa gallery":http://www.seeusoon.net/, and by the invitation of the Jamoma collective to France by the "GMEA":http://www.gmea.net/ and "Incidents Mémorables":https://web.archive.org/web/20190126002058/http://www.incidentsmemorables.org/.
 
 Schedule of the workshop :
 

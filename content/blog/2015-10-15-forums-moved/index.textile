@@ -16,5 +16,5 @@ We have recently moved the forums from SourceForge to Google Groups. The web sit
 
 For anyone needing to access the old archives, they can still be found here:
 
-* "Archive for the old developer list":https://lists.sourceforge.net/lists/listinfo/jamoma-devel
-* "Archive for the old user list":https://lists.sourceforge.net/lists/listinfo/jamoma-users
+* "Archive for the old developer list":https://web.archive.org/web/20160913064638/https://lists.sourceforge.net/lists/listinfo/jamoma-devel
+* "Archive for the old user list":https://web.archive.org/web/20160913062131/https://lists.sourceforge.net/lists/listinfo/jamoma-users

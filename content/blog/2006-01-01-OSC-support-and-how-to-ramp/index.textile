@@ -14,7 +14,7 @@ categories:
 
 Some notes on current discussions for further enhancements/changes to the core of Jamoma:
 
-"Alexander Refsum Jensenius":http://www.arj.no/wordpress/ has suggested that Jamoma syntax should align to "Open Sound Control":http://www.opensoundcontrol.org.
+"Alexander Refsum Jensenius":https://web.archive.org/web/20070818153825/http://www.arj.no:80/wordpress/ has suggested that Jamoma syntax should align to "Open Sound Control":http://www.opensoundcontrol.org.
 
 Based on experience from various projects last autumn, I'm feeling a need for some modifications and additions to how Jamoma is dealing with ramps. One of the problem is that ramps takes a lot of CPU. In one project I had to do changes instantaneously instead of by ramping simply because the ramps caused audio processing to stutter. Also when working on video/Jitter, it might make more sense to implement ramps in other ways that by the Max *line* object.
 

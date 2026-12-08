@@ -6,6 +6,6 @@ menu: getStarted
 
 Thanks for downloading Jamoma! This version requires OSX 10.7 or newer, as well as Max 5.1.9 or newer.
 
-If you also use TapTools, be sure to install "the latest beta":http://74objects.com/taptools4/.
+If you also use TapTools, be sure to install "the latest beta":https://web.archive.org/web/20131210122747/http://74objects.com:80/taptools4/.
 
 Your download should start automatically. If you experience problems with the download, please try this "direct link":attachments/Jamoma-0.5.7-rc4.dmg

@@ -14,7 +14,7 @@ categories:
 
 p=. <% fancyImage @item, "images/ricardo.png", "images/ricardo.png", "Quiet is distinguished", "ricardo" %>
 
-The installation “Quit is distinguished” by Ricardo del Pozo will be shown at Union Scene in Drammen in Multisal 2 the 2nd and 3rd of October. Here's more "from his blog":http://www.rdpozo.no/rdp/news/Entries/2011/8/7_Quiet_is_distinguished.html:
+The installation “Quit is distinguished” by Ricardo del Pozo will be shown at Union Scene in Drammen in Multisal 2 the 2nd and 3rd of October. Here's more "from his blog":https://web.archive.org/web/20110909132612/http://www.rdpozo.no:80/rdp/news/Entries/2011/8/7_Quiet_is_distinguished.html:
 
 bq.  This is a completely new sound piece for 16 speakers, and I’m am really exited to be able to present it in such a nice space. I will post more on this subject soon.<br/>
 <br/>

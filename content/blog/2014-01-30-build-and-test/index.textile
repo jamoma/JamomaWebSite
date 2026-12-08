@@ -15,7 +15,7 @@ categories:
 - Core
 ---
 
-In their book "The Pragmatic Programmer":http://pragprog.com/the-pragmatic-programmer, Hunt &amp; Thomas encourage readers to engage in &quot;ruthless testing&quot;. Their ideas are summarized by a three-part message: &quot;Test Early. Test Often. Test Automatically.&quot;
+In their book "The Pragmatic Programmer":https://web.archive.org/web/20140208022827/http://pragprog.com/the-pragmatic-programmer, Hunt &amp; Thomas encourage readers to engage in &quot;ruthless testing&quot;. Their ideas are summarized by a three-part message: &quot;Test Early. Test Often. Test Automatically.&quot;
 
 On the Jamoma team, we couldn't agree more. We have worked hard for several years to develop automatic tests at both the unit and integration levels, something that was first written about in an "SMC 2012 paper":http://jamoma.org/publications/attachments/smc2012-testing.pdf.
 

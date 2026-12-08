@@ -14,7 +14,7 @@ categories:
 - Leafcutter-John
 ---
 
-There seems to be several similar initiatives to Jamoma happening at the moment. The "UBC Max/MSP/Jitter Toolbox":http://www.opusonemusic.net/muset/toolbox.html blogged here a few days ago is one of them. Yesterday I discovered another: "Framework":http://www.leafcutter.33-rpm.net/Downloadframework.htm by Leafcutter John. Framework is aimed at effect processing of stereo audio signals. This is how he describes it:
+There seems to be several similar initiatives to Jamoma happening at the moment. The "UBC Max/MSP/Jitter Toolbox":http://www.opusonemusic.net/muset/toolbox.html blogged here a few days ago is one of them. Yesterday I discovered another: "Framework":https://web.archive.org/web/20220208212133/http://www.leafcutter.33-rpm.net/Downloadframework.htm by Leafcutter John. Framework is aimed at effect processing of stereo audio signals. This is how he describes it:
 
 bq. I wanted to do a project where the many people could contribute to a big Max patch for treating audio. So I developed Framework, a free to use / modify modular audio patch made in Max/MSP. <br/>
  <br/>
