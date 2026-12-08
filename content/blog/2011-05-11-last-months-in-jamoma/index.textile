@@ -20,7 +20,7 @@ categories:
 
 It has been a while since no update was posted on this blog. However, while things are quiet on the surface does not mean nothing is going on. As a matter of facts, since everyone came back from the nice and productive "workshop":http://www.facebook.com/media/set/?set=a.196129060402663.56901.124254017590168 we had at BEK in Bergen, a number of things have been worked on.
 
-First thing first, we would like to cheerfully thanks again everyone at "BEK":http://www.bek.no for hosting Jamoma workshop and every organization that made this possible : "didascalie.net":http://didascalie.net/tiki-index.php, "fourMs lab":http://www.fourms.uio.no/ from "the University of Oslo":http://www.uio.no, "Galamus":https://web.archive.org/web/20120823114530/http://www.galamus-software.fr:80/, "GMEA":http://www.gmea.net and "Ircam":http://www.ircam.fr/. These friendly and productive times mean a lot for the work getting done on Jamoma and "for the work to come":http://redmine.jamoma.org/attachments/download/116/Roadmap.pdf.
+First thing first, we would like to cheerfully thanks again everyone at "BEK":http://www.bek.no for hosting Jamoma workshop and every organization that made this possible : "didascalie.net":http://didascalie.net/tiki-index.php, "fourMs lab":https://www.uio.no/ritmo/english/research/labs/fourms/ from "the University of Oslo":http://www.uio.no, "Galamus":https://web.archive.org/web/20120823114530/http://www.galamus-software.fr:80/, "GMEA":http://www.gmea.net and "Ircam":http://www.ircam.fr/. These friendly and productive times mean a lot for the work getting done on Jamoma and "for the work to come":http://redmine.jamoma.org/attachments/download/116/Roadmap.pdf.
 
 h2. Recent developments
 

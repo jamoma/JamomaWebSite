@@ -20,7 +20,7 @@ Here are some more environments for MaxMSP modules more or less related to the p
 
 "Cooper":http://www.maximilianmarcoll.de/COOPER.html is a flexible environment which can be controlled from meta-parameter-levels without loosing direct control of single parameters or giving responsibility to the computer. The idea was to create a flexible environment which can be controlled from meta-parameter-levels without loosing direct control of single parameters or giving responsibility to the computer. The audio processing is encapsulated into modules, which get connetcted through a matrix.
 
-"MaWe":http://www.cyf-kr.edu.pl/%7Ezbcholon/mch/mainframes.html has been designed as a compositional and performance tool for audio and video purposes.
+"MaWe":https://home.cyf-kr.edu.pl/~zbcholon/mch/mainframes.html has been designed as a compositional and performance tool for audio and video purposes.
 
 "mirage":https://web.archive.org/web/20070630060553/http://www.incidentsmemorables.org:80/mirage/ is a software written in a Max environment, initially conceived for sounds and recently equiped with powerful tools to treat images (Jitter, SoftVNS, etc.).
 

@@ -1,0 +1,14 @@
+{
+ "http://kulturradet.no": "https://www.kulturdirektoratet.no/",
+ "http://www.nserc-crsng.gc.ca": "https://nserc-crsng.canada.ca",
+ "http://www.fourms.uio.no": "https://www.uio.no/ritmo/english/research/labs/fourms/",
+ "http://www.electronicmusicmidwest.org": "http://www.emmfestival.org",
+ "http://www.zope.org": "https://www.zope.dev/",
+ "http://nanoc.stoneship.org": "https://nanoc.denisdefreyne.com/",
+ "http://www.icst.net": "https://www.zhdk.ch/forschung-und-innovation/icst",
+ "http://www.notam02.no": "https://notam.no",
+ "http://www.integralive.org": "https://integra.io/portfolio-items/integralive/",
+ "http://www.opusonemusic.net/muset/toolbox.html": "https://www.opus1music.com/ubc-max-msp-toolbox",
+ "http://www.cyf-kr.edu.pl/%7Ezbcholon/mch/mainframes.html": "https://home.cyf-kr.edu.pl/~zbcholon/mch/mainframes.html",
+ "http://bit-teatergarasjen.no": "https://bitteater.no"
+}
