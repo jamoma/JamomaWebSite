@@ -43,6 +43,12 @@ class ExternalLinksTest < Minitest::Test
     assert_equal 200, ExternalLinks.status("http://127.0.0.1:#{port}/moved")
     assert_equal 404, ExternalLinks.status("http://127.0.0.1:#{port}/nope")
     server.shutdown
-    assert_equal :refused, ExternalLinks.status("http://127.0.0.1:#{port}/ok")
+  end
+
+  def test_status_of_a_port_nobody_listens_on
+    listener = TCPServer.new('127.0.0.1', 0)
+    port = listener.addr[1]
+    listener.close
+    assert_equal :refused, ExternalLinks.status("http://127.0.0.1:#{port}/")
   end
 end
