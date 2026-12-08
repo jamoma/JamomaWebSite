@@ -254,4 +254,10 @@ class PortTest < Minitest::Test
     cut = open_graph_excerpt(('word ' * 40) + 'lead in: ' + ('more ' * 40))
     refute cut.end_with?(':')
   end
+
+  # Textile block modifiers are lower case: "P=." is not one and shows up as text on the page.
+  def test_no_page_has_a_capital_textile_block_modifier
+    bad = Dir[File.join(ROOT, 'content', '**', '*.textile')].select { |f| File.read(f, encoding: 'UTF-8') =~ /^P[=<>]?\.(\s|\z)/ }
+    assert_empty bad.map { |f| f.sub(ROOT + '/', '') }, 'use p=. (lower case)'
+  end
 end
