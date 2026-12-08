@@ -13,7 +13,7 @@ h1: Recent news
     
       <!-- Blog heading -->
             
-      <h2 class="page-header"><%= post[:title] %><br/>
+      <h2 class="page-header"><a href="<%= relative_path_to(post) %>"><%= post[:title] %></a><br/>
         <small>Posted <%= Date.parse(post[:created_at].to_s).strftime("%B %d, %Y") %> <span class="text-lowercase">by</span> <%= post[:author] %></small>
       </h2>
         
