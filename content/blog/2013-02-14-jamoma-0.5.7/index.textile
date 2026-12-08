@@ -37,7 +37,7 @@ A lot of work has been done over the last year in order to implement new feature
 * The Jamoma web site has been overhauled. We now have a growing number of "tutorials":/max/tutorials/ on how to use Jamoma. If you have questions or suggestions, we encourage you to make use of the new possibilities for commenting on tutorials and blog posts.
 * We've done extended work on implementing "systematic unit and integration testing":http://www.jamoma.org/publications/attachments/smc2012-testing.pdf. We believe this to have a major impact on the stability and reliability of Jamoma.
 
-If you experience any problems with this installer, please report, either in the comment field for this post, or via the "forums and mailing lists":/forum/.
+If you experience any problems with this installer, please report, either in the comment field for this post, or via the "forums and mailing lists":/forums/users/.
 
 Unfortunately we still have no recent Windows installer. We hope to be able to remedy this over the comming year, and we are grateful for recent "donations":http://www.pledgie.com/campaigns/5615 towards Jamoma. Part of the donations have been used towards a Windows 8 installer. Still, if you have experience with compiling for Windows and would like to contribute towards the development of Jamoma, we would very much "appreciate your assistance":/about/team/.
 

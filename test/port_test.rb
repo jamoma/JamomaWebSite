@@ -104,4 +104,10 @@ class PortTest < Minitest::Test
                                                               .select { |f| File.read(f, encoding: 'UTF-8') =~ pattern }
     assert_empty bad.map { |f| f.sub(ROOT + '/', '') }, 'these link to /core/, /projects/, /newsletter/ or /issues/ (offline)'
   end
+
+  def test_no_page_links_to_the_old_forum_address
+    pattern = %r{(?::|href=")(?:https?://(?:www\.)?jamoma\.org)?/forum(?:/|(?![\w-]))}
+    bad = Dir[File.join(ROOT, 'content', '**', '*.{textile,html}')].select { |f| File.read(f, encoding: 'UTF-8') =~ pattern }
+    assert_empty bad.map { |f| f.sub(ROOT + '/', '') }, '/forum/ is gone: link to /forums/users/ or /forums/developers/'
+  end
 end
