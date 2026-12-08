@@ -111,4 +111,3 @@ h3. Modular Components
 * "jcom.ui":components/jcom.ui.html
 * "jcom.unfocus":components/jcom.unfocus.html
 
-<%= render 'disqus_thread' %>

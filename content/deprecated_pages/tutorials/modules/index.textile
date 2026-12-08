@@ -159,4 +159,3 @@ h3. Video modules
 | "jmod.xfade%":/tutorials/modules/modules/jmod.xfade%25.html | Crossfade between two incoming video matrices |
 | "jmod.yfade%":/tutorials/modules/modules/jmod.yfade%25.html | Crossfade (Pan) a source to two outputs |
 
-<%= render 'disqus_thread' %>

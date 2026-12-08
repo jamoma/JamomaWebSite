@@ -39,4 +39,3 @@ NOTE: You first need Cygwin to be set up properly (needs to have the ruby, git, 
 
 Open the Cygwin terminal and run the same scripts as described for building on the Mac.
 
-<%= render 'disqus_thread' %>

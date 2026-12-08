@@ -92,4 +92,3 @@ h3. Summary
 * Parameters can be updated by sending OSC messages to the module.
 * Parameters can also be changed gradually by applying a ramp.
 
-<%= render 'disqus_thread' %>
