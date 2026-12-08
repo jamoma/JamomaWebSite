@@ -21,8 +21,8 @@ module OpenGraphHelper
 
   # The text cut at a word so that it fits in 200 characters, with an ellipsis if cut.
   def open_graph_excerpt(text, limit = 200)
-    return text if text.length <= limit
-    text[0, limit - 1].sub(/\s+\S*\z/, '').sub(/[\s,;:.-]+\z/, '') + '…'
+    text = text[0, limit - 1].sub(/\s+\S*\z/, '').sub(/[\s,;:.-]+\z/, '') + '…' if text.length > limit
+    text.sub(/:\z/, '.')
   end
 
   IMAGE_EXTENSIONS = /\.(png|jpe?g|gif|webp)(\?.*)?\z/i

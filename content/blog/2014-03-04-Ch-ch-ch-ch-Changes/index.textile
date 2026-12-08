@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Ch-ch-ch-ch-Changes
+description: "Changes decided at a Jamoma developer workshop: how models, views and modules are named, and a new arrangement of inlets and outlets."
 h1: Ch-ch-ch-ch-Changes
 kind: article
 menu: blog

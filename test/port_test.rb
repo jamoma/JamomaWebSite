@@ -247,4 +247,11 @@ class PortTest < Minitest::Test
     assert_nil open_graph_first_paragraph('<h1>none</h1>')
     assert_nil open_graph_first_paragraph(nil)
   end
+
+  def test_open_graph_excerpt_does_not_end_on_a_colon
+    assert_equal 'We now have feeds.', open_graph_excerpt('We now have feeds:')
+    assert_equal 'Fine.', open_graph_excerpt('Fine.')
+    cut = open_graph_excerpt(('word ' * 40) + 'lead in: ' + ('more ' * 40))
+    refute cut.end_with?(':')
+  end
 end

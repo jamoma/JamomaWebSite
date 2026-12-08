@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Jamoma 0.5.7 package for Max 6.1
+description: "A hand-crafted package for using Jamoma 0.5.7, the current stable release, with Max 6.1 or newer, and how to install it."
 h1: Jamoma 0.5.7 package for Max 6.1
 kind: article
 menu: blog

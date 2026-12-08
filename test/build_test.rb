@@ -8,6 +8,7 @@ Encoding.default_external = Encoding::UTF_8
 require 'minitest/autorun'
 require 'fileutils'
 require 'open3'
+require 'cgi'
 
 ROOT = File.expand_path('..', __dir__)
 
@@ -75,5 +76,17 @@ class BuildTest < Minitest::Test
       html = File.read(File.join(ROOT, 'output', page), encoding: 'UTF-8')
       assert_includes html, %(og:description" content="#{text}">), page
     end
+  end
+
+  # Every post has a usable description: not a date stamp, a bare address or a stray textile marker.
+  def test_blog_post_descriptions_are_usable
+    compile('SITE_DEPRECATED' => nil)
+    bad = Dir[File.join(ROOT, 'output', 'blog', '20*', 'index.html')].filter_map do |f|
+      d = CGI.unescapeHTML(File.read(f, encoding: 'UTF-8')[/og:description" content="([^"]*)"/, 1].to_s)
+      File.basename(File.dirname(f)) + ": #{d}" if d.length < 30 || d =~ /\AFirst posted|\AThis was first posted|\Ahttps?:|\A(Update|P=)/
+    end
+    assert_empty bad
+    html = File.read(File.join(ROOT, 'output', 'blog', '2011-03-12-jamoma-modular-052-released', 'index.html'), encoding: 'UTF-8')
+    assert_includes html, 'og:description" content="Jamoma Modular 0.5.2 for Mac is released.'
   end
 end

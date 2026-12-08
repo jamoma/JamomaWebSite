@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Jamoma 0.4.2 Released
+description: "Jamoma 0.4.2 adds the jmod.blur% module and several new components, and fixes crashes and file reading problems on Windows."
 kind: article
 menu: blog
 created_at: 2007-04-01

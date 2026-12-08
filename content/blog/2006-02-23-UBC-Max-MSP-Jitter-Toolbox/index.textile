@@ -1,6 +1,7 @@
 ---
 layout: post
 title: UBC Max/MSP/Jitter Toolbox
+description: "The UBC Max/MSP/Jitter Toolbox, developed by Keith Hamel, Bob Pritchard and Nancy Nisbet, takes a modular approach to Max/MSP development somewhat like Jamoma."
 kind: article
 menu: blog
 created_at: 2006-02-23

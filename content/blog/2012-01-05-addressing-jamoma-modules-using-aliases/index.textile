@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  Addressing Jamoma modules using aliases
+description: "A screencast of a new Jamoma feature: aliases for module names, so that the names of modules can be changed dynamically."
 kind: article
 menu: blog
 created_at: 2012-01-05
