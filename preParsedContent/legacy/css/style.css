@@ -1,0 +1,697 @@
+/* @override
+	http://localhost:3000/css/style.css */
+
+/* @group About
+ */
+
+/* This style sheet is made and edited in CSSEdit:
+	http://macrabbit.com/cssedit/
+	These days the program is known by a new name: espresso
+	http://macrabbit.com/espresso/
+	*/
+
+/* CSS Systems:
+	The stylesheet is based on the philosophy of CSS Systems 
+	- a top-down approach to architecting a site's CSS as proposed by Natalie Downe:
+	http://natbat.net/2008/Sep/28/css-systems/
+	http://www.slideshare.net/nataliedowne/css-systems-presentation
+	*/
+
+/* Rule blocks are loosely ordered by specificity:
+	- elements are grouped by the type of tag 
+		(for example Lists, links, blockquotes)
+	- classes are grouped by the affect 
+		(for example Notifications, pagination, content modules)
+	- ID’s	are grouped by the individual page component they affect 
+		(for example the Header, toolbar, nav)
+		*/
+
+/* @end */
+
+
+
+* {
+	margin: 0;
+	padding: 0;
+	font-family: 'Avant Garde', Avantgarde, 'Century Gothic', CenturyGothic, AppleGothic, sans-serif;
+	font-weight: 300;
+	text-transform: none;
+	word-spacing: 2px;
+	color: #424242;
+}
+
+body {
+	background: #fefefe;
+}
+
+a {
+	color: #8B004A;
+	text-decoration: none;
+	font-size: inherit;
+}
+
+a:link,
+a:visited {
+	
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+
+
+.caps {
+	font-weight: normal;
+	font-size: 100%;
+	font-style: normal;
+	text-decoration: none;
+}
+a .caps{
+	color: #8B004A;
+	
+}
+
+strong {
+	font-weight: bold;
+}
+
+em {
+	font-style: italic;
+}
+
+/* @end */
+
+/* @group Page structure */
+
+/* This section is for tags relating to the various sections of the pages, organised by structure/semantics */
+
+
+/* @group Header */
+
+#header img {
+	margin-top: 40px;
+	padding: 0;
+	width: 128px;
+	height: 128px;
+}
+
+#header h1 {
+	margin-top: -50px;
+	padding: 0;
+	font-size: 128px;
+	color: #666;
+}
+
+#header p {
+	margin-top: -24px;
+	padding: 0;
+	font-size: 28px;
+	color: #8B004A;
+}
+
+
+/* @end */
+
+
+/* @group Main content */
+
+#main {
+	width: 90%;
+  	height: 100%;
+	margin: 2% 5% 2% 5%;
+  }
+
+#main p {
+	margin: 20px 0;
+	font-size: 14px;
+	line-height: 20px;
+	text-align: justify;
+}
+
+#main blockquote p {
+	margin-right: 30px;
+	margin-left: 30px;
+	color: #797979;
+}
+
+#main ul, #main ol {
+	padding-top:0;
+	list-style-position: inside;
+	list-style-image: none;
+	padding-left: 2em;
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+#main li {	
+	font-size: 14px;
+	font-weight:100;
+	list-style-position: outside;
+	list-style-image: url(/images/bullet.png);
+	clear: none;
+	text-align: justify;
+	margin: 0 30px 12px 10px;
+	line-height: 20px;
+}
+
+/* @group Headings */
+
+#main h1, #main_nabble h1 {
+	font-size: 24px;
+	font-weight:100;
+	padding-top: 1em;
+	margin: 0;
+	padding-left: 0;
+}
+
+
+#main h1 a, #main_nabble h1 a {
+	font-size: 24px;
+	font-weight:100;
+	padding-top: 1em;
+	margin: 0;
+	padding-left: 0;
+	color: #8B004A;
+	text-decoration: none;
+}
+
+#main h1 a:hover, #main_nabble h1 a:hover {
+	text-decoration: underline;
+}
+
+
+#main h2 {
+	font-size: 18px;
+	font-weight:200;
+	color: #555;
+	border-bottom: 1px solid #bebebe;
+	padding-top: 1em;
+	padding-left: 0;
+	margin: 0;
+}
+
+#main h3 {
+	color: #888;
+	border-bottom: 1px solid #333;
+	font-size: 18px;
+	font-weight:100;
+	margin-top: 20px;
+	margin-bottom: 10px;
+}
+
+#main h4{
+	color: #777;
+	font-size: 14px;
+	font-weight: bold;
+	clear: left;
+	padding-top: 9px;
+	padding-bottom: 6px;
+}
+
+#main h5 {
+	
+}
+
+#main h6 {
+	font-size: 12px;
+	font-weight:100;
+	line-height: 1.2;
+}
+
+
+
+/* @end */
+
+/* @group Code and pre */
+
+#main pre, #inline pre{
+	margin: 20px 0;
+	background-color: #393938;
+	-moz-box-shadow: 0 0 5px #4a4a4a;
+	-webkit-box-shadow: 0 0 5px #4a4a4a;
+	box-shadow: 0 0 5px #4a4a4a;
+	color: #ffffff;
+	padding: 10px;
+	font-family: "Andale Mono", "Courier New", Courier, mono;
+}
+
+#inline pre {
+	font-size: 12px;
+}
+
+pre .max, pre code{
+	color: #ffffff;
+	font-family: "Andale Mono", "Courier New", Courier, mono;
+}
+
+p code, li code {
+	font-family: "Andale Mono", "Courier New", Courier, mono;
+	color: #393938;
+	font-size: 14px;
+}
+
+.max{
+	color: #000000;
+}
+
+/* @end */
+
+/* @group Column */
+
+#column {
+	column-count: 2;
+	-moz-column-count: 2;
+	-webkit-column-count: 2;
+	moz-column-gap: 20px;
+	column-gap: 20px;
+	-moz-column-rule: 1px solid #ddccb5;
+	-webkitcolumn-rule: 1px solid #ddccb5;
+	column-rule: 1px solid #ddccb5;
+}
+
+.keepInOneColumn{
+	width: 90%;
+	display: inline-block;
+}
+
+.keepInOneColumn p{
+	width: 50%;
+	clear: none;
+	float: left;
+	text-align: justify;
+}
+
+
+
+/* @end */
+
+/* @group Table */
+
+#main table {
+	font-size: 14px;
+	margin: 25px;
+	text-align: left;
+	border-collapse: collapse;
+}
+
+#main tr {
+	left: 0;
+	padding-left: 0px;
+	margin-left: 0px;
+	padding-right: 10px;
+}
+
+#main th {
+	font-size: 13px;
+	font-weight: normal;
+	vertical-align: top;
+	list-style-type: none;
+	list-style-position: outside;
+	list-style-image: none;
+	padding: 8px;
+	background: #d3cfd2;
+	border-top: 4px solid #d3cfd2;
+	border-bottom: 1px solid #fff;
+	color: #980059;
+}
+
+#main td {
+	font-size: 12px; 
+	vertical-align: top;
+	list-style-type: none;
+	list-style-position: outside;
+	list-style-image: none;
+	padding: 8px;
+	background: #f1f1f1; 
+	border-bottom: 1px solid #fff;
+	color: #505050;
+	border-top: 1px solid transparent;
+}
+
+#main tr:hover td
+{
+	background: #e1e1e1;
+	color: #424242;
+}
+
+/* @end */
+
+/* @end */
+
+/* @group Footer */
+
+#footer {
+	width: 100%;
+	padding-bottom: 0;
+	margin-bottom: -40px;
+	padding-top: 100px;
+	text-align: justify;
+}
+
+#footer hr {
+	height: 1px;
+	color: #ccc;
+	background-color: #ccc;
+	border: 0 none;
+}
+
+#footer p {
+	display: block;
+	font-size: 12px;
+	color: #aaa;
+}
+
+#footer a {
+	font-size: 12px;
+}
+
+p.contact {
+	float: right;
+	text-align: right;
+	width: 50%;
+}
+
+/* @end */
+
+
+
+p.button {
+/*	display: block;*/
+/*	float: left;*/
+display: inline-block;
+	background: #8B004A;
+	color: #fff;
+	border-color: #fff;
+	border-width: 20px;
+	margin: 20px;
+	padding: 20px;
+}
+
+p.button a {
+	color: #eee;
+	font-size: 24px;
+	text-align: center;
+}
+
+
+/* @group Fancybox/images */
+
+a.image, a.fancybox{
+	max-width: 100%;
+	box-shadow:0px 5px 20px #3B3B3B;
+		-webkit-box-shadow: 0px 5px 20px #A4A4A4;
+		-moz-box-shadow: 0px 5px 20px #bbbdbd;
+	border: 1px double #c1c1c1;
+	padding: px;
+	display: inline-block;
+	padding-top: 5px;
+	padding-right: 5px;
+	padding-left: 5px;
+	margin-top: 20px;
+	margin-bottom: 20px;
+	background-color: #fefffe;
+}
+
+a.image img, a.fancybox img{
+	border: 1px double #c1c1c1;
+	max-width: 100%;
+}
+
+/*div.imageZoom:before{
+	-webkit-box-shadow: 0px 5px 20px #A4A4A4;
+	 pour ombre supérieure 
+}*/
+
+div.imageZoom{
+	margin-right: 5%;
+	margin-left: 5%;
+	width: 90%;
+}
+
+a.image:hover, a.fancybox:hover {
+	-webkit-box-shadow: 0px 0px 30px #8CB7FF;
+	-moz-box-shadow: 0px 0px 30px #8CB7FF;
+	-o-box-shadow: 0px 0px 30px #8CB7FF;
+	box-shadow: 0px 0px 30px #8CB7FF;
+
+	transition: all 0.2s ease-in;
+	-moz-transition: all 0.2s ease-in-out;
+	-o-transition: all 0.2s ease-in-out;
+	-webkit-transition: all 0.2s ease-in-out;
+
+}
+
+.fancycode .fancybox{
+	display: inline-block;
+	text-align: center;
+	-moz-box-shadow: none;
+	-webkit-box-shadow: none;
+	box-shadow: none;
+	text-decoration: underline;
+	border-style: none;
+}
+
+.fancycode .fancybox:hover{
+	display: inline-block;
+	text-align: center;
+	-moz-box-shadow: none;
+	-webkit-box-shadow: none;
+	box-shadow: none;
+	text-decoration: underline;
+	border-style: none;
+}
+
+/* @end */
+
+/* @end */
+
+/* @group Page specifics */
+
+/* This section is for css specific to a certain type of pages, e.g. blog or tutorials */
+
+/* @group Blog */
+
+.categories {
+	padding-right: 0;
+	padding-left: 0;
+	list-style-type: none;
+	display: block;
+	width: 100%;
+	margin-top: 0;
+	margin-left: 0;
+	margin-right: 0;
+	padding-bottom: 20px;
+	text-align: justify;
+}
+
+.category {
+	border-radius: 8px;
+	font-size: 10px;
+	margin: 0;
+	background-color: #efefef;
+	display: inline;
+	padding: 0 10px 0.1em;
+}
+
+.cloud{
+	text-align: center;
+}
+
+.cloud a {
+	background-color: #efefef;
+	border-radius: 8px;
+	line-height: 25px;
+	white-space: nowrap;
+	margin: 0;
+	display: inline;
+	padding: 0 0.5em;
+}
+
+.dateAuthor {
+	text-align: left;
+	font-size: 14px;
+	padding-top: 1em;
+	padding-bottom: 1em;
+	color: #90908d;
+}
+
+.post {
+	border-radius: 15px;
+	padding: 10px;
+	margin-top: 2em;
+	#margin-bottom: 100px;
+	border-width: 1px;
+	border-color: #e6e6e6;
+}
+
+/*.post:hover{
+	background-color: #f8f8f8;
+	-moz-box-shadow: inset 0 0 20px #ffffff;
+	-webkit-box-shadow: inset 0 0 20px #ffffff;
+	box-shadow: inset 0 0 20px #ffffff;
+}*/
+
+/*.post:after{
+content:"~";
+color:black;
+text-align: center;
+margin-left: 50%;
+font: 3em "Corsiva Hebrew";
+}*/
+
+h2 + .postPreview{
+	margin-top: 75px;
+}
+
+.postPreview{
+	float: left;
+	display: block;
+	width: 100%;
+	border-bottom: 1px solid #d6d6d5;
+}
+
+.postPreview:hover{
+	background-color: #f8f8f8;
+}
+.date{
+	clear: both;
+	display: inline;
+}
+
+.top{
+	color: #383838;
+	text-align: left;
+	text-transform: lowercase;
+	font-variant: small-caps;
+	font-size: 20pt;
+	font-weight: bold;
+	text-decoration: none;
+}
+
+.comments{
+	padding-top: 2em;
+	padding-bottom: 2em;
+	border-top: 1px solid #aeaeae;
+	border-bottom: 1px solid #aeaeae;
+	height: 1em;
+}
+
+article blockquote{
+	border-left: 0.5em solid #8B004A;
+	background-color: #efefef;
+}
+
+
+/* @end */
+
+/* @group Front */
+
+/*
+.title
+{
+  left: 60px;
+  width: 600px;
+  height: 90px;
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  border-bottom-color: #d5d5d5;
+  margin-top: 35px;
+}
+*/
+
+#main h2.frontH2 {
+	border-bottom-style: none;
+	text-align: center;
+}
+
+#main .frontP {
+	text-align: center;
+}
+
+#main table.frontTable {
+	text-align: center;
+	font-size: 14px;
+	margin: 70px 0 0 0;
+	border-collapse: collapse;
+}
+
+#main table.frontTable td {
+/*	font-size: 12px; */
+	vertical-align: middle;
+/*	list-style-type: none;
+	list-style-position: outside;
+	list-style-image: none;
+*/	background-color: #ffffff;
+	padding: 5px 10px 0 10px;
+	margin: 0;
+	width: 33%;
+}
+
+
+#main table.frontTable td h3 {
+	border-bottom-style: none;
+	color: #666;
+	font-size: 24px;
+}
+
+
+/* @end */
+
+/* @group Modular */
+
+
+
+.modularGreatStuff {
+	overflow: hidden;
+}
+
+.imageInlineLeft {
+	float: left;
+	display: inline;
+	margin: 0 15px 5px 0;
+}
+
+.imageInlineRight {
+	float: right;
+	display: inline;
+	margin: 0 0 5px 15px;
+}
+
+/* @end */
+
+/* @group Tutorials */
+
+/*.note:before, .note:after, q:before, q:after		{ content: ""; }
+.note, q												{ quotes: "" ""; }
+.note{
+	margin-top: 2em;
+	border: 1px solid #c0c1c1;
+	padding: 10px;
+	border-radius:8px;
+	background-color: #fffeff;
+}
+.note:before{
+	content:url(pencil.png);
+	float: left;
+	padding-right: 20px;
+	padding-left: 5px;
+	padding-top: 5px;
+	background-color: #fffeff;
+}
+.note p{
+	padding: 5px;
+	margin: 0;
+}*/
+
+span.seq, figurePointer{
+	background-color: #97c8ff;
+	border-radius: 01em;
+	padding-right: 0.35em;
+	padding-left: 0.35em;
+	border: 1px solid #b1b1b1;
+}
+
+/* @end */
+
+/* @end */

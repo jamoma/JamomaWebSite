@@ -42,3 +42,16 @@
 /categories/release/
 /categories/Asbjørn-Scaatun/
 /categories/
+/css/style.css
+/images/favicon.ico
+/images/jamoma-main.png
+/fancyBox/lib/jquery-1.8.2.min.js
+/fancyBox/lib/jquery.mousewheel-3.0.6.pack.js
+/fancyBox/source/jquery.fancybox.js
+/fancyBox/source/jquery.fancybox.css
+/fancyBox/source/helpers/jquery.fancybox-buttons.css
+/fancyBox/source/helpers/jquery.fancybox-buttons.js
+/fancyBox/source/helpers/jquery.fancybox-media.js
+/fancyBox/source/helpers/jquery.fancybox-thumbs.css
+/fancyBox/source/helpers/jquery.fancybox-thumbs.js
+/fancyBox/source/fancybox_sprite.png

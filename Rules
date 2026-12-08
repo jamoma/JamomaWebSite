@@ -306,6 +306,7 @@ postprocess do
   require 'fileutils'
   out = @config[:output_dir] || 'output'
   { 'content/.htaccess'           => "#{out}/.htaccess",
+    'preParsedContent/legacy'     => out,
     'preParsedContent/modules'    => "#{out}/tutorials/modules",
     'preParsedContent/prism'      => "#{out}/prism" }.each do |src, dest|
     next unless File.exist?(src)
