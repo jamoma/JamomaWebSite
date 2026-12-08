@@ -41,3 +41,4 @@
 /categories/AES/
 /categories/release/
 /categories/Asbjørn-Scaatun/
+/categories/
