@@ -60,9 +60,10 @@
     og_description = og_item[:description]
     og_description = open_graph_first_paragraph(og_pre) if og_description.to_s.strip.empty?
     og_image = og_item[:image] || open_graph_image(og_pre, og_url)
+    og_image_alt = og_item[:image_alt] || (og_item[:image] ? nil : open_graph_image_alt(og_pre, og_url))
   %>
   <%= open_graph_tags(title: og_item[:title], url: og_url, description: og_description,
-                      type: og_item[:kind] == 'article' ? 'article' : 'website', image: og_image) %>
+                      type: og_item[:kind] == 'article' ? 'article' : 'website', image: og_image, image_alt: og_image_alt) %>
 
 	<!-- you don't need to keep this, but it's cool for stats! -->
 	<meta name="generator" content="nanoc <%= Nanoc::VERSION %>"> 
