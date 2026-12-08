@@ -31,7 +31,7 @@ git@github.com:jamoma/JamomaDoc.git
 </code>
 </pre>
 
-If you do not feel like using Git, an archive of the project can also be "downloaded":http://github.com/jamoma/JamomaDoc/archives/master as a .zip compressed file for example.
+If you do not feel like using Git, an archive of the project can also be "downloaded":https://github.com/jamoma/JamomaDoc/archive/refs/heads/master.zip as a .zip compressed file for example.
 
 We will also add pretty soon a dedicated place on "Jamoma":http://jamoma.org to access this growing documentation.
 

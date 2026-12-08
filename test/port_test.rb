@@ -112,4 +112,12 @@ class PortTest < Minitest::Test
     bad = Dir[File.join(ROOT, 'content', '**', '*.{textile,html}')].select { |f| File.read(f, encoding: 'UTF-8') =~ pattern }
     assert_empty bad.map { |f| f.sub(ROOT + '/', '') }, '/forum/ is gone: link to /forums/users/ or /forums/developers/'
   end
+
+  # The old repositories were merged into JamomaCore (or deleted); `dev` is gone.
+  def test_no_page_links_to_dead_github_repositories_or_branches
+    pattern = %r{github\.com/(?:tap/Jamoma|jamoma/(?:JamomaModular|JamomaDSP|ObjectiveMax|Plugtastic)\b)|JamomaCore/(?:blob|tree)/dev\b|JamomaDoc/archives|Shared/jamomalib\.rb}
+    bad = Dir[File.join(ROOT, 'content', '**', '*.{textile,html}')].reject { |f| f.include?('/deprecated_pages/') }
+                                                              .select { |f| File.read(f, encoding: 'UTF-8').lines.any? { |l| l =~ pattern && l !~ /^(url = |\s*url = )/ } }
+    assert_empty bad.map { |f| f.sub(ROOT + '/', '') }, 'dead GitHub link: use jamoma/JamomaCore (master) or drop the link'
+  end
 end

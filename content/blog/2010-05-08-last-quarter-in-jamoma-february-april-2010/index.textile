@@ -27,11 +27,11 @@ Further, Jamoma developers Pascal Baltazar and Théo de la Hogue from the Virage
 
 h2. Jamoma Audio Graph:
 
-The framework, formally know as Jamoma Multicore, was extended and refined during the last months. The essential idea is to allow flexible and dynamic multichannel audio connections within Max/MSP without having to draw zillions of patch-cords between objects. By using this approach, we are also able to do ``Live patching'' in Max/MSP, meaning that you can change patch cord connection without MSP audio dropouts. It already works quite stable and we have started to test drive and combining it with the spatialization modules in the Jamoma Modular framework - check out the git branch "http://github.com/tap/JamomaModular/tree/0.6-nodelib-and-multicore":http://github.com/tap/JamomaModular/tree/0.6-nodelib-and-multicore. Feedback is welcome! We also have a working version of Jamoma Audio Graph for the environments PureData and Ruby.
+The framework, formally know as Jamoma Multicore, was extended and refined during the last months. The essential idea is to allow flexible and dynamic multichannel audio connections within Max/MSP without having to draw zillions of patch-cords between objects. By using this approach, we are also able to do ``Live patching'' in Max/MSP, meaning that you can change patch cord connection without MSP audio dropouts. It already works quite stable and we have started to test drive and combining it with the spatialization modules in the Jamoma Modular framework - check out the git branch 0.6-nodelib-and-multicore. Feedback is welcome! We also have a working version of Jamoma Audio Graph for the environments PureData and Ruby.
 
 h2. NodeLib:
 
-The implementation of the proposal of the NIME08 and ICMC08 papers made huge improvements through recent work by Théo and Tim. Check out the branch "http://github.com/tap/JamomaModular/tree/0.6-nodelib-and-multicore":http://github.com/tap/JamomaModular/tree/0.6-nodelib-and-multicore and enjoy testing OSC wildcards and other things. Feedback is also highly appreciated!
+The implementation of the proposal of the NIME08 and ICMC08 papers made huge improvements through recent work by Théo and Tim. Check out the branch 0.6-nodelib-and-multicore and enjoy testing OSC wildcards and other things. Feedback is also highly appreciated!
 
 h2. Workshops:
 
