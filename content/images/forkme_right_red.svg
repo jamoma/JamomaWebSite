@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="149" height="149" viewBox="0 0 149 149">
+  <title>Fork me on GitHub</title>
+  <defs><filter id="s" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-opacity=".5"/></filter></defs>
+  <polygon points="0,0 52,0 149,97 149,149" fill="#aa0000" filter="url(#s)"/>
+  <polygon points="0,0 52,0 149,97 149,149" fill="none" stroke="#fff" stroke-opacity=".35" stroke-dasharray="3 2" transform="translate(0,0)"/>
+  <text transform="rotate(45 75 75)" x="75" y="57" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="13" fill="#fff" style="text-shadow:0 -1px 0 rgba(0,0,0,.5)">Fork me on GitHub</text>
+</svg>
