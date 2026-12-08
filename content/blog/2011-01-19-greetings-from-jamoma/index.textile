@@ -30,6 +30,6 @@ Now enough looked back at 2010. What is next? Thanks to "BEK":http://bek.no ’s
 
 The first version of the schedule has been published on the "forum":http://jamoma-forums-mailing-lists.3076123.n2.nabble.com/Schedule-for-upcoming-development-workshop-at-BEK-tp5912227p5912227.html. The workshop aims at fixing some issues, bringing some new features and enhance a number of areas. It will also be the occasion for the team to review our roadmap and discuss the future of Jamoma with attention.
 
-While the list of participants for this workshop is already booked, interested users are more than welcome to get in touch with developers through the "mailing lists/forum":/forum/ to submit feature requests and issues you would like us to consider for future developments. More than anything, Jamoma is community driven and we certainly value users’ feedback.
+While the list of participants for this workshop is already booked, interested users are more than welcome to get in touch with developers through the "mailing lists/forum":/forums/users/ to submit feature requests and issues you would like us to consider for future developments. More than anything, Jamoma is community driven and we certainly value users’ feedback.
 
 Thanks for your continuous support. Best,

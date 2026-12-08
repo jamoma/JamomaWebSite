@@ -23,4 +23,4 @@ Grab the installer from the "download page":/download/.
 
 If you also use TapTools, be sure to install "the latest beta":http://74objects.com/taptools4/.
 
-If you experience any problems with this installer, please report, either in the comment field for this post or via the "forums and mailing lists":/forum/.
+If you experience any problems with this installer, please report, either in the comment field for this post or via the "forums and mailing lists":/forums/users/.
