@@ -18,6 +18,10 @@ on:
         description: 'Only list what would be uploaded (master only)'
         type: boolean
         default: true
+      delete_preview:
+        description: 'List what is on the server but not in the site (changes nothing; overrides the dry run option)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -53,10 +57,13 @@ jobs:
           DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+          DELETE_PREVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.delete_preview }}
         run: |
           key="$RUNNER_TEMP/deploy_key"
           install -m 600 /dev/null "$key"
           printf '%s\n' "$DEPLOY_SSH_KEY" > "$key"
           export DEPLOY_KEY_FILE="$key"
-          if [ "$DRY_RUN" = "true" ]; then scripts/deploy.sh --dry-run; else scripts/deploy.sh; fi
+          if [ "$DELETE_PREVIEW" = "true" ]; then scripts/deploy.sh --delete-preview
+          elif [ "$DRY_RUN" = "true" ]; then scripts/deploy.sh --dry-run
+          else scripts/deploy.sh; fi
           rm -f "$key"
