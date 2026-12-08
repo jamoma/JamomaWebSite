@@ -151,4 +151,24 @@ class PortTest < Minitest::Test
     end
     assert_empty bad, 'use the new address from test/redirected_urls.json'
   end
+
+  # Open Graph / Twitter card tags of the head layout (lib/open_graph.rb).
+  def test_open_graph_tags
+    html = open_graph_tags(title: 'Jamoma "0.6" <b>& more</b>', url: 'https://jamoma.org/blog/x/', description: "A  \n lead <em>text</em> & more", type: 'article')
+    assert_includes html, '<meta property="og:title" content="Jamoma &quot;0.6&quot; &amp; more">'
+    assert_includes html, '<meta property="og:type" content="article">'
+    assert_includes html, '<meta property="og:url" content="https://jamoma.org/blog/x/">'
+    assert_includes html, '<meta property="og:description" content="A lead text &amp; more">'
+    assert_includes html, '<meta property="og:site_name" content="Jamoma">'
+    assert_includes html, '<meta property="og:image" content="https://jamoma.org/images/og-image.png">'
+    assert_includes html, '<meta name="twitter:card" content="summary_large_image">'
+  end
+
+  def test_open_graph_description_is_cut_at_a_word_and_has_a_fallback
+    long = open_graph_tags(title: 't', url: 'u', description: ('word ' * 100))
+    desc = long[/og:description" content="([^"]*)"/, 1]
+    assert_operator desc.length, :<=, 200
+    assert desc.end_with?('word…'), desc
+    assert_includes open_graph_tags(title: 't', url: 'u', description: ' '), 'og:description" content="Jamoma'
+  end
 end

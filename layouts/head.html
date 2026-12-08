@@ -51,6 +51,19 @@
   <!-- Title -->
 	<title>Jamoma - <%= @item[:title].to_s.gsub(/<\/?[^>]*>/, "") %></title>
 		
+  <!-- Open Graph / Twitter card (link previews) -->
+  <%
+    og_item = @item
+    og_description = og_item[:description]
+    if og_description.to_s.strip.empty? && !og_item.identifier.to_s.start_with?('/categories/')
+      pre = og_item.compiled_content(snapshot: :pre) rescue ''
+      og_description = pre[/<p[^>]*>(.*?)<\/p>/m, 1]
+    end
+    og_path = og_item.path.to_s.sub(/index\.html\z/, '')
+  %>
+  <%= open_graph_tags(title: og_item[:title], url: OpenGraphHelper::SITE_URL + og_path, description: og_description,
+                      type: og_item[:kind] == 'article' ? 'article' : 'website', image: og_item[:image]) %>
+
 	<!-- you don't need to keep this, but it's cool for stats! -->
 	<meta name="generator" content="nanoc <%= Nanoc::VERSION %>"> 
 </head>
