@@ -76,6 +76,7 @@ Try it first with the manual run (Actions, site, Run workflow, "dry run" ticked)
 | `lib/` | Nanoc helpers and filters (blog and category pages, `fancyImage`, the `pretextile` filter) |
 | `Rules` | which items are compiled how and where they are written |
 | `preParsedContent/` | module documentation and Prism, copied unchanged into `output/` |
+| `archive/` | kept for reference, not part of the build: the support files of the old `/tutorials/` pages (`archive/old-tutorials-assets/`) |
 | `scripts/`, `test/` | checks, deploy script, screenshot comparison (`scripts/screenshots.md`), tests |
 
 ## Credits

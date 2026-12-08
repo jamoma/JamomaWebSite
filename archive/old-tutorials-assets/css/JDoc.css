@@ -1,0 +1,631 @@
+<!DOCTYPE HTML>
+<html lang="en">
+
+  <head>
+	<meta charset="utf-8">
+	<link rel="shortcut icon" href="/images/favicon.ico" type="image/x-icon" />
+	<link href="http://feeds.feedburner.com/Jamoma" rel="alternate" title="Jamoma News" type="application/atom+xml" />
+	<title>Jamoma - </title>
+	
+	<link rel="stylesheet" type="text/css" href="/css/style.css" media="screen">
+
+	<!-- Add jQuery library -->
+<script type="text/javascript" src="/fancyBox/lib/jquery-1.8.2.min.js"></script>
+
+<!-- Add mousewheel plugin (this is optional) -->
+<script type="text/javascript" src="/fancyBox/lib/jquery.mousewheel-3.0.6.pack.js"></script>
+
+<!-- Add fancyBox main JS and CSS files -->
+<script type="text/javascript" src="/fancyBox/source/jquery.fancybox.js?v=2.1.3"></script>
+<link rel="stylesheet" type="text/css" href="/fancyBox/source/jquery.fancybox.css?v=2.1.2" media="screen" />
+
+<!-- Add Button helper (this is optional) -->
+<link rel="stylesheet" type="text/css" href="/fancyBox/source/helpers/jquery.fancybox-buttons.css?v=1.0.5" />
+<script type="text/javascript" src="/fancyBox/source/helpers/jquery.fancybox-buttons.js?v=1.0.5"></script>
+
+<!-- Add Thumbnail helper (this is optional) -->
+<link rel="stylesheet" type="text/css" href="/fancyBox/source/helpers/jquery.fancybox-thumbs.css?v=1.0.7" />
+<script type="text/javascript" src="/fancyBox/source/helpers/jquery.fancybox-thumbs.js?v=1.0.7"></script>
+
+<!-- Add Media helper (this is optional) -->
+<script type="text/javascript" src="/fancyBox/source/helpers/jquery.fancybox-media.js?v=1.0.5"></script>
+
+<script type="text/javascript">
+	$(document).ready(function() {
+		/*
+		 *  Simple image gallery. Uses default settings
+		 */
+
+		$('.fancybox').fancybox();
+
+		/*
+		 *  Different effects
+		 */
+
+		// Change title type, overlay closing speed
+		$(".fancybox-effects-a").fancybox({
+			helpers: {
+				title : {
+					type : 'outside'
+				},
+				overlay : {
+					speedOut : 0
+				}
+			}
+		});
+
+		// Disable opening and closing animations, change title type
+		$(".fancybox-effects-b").fancybox({
+			openEffect  : 'none',
+			closeEffect	: 'none',
+
+			helpers : {
+				title : {
+					type : 'over'
+				}
+			}
+		});
+
+		// Set custom style, close if clicked, change title type and overlay color
+		$(".fancybox-effects-c").fancybox({
+			wrapCSS    : 'fancybox-custom',
+			closeClick : true,
+
+			openEffect : 'none',
+
+			helpers : {
+				title : {
+					type : 'inside'
+				},
+				overlay : {
+					css : {
+						'background' : 'rgba(238,238,238,0.85)'
+					}
+				}
+			}
+		});
+
+		// Remove padding, set opening and closing animations, close if clicked and disable overlay
+		$(".fancybox-effects-d").fancybox({
+			padding: 0,
+
+			openEffect : 'elastic',
+			openSpeed  : 150,
+
+			closeEffect : 'elastic',
+			closeSpeed  : 150,
+
+			closeClick : true,
+
+			helpers : {
+				overlay : null
+			}
+		});
+
+		/*
+		 *  Button helper. Disable animations, hide close button, change title type and content
+		 */
+
+		$('.fancybox-buttons').fancybox({
+			openEffect  : 'none',
+			closeEffect : 'none',
+
+			prevEffect : 'none',
+			nextEffect : 'none',
+
+			closeBtn  : false,
+
+			helpers : {
+				title : {
+					type : 'inside'
+				},
+				buttons	: {}
+			},
+
+			afterLoad : function() {
+				this.title = 'Image ' + (this.index + 1) + ' of ' + this.group.length + (this.title ? ' - ' + this.title : '');
+			}
+		});
+
+
+		/*
+		 *  Thumbnail helper. Disable animations, hide close button, arrows and slide to next gallery item if clicked
+		 */
+
+		$('.fancybox-thumbs').fancybox({
+			prevEffect : 'none',
+			nextEffect : 'none',
+
+			closeBtn  : false,
+			arrows    : false,
+			nextClick : true,
+
+			helpers : {
+				thumbs : {
+					width  : 50,
+					height : 50
+				}
+			}
+		});
+
+		/*
+		 *  Media helper. Group items, disable animations, hide arrows, enable media and button helpers.
+		*/
+		$('.fancybox-media')
+			.attr('rel', 'media-gallery')
+			.fancybox({
+				openEffect : 'none',
+				closeEffect : 'none',
+				prevEffect : 'none',
+				nextEffect : 'none',
+
+				arrows : false,
+				helpers : {
+					media : {},
+					buttons : {}
+				}
+			});
+
+		/*
+		 *  Open manually
+		 */
+
+		$("#fancybox-manual-a").click(function() {
+			$.fancybox.open('1_b.jpg');
+		});
+
+		$("#fancybox-manual-b").click(function() {
+			$.fancybox.open({
+				href : 'iframe.html',
+				type : 'iframe',
+				padding : 5
+			});
+		});
+
+		$("#fancybox-manual-c").click(function() {
+			$.fancybox.open([
+				{
+					href : '1_b.jpg',
+					title : 'My title'
+				}, {
+					href : '2_b.jpg',
+					title : '2nd title'
+				}, {
+					href : '3_b.jpg'
+				}
+			], {
+				helpers : {
+					thumbs : {
+						width: 75,
+						height: 50
+					}
+				}
+			});
+		});
+
+
+	});
+</script>
+<style type="text/css">
+	.fancybox-custom .fancybox-skin {
+		box-shadow: 0 0 50px #222;
+	}
+</style>
+	
+	<!-- you don't need to keep this, but it's cool for stats! -->
+	<meta name="generator" content="nanoc 3.6.2"> 
+</head>
+
+
+
+
+
+ 		
+
+  <body>
+	  	<header id="header">
+		<p align="center"><a href="/"><img alt="Jamoma" src="/images/jamoma-main.png"/></a></p>
+		<h1 align="center">Jamoma</h1>
+		<p align="center">Modular Patching and Programming for Realtime&nbsp;Media</p>
+	</header>
+
+	  
+	  <section id="main">
+		  <h1 class="top"></h1>
+		  <p>@import&nbsp;url(http://fonts.googleapis.com/css?family=Inconsolata&amp;subset=latin);</p>
+<p>/* @group Resets&nbsp;*/</p>
+<p>html, body, div, span, a, img,<br />
+h1, h2, h3, h4, h5, h6, hgroup, p,<br />
+dl, dialog, dt, dd, ol, ul, li, <br />
+abbr, acronym, address, b, big, blockquote, <br />
+cite, code, del, dfn, em, i, ins, kbd, pre, q, <br />
+samp, tt, var, small, strong, sub, sup, <br />
+object, iframe, form, fieldset, label, legend, <br />
+table, caption, tbody, tfoot, thead, tr, th, td,<br />
+article, aside, footer, header, nav, section,<br />
+figure, menu, time, mark, audio, video						{ font-family: inherit; font-size: 100%; font-weight: inherit; font-style: inherit; vertical-align: baseline; white-space: normal; text-align: left; margin: 0; padding: 0; border: 0; outline: 0; background: transparent; }<br />
+textarea													{ font-family: inherit; font-size: 100%; font-weight: normal; font-style: normal; white-space: normal; text-align: left; margin: 0; padding: 0; }<br />
+article, aside, footer, header, nav, section,<br />
+dialog, figure, hgroup, menu								{ display: block;&nbsp;}</p>
+<p>h1, h2, h3, h4, h5, h6										{ font-size: 100%; font-weight: normal;<br />
+	letter-spacing: 0;<br />
+	color: #2b2b2b;<br />
+}</p>
+<p>del, ins													{ text-decoration: none; }<br />
+ol, ul														{ list-style: none; }<br />
+nav ul														{ list-style-type: none; }<br />
+table														{ border-collapse: separate; border-spacing: 0; background-color: transparent; width: auto; height: auto; }<br />
+:focus														{ outline: 0; }<br />
+blockquote:before, blockquote:after, q:before, q:after		{ content: &#8220;&#8221;; }<br />
+blockquote, q												{ quotes: &#8220;&#8221; &#8220;&#8221;; }<br />
+input														{ margin: 0;&nbsp;}</p>
+<p>/* @end&nbsp;*/</p>
+<p>body {<br />
+	/<strong>text-transform: none;</strong>/<br />
+	color: #323232;<br />
+	font: 0.8em/1.5em Arial, &#8220;Helvetica Neue Light&#8221;, &#8220;HelveticaNeue-Light&#8221;, &#8220;Helvetica Neue&#8221;, Helvetica, Arial;<br />
+	/<strong>letter-spacing: 0.1em;</strong>/<br />
+	-webkit-font-smoothing:antialiased;<br />
+	text-align: justify;<br />
+	z-index: 1;<br />
+}</p>
+<p>a {<br />
+	color: #990062;<br />
+	text-decoration: none;<br />
+	border-bottom: 1px dotted rgba(153,0,98,<span class="caps">0.25</span>);<br />
+}</p>
+<p>p{<br />
+	/<strong>margin-top: 2em;</strong>/<br />
+	text-align: justify;<br />
+}</p>
+<p>li{<br />
+	background: url(./images/bullet.png) no-repeat left center;<br />
+	padding-left: 10px;<br />
+}</p>
+<p>code{<br />
+	font-family: Inconsolata, &#8220;Courier New&#8221;, Courier, mono;<br />
+	background-color: #fdfeda;<br />
+	padding-left: 0.2em;<br />
+	padding-right: 0.2em;<br />
+}</p>
+<p>.samp{<br />
+	font-family: &#8220;Courier New&#8221;, Courier, mono;<br />
+}<br />
+#doc{<br />
+	margin-left: 20%;<br />
+	padding-left: 20px;<br />
+	background: rgba(254,255,254,<span class="caps">0.9</span>) url(images/border2.png) repeat-y;<br />
+	box-shadow:0px 0px 7px #<span class="caps">3B3B3B</span>;<br />
+		-webkit-box-shadow: 0px 0px 7px #<span class="caps">A4A4A4</span>;<br />
+		-moz-box-shadow: 0px 0px 7px&nbsp;#bbbdbd;</p>
+<p>}</p>
+<p>#doc:before{<br />
+	content: url(images/JamomaDoc-01.png);<br />
+	background: url(images/JamomaDoc-01.png) no-repeat fixed;<br />
+	/<strong>width: 100px;<br />
+	height: 100px;</strong>/<br />
+	position: fixed;<br />
+	top: 0;<br />
+	left: 0;<br />
+	z-index: -10;<br />
+}<br />
+.textSection{<br />
+	margin-top: 2em;<br />
+	/<strong>margin-left: 20%;</strong>/<br />
+	margin-right: 20%;<br />
+	padding-left: 10px;<br />
+}</p>
+<p>blockquote{<br />
+	margin-top: 2em;<br />
+	border: 1px solid #c0c1c1;<br />
+	padding: 10px;<br />
+	border-radius:8px;<br />
+	background-color: #fffeff;<br />
+}<br />
+blockquote:before{<br />
+	content:url(pencil.png);<br />
+	float: left;<br />
+	padding-right: 20px;<br />
+	padding-left: 5px;<br />
+	padding-top: 5px;<br />
+	background-color: #fffeff;<br />
+}<br />
+blockquote p{<br />
+	padding: 5px;<br />
+	margin: 0;<br />
+}</p>
+<p>#footer{<br />
+	letter-spacing: 0.2em;<br />
+	font: 0.7em &#8220;Helvetica Neue Light&#8221;, &#8220;HelveticaNeue-Light&#8221;, &#8220;Helvetica Neue&#8221;, Helvetica, Arial, Geneva, sans-serif;<br />
+	border-top: 1px solid&nbsp;#cacaca;</p>
+<p>}<br />
+#footer p{margin: 0 0&nbsp;1em;}</p>
+<p>div#doc h1, h2, h3, h4, h5, h6{<br />
+	font-weight: bold;<br />
+	color: #3c3c3c;<br />
+}</p>
+<p>div#doc h1{ font-size: 1.1em;&nbsp;}</p>
+<p>/<strong>div#doc h2 { font-size: 1em; }</strong>/</p>
+<p>div.textSection &gt; h3 { margin-top:5em; font-size:1em;&nbsp;}</p>
+<p>/<strong>div#doc h3 { margin-top:5em; font-size:1em; }</strong>/</p>
+<p>h3 + p { margin-top:0.8em;&nbsp;}</p>
+<p>div#doc h4 { margin-top:2em; color: #787878;&nbsp;}</p>
+<p>h4 + p { margin-top:0.5em;&nbsp;}</p>
+<p>a.logo img{<br />
+	width: 50px;<br />
+	display: inline-block;<br />
+	float: left;<br />
+	bottom: 10px;<br />
+	position: relative;<br />
+	margin-right: 20px;<br />
+}</p>
+<p>.description{<br />
+	letter-spacing: 0.1em;<br />
+	color: #212121;<br />
+	font: italic 0.9em Georgia, &#8220;Times New Roman&#8221;, Times, serif;<br />
+	margin-bottom: 5em;<br />
+}</p>
+<p>div.seealso {<br />
+	position: absolute;<br />
+	overflow: visible;<br />
+	float: none;<br />
+	bottom: 1%;<br />
+	right: -151px;<br />
+	visibility: visible;<br />
+	height: 100px;<br />
+	width: 100px;<br />
+	display: block;<br />
+	border: 1px solid #dadada;<br />
+	padding: 10px;<br />
+}</p>
+<p>.textSection p + p {<br />
+	margin-top: 1em;<br />
+}</p>
+<p>div#doc &gt; div.textSection {<br />
+	padding-top: 2em;<br />
+	margin-top: 0px;<br />
+}<br />
+a:hover{<br />
+	border-bottom: 1px dotted #990062;<br />
+}</p>
+<p>a.jcom {<br />
+	border-radius:5px;<br />
+	border: 1px solid #bfbfbf;<br />
+	padding: 0.1em 0.35em 0.2em;<br />
+}</p>
+<p>a.jcom:hover{<br />
+	background-color: #f7f7f7;<br />
+}</p>
+<p>maxMessage{<br />
+	font-family: Inconsolata, &#8220;Courier New&#8221;, Courier, mono;<br />
+	background-color: #e6e6e6;<br />
+		background: -webkit-gradient(linear, 0% 0%, 0% 100%, from(#e6e6e6), to(#d6d6d6));<br />
+		filter:  progid:DXImageTransform.Microsoft.gradient(startColorstr=&#8216;#e6e6e6&#8217;, endColorstr=&#8216;#d6d6d6&#8217;); /* <span class="caps">IE</span> <strong>/<br />
+		background: -webkit-gradient(linear, left top, left bottom, from(#e6e6e6), to(#d6d6d6)); /</strong> webkit <strong>/<br />
+		background: -moz-linear-gradient(top,  #e6e6e6,  #d6d6d6); /</strong> firefox <span class="caps">3.6</span>+ <strong>/<br />
+	border-radius:6px;<br />
+	display: inline-block; /</strong>any use ? */<br />
+	padding-left: 0.35em;<br />
+	padding-right:&nbsp;0.35em;</p>
+<p>}</p>
+<p>pre&nbsp;code{</p>
+<p>}<br />
+span.seq, figurePointer{<br />
+	background-color: #97c8ff;<br />
+	border-radius: 01em;<br />
+	padding-right: 0.35em;<br />
+	padding-left: 0.35em;<br />
+	border: 1px solid #b1b1b1;<br />
+}<br />
+/* @group imageStuff&nbsp;*/</p>
+<p>a.image{<br />
+	max-width: 70%;<br />
+	box-shadow:0px 5px 20px #<span class="caps">3B3B3B</span>;<br />
+		-webkit-box-shadow: 0px 5px 20px #<span class="caps">A4A4A4</span>;<br />
+		-moz-box-shadow: 0px 5px 20px #bbbdbd;<br />
+	border: 1px double #c1c1c1;<br />
+	padding: px;<br />
+	display: inline-block;<br />
+	padding-top: 5px;<br />
+	padding-right: 5px;<br />
+	padding-left: 5px;<br />
+	margin-top: 20px;<br />
+	margin-bottom: 20px;<br />
+	background-color: #fefffe;<br />
+}</p>
+<p>a.image img{<br />
+	border: 1px double #c1c1c1;<br />
+	max-width: 100%;<br />
+}</p>
+<p>/<strong>div.imageZoom:before{<br />
+	-webkit-box-shadow: 0px 5px 20px #<span class="caps">A4A4A4</span>;<br />
+	 pour ombre supérieure <br />
+}</strong>/</p>
+<p>div.imageZoom{<br />
+	margin-top: 2em;<br />
+	/<strong>margin-bottom: 40px;</strong>/<br />
+	/<strong>background-color: rgba(108,108,108,<span class="caps">0.54</span>);</strong>/<br />
+	text-align: center;<br />
+	/<strong>background-image: url(http://www.loudentax.com/<em>img/bg</em>lite.png);</strong>/<br />
+	/<strong>border-top: 1px solid #bdbdbd;<br />
+	border-bottom: 1px solid #dadada;</strong>/<br />
+	/<strong>padding: 5px;</strong>/<br />
+		margin-right:&nbsp;20%;</p>
+<p>}</p>
+<p>a.image:hover {<br />
+	-webkit-box-shadow: 0px 0px 30px #<span class="caps">8CB7FF</span>;<br />
+	-moz-box-shadow: 0px 0px 30px #<span class="caps">8CB7FF</span>;<br />
+	-o-box-shadow: 0px 0px 30px #<span class="caps">8CB7FF</span>;<br />
+	box-shadow: 0px 0px 30px&nbsp;#<span class="caps">8CB7FF</span>;</p>
+<p>transition: all 0.2s ease-in;<br />
+	-moz-transition: all 0.2s ease-in-out;<br />
+	-o-transition: all 0.2s ease-in-out;<br />
+	-webkit-transition: all 0.2s&nbsp;ease-in-out;</p>
+<p>}</p>
+<p>/* @end&nbsp;*/</p>
+<p>/* @group TagBlock&nbsp;*/</p>
+<p>.tagBlock{ <br />
+	background-color: rgba(0,0,0, .1);<br />
+	border: 1px solid #bbb;<br />
+	border-radius: 6px;<br />
+	-webkit-border-radius: 6px;<br />
+	-moz-border-radius: 6px;<br />
+	display: block;<br />
+	margin-right: auto;<br />
+	margin-top: 25px;<br />
+	margin-left: auto;<br />
+	padding: 10px;<br />
+}</p>
+<p>/<strong>div.tagBlock &gt; h3{<br />
+	margin: 5px;<br />
+	padding: 5px;<br />
+	top: 1px;<br />
+	bottom: 1px;<br />
+}</strong>/<br />
+.tagNavigation li{<br />
+	background-image: none;<br />
+}<br />
+.tagBox {<br />
+	display: inline;<br />
+	padding-left: 0;<br />
+}<br />
+.tagBox a{<br />
+	border-radius: 10px;<br />
+	border: 1px solid #babcbc;<br />
+	text-decoration: none;<br />
+	font-weight: lighter;<br />
+	font-style: normal;<br />
+	font-variant: small-caps;<br />
+	color: #434141;<br />
+	letter-spacing: 0.2em;<br />
+	display: inline;<br />
+	background: #d7d7d7 url(./../172-pricetag.png) no-repeat left center;<br />
+	padding-right: 0.7em;<br />
+	padding-left: 2em;<br />
+}<br />
+.tagBox a:hover{<br />
+	background-color: #555352;<br />
+	color: #d9dddd;<br />
+}<br />
+.tagBox a.selected, .tagBox a.selected:hover {<br />
+	color: #434141;<br />
+	background-color: #d4dafe;<br />
+}<br />
+/<strong>.tagBox a:after{<br />
+	content:url(images/zoom.png);<br />
+	padding-left: 5px;<br />
+}</strong>/</p>
+<p>li.tagRef a{<br />
+	-o-text-overflow:ellipsis;<br />
+	text-overflow:ellipsis;<br />
+	overflow:hidden;<br />
+	white-space:nowrap;<br />
+	margin-left: 5px;<br />
+	list-style-position: inside;<br />
+	width:100%;<br />
+	cursor:pointer;<br />
+	display: inline-block;<br />
+}</p>
+<p>li.tagRef a:hover{<br />
+	white-space: normal;<br />
+	text-align: justify;<br />
+}</p>
+<p>/* @end&nbsp;*/</p>
+<p>/* @group RefBlock&nbsp;*/</p>
+<p>.objRefBlock{<br />
+	margin-top: 2em;<br />
+}</p>
+<p>.objRefBlock ul{<br />
+	-webkit-column-count: 3;<br />
+	-webkit-column-gap: 10px;<br />
+	-moz-column-count: 3;<br />
+	-moz-column-gap: 10px;<br />
+	column-count: 3;<br />
+	column-gap: 10px;<br />
+}</p>
+<p>/* @end&nbsp;*/</p>
+<p>table{<br />
+	width: 100%;<br />
+	text-align: left;<br />
+		border: 1px solid #e6e6e6;<br />
+	border-left-style: none;<br />
+	border-right-style: none;<br />
+}</p>
+<p>tbody{<br />
+	border: 1px solid #e6e6e6;<br />
+	border-right-style: none;<br />
+	border-left-style: none;<br />
+}</p>
+<p>tr{</p>
+<p>}</p>
+<p>th{<br />
+	background-color: #e6e6e6;<br />
+}</p>
+<p>td{<br />
+	border: 1px solid #e6e6e6;<br />
+	border-left-style: none;<br />
+	border-right-style: none;<br />
+}</p>
+<p>table								{ border-collapse: collapse; border-top: 3px none #000; position: relative; margin-top: 18px;&nbsp;}</p>
+<p>th, td								{ line-height: 18px; padding: 9px 18px 8px 0;<br />
+	border-right-style: none;<br />
+	border-left-style: none;<br />
+}<br />
+thead th, thead td					{ padding-top: 7px; }<br />
+tfoot th, tfoot td					{ padding-bottom: 8px;<br />
+}<br />
+tbody th, tbody td,<br />
+tfoot th, tfoot td					{ border-top: solid 1px #000;<br />
+}</p>
+<p>th:first-child, td:first-child		{ padding-left: 0;<br />
+}<br />
+th:last-child, td:last-child		{ padding-right: 0;<br />
+}</p>
+<p>tr:nth-child(even) td				{<br />
+}<br />
+tbody tr:nth-child(odd) td			{ background: rgba(0, 0, 0, <span class="caps">0.035</span>);<br />
+}</p>
+<p>caption								{ top: 5px; margin-bottom: 18px;&nbsp;}</p>
+<p>/* @group special cases&nbsp;*/</p>
+<p>h2.LessonTitle + p {<br />
+	font-style: italic;<br />
+	font-family: Georgia;<br />
+}</p>
+<p>/* @end&nbsp;*/</p>
+		  	<footer id="footer">
+		<hr/>
+		
+		<p class="contact">	<a href="https://www.facebook.com/jamoma.project/">Facebook</a>&nbsp;| 
+							<a href="https://twitter.com/jamomaproject">Twitter</a>&nbsp;| 
+							<a href="https://github.com/jamoma">Github</a>&nbsp;| 
+							<a href="/forum-users">Forum</a>&nbsp;|
+							<a href="/forum-developers/">Developers</a>
+							<br/>
+							<a href="/blog/">Blog</a>&nbsp;| 
+							<a href="/publications/">Research</a>&nbsp;|  
+							<a href="/support/">Support</a>&nbsp;|  
+							<a href="mailto:jamoma@jamoma.org">Email</a>&nbsp;|
+							<a href="/privacy/">Privacy&nbsp;Policy</a>
+		</p>
+
+		<p>	Copyright © 2003-2015 by the contributing authors.<br/>
+			This site is generously hosted by <a href="http://www.bek.no"><span class="caps">BEK</span></a>.
+		</p>
+
+	</footer>
+
+	  </section> <!-- id="main" -->  
+
+	  <script type="text/javascript">
+var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+</script>&nbsp;<script type="text/javascript">
+try {
+var pageTracker = _gat._getTracker("UA-7627003-4");
+pageTracker._trackPageview();
+} catch(err) {}
+</script>
+
+
+  </body>
+</html>
