@@ -1,11 +1,13 @@
 Redirect 301 /download/0.6/ https://github.com/jamoma/JamomaMax/releases/latest
 
 # The old Jamoma Modular tutorials are offline until they are updated (the files stay on the server and in the repository;
-# remove these two lines to bring them back). The sources are in content/deprecated_pages/tutorials/.
+# remove the line to bring them back). The sources are in content/deprecated_pages/tutorials/; /deprecated_pages/ is offline below.
 RedirectMatch 404 ^/tutorials(/|$)
-RedirectMatch 404 ^/deprecated_pages/tutorials(/|$)
 
 # Old pages from an earlier version of the site, still on the server without their stylesheet. Offline until they are updated
 # or replaced (the current team and support pages are /about/team/ and /about/support/, the forums are /forums/).
 # The files stay on the server; their sources are in content/deprecated_pages/.
 RedirectMatch 404 ^/(team|core|projects|issues|newsletter|support|modular|overview|sources|forum-users|forum-developers)(/|$)
+
+# Everything under /deprecated_pages/ (the old pages and tutorials, built from content/deprecated_pages/) is offline too, until updated.
+RedirectMatch 404 ^/deprecated_pages(/|$)

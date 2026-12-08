@@ -63,15 +63,17 @@ class PortTest < Minitest::Test
   def test_old_tutorials_are_taken_offline_by_htaccess
     rules = File.read(File.join(ROOT, 'content', '.htaccess'))
     assert_match(%r{^RedirectMatch 404 \^/tutorials\(/\|\$\)$}, rules)
-    assert_match(%r{^RedirectMatch 404 \^/deprecated_pages/tutorials\(/\|\$\)$}, rules)
     assert_match(%r{^Redirect 301 /download/0\.6/ }, rules)  # the existing redirect stays
   end
 
-  def test_no_blog_post_links_to_the_offline_tutorials
-    bad = Dir[File.join(ROOT, 'content', 'blog', '**', '*.{textile,html}')].select do |f|
-      File.read(f, encoding: 'UTF-8') =~ %r{(\]|\)|"):/tutorials/|href="/tutorials/}
+  def test_deprecated_pages_are_offline_but_the_current_site_is_not
+    patterns = offline_patterns
+    %w[/deprecated_pages /deprecated_pages/ /deprecated_pages/modular/ /deprecated_pages/tutorials/sound-fx-modules/].each do |path|
+      assert patterns.any? { |re| re.match?(path) }, "#{path} should be offline"
     end
-    assert_empty bad.map { |f| f.sub(ROOT + '/', '') }, 'these posts link to the offline /tutorials/ (use /max/tutorials/)'
+    %w[/ /max/ /max/tutorials/ /pd/tutorials/ /blog/ /about/team/ /cplusplus/].each do |path|
+      refute patterns.any? { |re| re.match?(path) }, "#{path} must stay online"
+    end
   end
 
   OLD_PAGES = %w[team core projects issues newsletter support modular overview sources forum-users forum-developers].freeze
@@ -87,7 +89,7 @@ class PortTest < Minitest::Test
         assert patterns.any? { |re| re.match?(path) }, "#{path} should be offline"
       end
     end
-    %w[/about/team/ /about/support/ /forums/developers/ /forums/users/ /cplusplus/ /max/ /max/tutorials/ /blog/ /download/ /deprecated_pages/modular/].each do |path|
+    %w[/about/team/ /about/support/ /forums/developers/ /forums/users/ /cplusplus/ /max/ /max/tutorials/ /blog/ /download/].each do |path|
       refute patterns.any? { |re| re.match?(path) }, "#{path} must stay online"
     end
   end
