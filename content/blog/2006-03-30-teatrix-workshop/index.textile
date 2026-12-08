@@ -17,6 +17,6 @@ This week me, Tim and Alexander are taking part in the "Teatrix":https://web.arc
 * jmod.echo~.mod - stereo echo effect.
 * jmod.mappings.mod - manage parameter mappings for jamoma modules. 
 * jmod.oscnet.mod - send and receive OpenSoundControl on a network port. 
-* jmod.hi.mod - for using human interface devices. * jmod.ambi.decode~ - ambisonic decoding. Based on the externals by "jasch/ICST":http://www.icst.net/.
+* jmod.hi.mod - for using human interface devices. * jmod.ambi.decode~ - ambisonic decoding. Based on the externals by "jasch/ICST":https://www.zhdk.ch/forschung-und-innovation/icst.
 
 This post will be updated as we go along.

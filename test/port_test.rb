@@ -138,4 +138,17 @@ class PortTest < Minitest::Test
     assert_empty bad, 'link to the snapshot in test/archived_urls.json instead'
     assert(map.values.all? { |v| v.start_with?('https://web.archive.org/web/') })
   end
+
+  # Links that redirect to a new home use the new address (test/redirected_urls.json: old => new).
+  def test_redirected_external_links_use_their_new_address
+    require 'json'
+    map = JSON.parse(File.read(File.join(ROOT, 'test', 'redirected_urls.json'), encoding: 'UTF-8'))
+    files = Dir[File.join(ROOT, 'content', '**', '*.{textile,html}')].reject { |f| f.include?('/deprecated_pages/') }
+    bad = []
+    files.each do |f|
+      text = File.read(f, encoding: 'UTF-8')
+      map.each_key { |url| bad << "#{f.sub(ROOT + '/', '')}: #{url}" if text =~ /(?<![\/\w])#{Regexp.escape(url)}\/?(?![\w\/%~#?&=-]|\.\w|\":|<\/a>)/ }
+    end
+    assert_empty bad, 'use the new address from test/redirected_urls.json'
+  end
 end
