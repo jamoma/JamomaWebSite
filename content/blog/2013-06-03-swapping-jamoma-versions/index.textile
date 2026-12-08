@@ -2,6 +2,7 @@
 layout: post
 title: Swapping back and forth between Jamoma 0.5.7 and 0.6-alpha
 h1: Swapping back and forth between Jamoma 0.5.7 and 0.6-alpha
+image_alt: "A packages.txt file open in Max 6.1: a list of package folders, one of them commented out with a #."
 kind: article
 menu: blog
 created_at: 2013-06-04
