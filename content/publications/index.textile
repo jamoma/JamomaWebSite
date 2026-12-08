@@ -1,5 +1,6 @@
 --- 
 title: Publications
+description: "Papers and articles about the development and use of Jamoma."
 menu: whatIsJamoma
 ---
 

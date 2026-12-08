@@ -57,4 +57,23 @@ class BuildTest < Minitest::Test
     assert_includes team, 'twitter:card" content="summary_large_image"'                 # 1200x630: wide
     assert_includes post, 'twitter:card" content="summary"'                              # cal.png is square: the small card
   end
+
+  # Pages whose first paragraph would make a poor preview have a description of their own (in the page header).
+  def test_main_pages_have_their_own_descriptions
+    compile('SITE_DEPRECATED' => nil)
+    {
+      "blog/index.html" => "Recent news from the Jamoma project: new releases, workshops, publications and development updates.",
+      "blog/archive/index.html" => "All news posts from the Jamoma project since 2005: releases, workshops, publications and development updates.",
+      "download/index.html" => "Download Jamoma for Max: install it with the Package Manager in Max 7.1 or newer, or manually.",
+      "publications/index.html" => "Papers and articles about the development and use of Jamoma.",
+      "forums/users/index.html" => "The Jamoma user forum: ask questions and discuss using Jamoma.",
+      "forums/developers/index.html" => "The Jamoma developer forum: discussion of the development of Jamoma.",
+      "max/tutorials/index.html" => "Tutorials for Jamoma for Max are forthcoming.",
+      "pd/tutorials/index.html" => "Tutorials for Jamoma for PureData (Pd) are forthcoming.",
+      "privacy/index.html" => "Terms and privacy: the Jamoma mailing lists run on Google Groups, and subscriber lists are never passed on to third parties."
+    }.each do |page, text|
+      html = File.read(File.join(ROOT, 'output', page), encoding: 'UTF-8')
+      assert_includes html, %(og:description" content="#{text}">), page
+    end
+  end
 end

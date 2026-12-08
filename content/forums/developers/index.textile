@@ -1,5 +1,6 @@
 --- 
 title: Jamoma Developer Forum
+description: "The Jamoma developer forum: discussion of the development of Jamoma."
 menu: forums
 ---
 

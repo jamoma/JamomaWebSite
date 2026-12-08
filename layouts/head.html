@@ -58,7 +58,7 @@
     og_url = OpenGraphHelper::SITE_URL + og_path
     og_pre = og_item.identifier.to_s.start_with?('/categories/') ? '' : (og_item.compiled_content(snapshot: :pre) rescue '')
     og_description = og_item[:description]
-    og_description = og_pre[/<p[^>]*>(.*?)<\/p>/m, 1] if og_description.to_s.strip.empty?
+    og_description = open_graph_first_paragraph(og_pre) if og_description.to_s.strip.empty?
     og_image = og_item[:image] || open_graph_image(og_pre, og_url)
   %>
   <%= open_graph_tags(title: og_item[:title], url: og_url, description: og_description,
