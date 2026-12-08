@@ -98,4 +98,19 @@ class DeployTest < Minitest::Test
     refute_match(/--delete/, recorded)
     refute_match(/exclude-from/, recorded)
   end
+
+  def test_delete_now_deletes_after_upload_protects_the_keep_list_and_is_limited
+    _, st = run_deploy({ 'DEPLOY_USER' => 'u', 'DEPLOY_PATH' => 'www/jamoma' }, '--delete-now')
+    assert st.success?
+    assert_match(/--delete-after/, recorded)
+    assert_match(/--max-delete=110/, recorded)
+    assert_match(/--exclude-from=.*keep\.txt/, recorded)
+    refute_match(/--dry-run|(\A| )-n( |\z)/, recorded)
+  end
+
+  def test_delete_now_limit_can_be_set
+    _, st = run_deploy({ 'DEPLOY_USER' => 'u', 'DEPLOY_PATH' => 'www/jamoma', 'DEPLOY_MAX_DELETE' => '7' }, '--delete-now')
+    assert st.success?
+    assert_match(/--max-delete=7( |\z)/, recorded)
+  end
 end
