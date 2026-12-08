@@ -91,4 +91,10 @@ class PortTest < Minitest::Test
       refute patterns.any? { |re| re.match?(path) }, "#{path} must stay online"
     end
   end
+
+  def test_no_blog_post_links_to_the_offline_pages_that_have_a_current_version
+    pattern = %r{:(https?://(www\.)?jamoma\.org)?/(team|support|forum-developers|forum-users)/|href="(https?://(www\.)?jamoma\.org)?/(team|support|forum-developers|forum-users)/}
+    bad = Dir[File.join(ROOT, 'content', 'blog', '**', '*.{textile,html}')].select { |f| File.read(f, encoding: 'UTF-8') =~ pattern }
+    assert_empty bad.map { |f| f.sub(ROOT + '/', '') }, 'use /about/team/, /about/support/, /forums/developers/, /forums/users/'
+  end
 end
