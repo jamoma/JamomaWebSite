@@ -14,7 +14,7 @@ class PreTextileFilter < Nanoc::Filter
 # TODO turn these rules in a class extenting Redcloth -> should be more easily usable in non-nanoc generated html
   def run(content, params={})
     content.gsub(/(\()(\d+)(\))/,'\1<span class="figurePointer">\2</span>\3')
-    content.gsub(/(!)(\S+)(!)/,'</div><div class="imageZoom"><a href="\2" class="fancybox"><img src="\2" alt="none set" class="myCell"></a></div><div class="textSection">')
+    content.gsub(/(!)(\S+)(!)/,'</div><div class="imageZoom"><a href="\2" class="glightbox" data-gallery="textile"><img src="\2" alt="none set" class="myCell"></a></div><div class="textSection">')
     # content.gsub(/^(h\d).*Summary $/,'\1(summary). Summary')
   end
 end

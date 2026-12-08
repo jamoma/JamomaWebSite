@@ -108,18 +108,6 @@ route "/404/" do
 end
 
 ##############################################################################
-# Demo pages - code examples for web development
-##############################################################################
-
-route "/demo/fancyBox/iframe/" do
-  "/demo/fancyBox/iframe.html"
-end
-
-compile "/demo/fancyBox/iframe/" do
-  # nothing - prevents it from being rendered with default layout
-end
-
-##############################################################################
 # Tutorials rendering
 ##############################################################################
 
@@ -313,7 +301,6 @@ postprocess do
   require 'fileutils'
   out = @config[:output_dir] || 'output'
   { 'content/.htaccess'           => "#{out}/.htaccess",
-    'preParsedContent/fancyBox'   => "#{out}/fancyBox",
     'preParsedContent/modules'    => "#{out}/tutorials/modules",
     'preParsedContent/prism'      => "#{out}/prism" }.each do |src, dest|
     next unless File.exist?(src)

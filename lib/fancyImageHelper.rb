@@ -1,26 +1,17 @@
+require 'erb'
+
+# Image with a thumbnail that opens in the lightbox (GLightbox, see layouts/head.html).
+# Images with the same +context+ form one gallery (arrows between them).
+# +effect+ is accepted for old callers and ignored: the fancyBox effects are gone.
 module FancyImageHelper
   def fancyImage(item, image, thumb="useImage", caption="useImageTitle", context="fancybox", effect="normal")
-    
-    if (thumb=="useImage")
-      thumb = image
-    end
-    
-    if (caption=="useImageTitle")
-      caption = image
-    end
-    
-    if (effect=="effect-a")
-      effect = "fancybox-effects-a"
-    elsif (effect=="effect-b")
-      effect = "fancybox-effects-b"
-    elsif (effect=="effect-c")
-      effect = "fancybox-effects-c"
-    elsif (effect=="effect-d")
-      effect = "fancybox-effects-d"
-    else
-      effect = "fancybox"
-    end
-      
-    fancyString = fancyString = "<p class=\"text-center fancy-paragraph\"><a class=\"" + effect + "\" href=\"" + @item.identifier.to_s + image + "\"data-fancybox-group=\"" + context +"\" title=\"" + caption + "\"> <img alt=\"" + caption + "\" class=\"rounded\" src=\"" + @item.identifier.to_s + thumb + "\"/></a></p>"
+    thumb = image if thumb == "useImage"
+    caption = image if caption == "useImageTitle"
+
+    base = @item.identifier.to_s
+    text = ERB::Util.html_escape(caption)
+    "<p class=\"text-center fancy-paragraph\"><a class=\"glightbox\" href=\"#{base}#{image}\" " \
+      "data-gallery=\"#{ERB::Util.html_escape(context)}\" data-title=\"#{text}\" title=\"#{text}\"> " \
+      "<img alt=\"#{text}\" class=\"rounded\" src=\"#{base}#{thumb}\"/></a></p>"
   end
 end
