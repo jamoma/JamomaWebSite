@@ -143,4 +143,3 @@ h3. Download
 
 "Here you can download the patch used for this tutorial (right-click and save).":attachments/sound-fx-modules.maxpat
 
-<%= render 'disqus_thread' %>

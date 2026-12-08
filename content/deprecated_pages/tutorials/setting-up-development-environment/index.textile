@@ -33,4 +33,3 @@ When it asks to select packages to install, make sure that you install everythin
 Click the "Next" button at the bottom to start the installation. Warning -- it will take a long time!
 When you are done, it is important to keep the "setup.exe" program(!) so that you can later add or update packages. (Instructions for how to actually compile with GCC on windows will be here when we actually get it to happen.)
 
-<%= render 'disqus_thread' %>

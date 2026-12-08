@@ -38,4 +38,3 @@ Please see jmod.layout help patch to see how it can help you to go thru all nice
 
 !images/layout.png!
 
-<%= render 'disqus_thread' %>

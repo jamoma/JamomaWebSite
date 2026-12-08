@@ -90,4 +90,3 @@ h3(seealso). See also
 * "jcom.receive":/tutorials/components/jcom.receive
 <!-- * "Remote_communication_within_Jamoma" TODO -->
 
-<%= render 'disqus_thread' %>

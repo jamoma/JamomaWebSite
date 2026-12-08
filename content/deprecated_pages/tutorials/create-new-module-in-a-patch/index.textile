@@ -88,4 +88,3 @@ h3. Summary
 - Modules can be created using <kbd>SHIFT + m</kbd>, <kbd>SHIFT + d</kbd> or <kbd>SHIFT + b</kbd>
 - "jmod.layout":/tutorials/components/jcom.layout/ can be useful to explore the growing list of modules and insert them in a patch
 
-<%= render 'disqus_thread' %>

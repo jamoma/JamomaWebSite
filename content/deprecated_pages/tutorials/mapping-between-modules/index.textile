@@ -50,4 +50,3 @@ Even though this module doesn't have any predefined algorithms and actions for p
 
 !images/mapper.png!
 
-<%= render 'disqus_thread' %>

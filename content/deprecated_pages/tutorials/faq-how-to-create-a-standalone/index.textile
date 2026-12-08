@@ -81,5 +81,4 @@ The following folders and files were added:
 
 bq. If you want to add modules wich are not part of the Jamoma distribution or the Jamoma UserLib, you need to copy the XML preset file manually into foo.app/Contents/Jamoma/Presets
 
-<%= render 'disqus_thread' %>
 
