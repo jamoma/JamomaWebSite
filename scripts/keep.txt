@@ -5,3 +5,18 @@
 /download/
 # Module documentation pages, uploaded by hand: the repository only holds placeholders in preParsedContent/modules.
 /tutorials/modules/
+# The old Jamoma Modular tutorials: still online, linked from the module pages and old posts. The repository only has their
+# sources in content/deprecated_pages/tutorials/, which the build writes to /deprecated_pages/tutorials/.
+/tutorials/
+# Old pages that older posts and module pages still link to (current versions of some are under /about/).
+/team/
+/core/
+/projects/
+/issues/
+/newsletter/
+/support/
+/modular/
+/overview/
+/sources/
+/forum-users/
+/forum-developers/
