@@ -59,4 +59,11 @@ class PortTest < Minitest::Test
   def test_asset_url_leaves_unknown_files_alone
     assert_equal '/css/nope.css', asset_url('/css/nope.css')
   end
+
+  def test_old_tutorials_are_taken_offline_by_htaccess
+    rules = File.read(File.join(ROOT, 'content', '.htaccess'))
+    assert_match(%r{^RedirectMatch 404 \^/tutorials\(/\|\$\)$}, rules)
+    assert_match(%r{^RedirectMatch 404 \^/deprecated_pages/tutorials\(/\|\$\)$}, rules)
+    assert_match(%r{^Redirect 301 /download/0\.6/ }, rules)  # the existing redirect stays
+  end
 end

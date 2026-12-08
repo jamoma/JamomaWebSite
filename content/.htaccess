@@ -1,1 +1,6 @@
 Redirect 301 /download/0.6/ https://github.com/jamoma/JamomaMax/releases/latest
+
+# The old Jamoma Modular tutorials are offline until they are updated (the files stay on the server and in the repository;
+# remove these two lines to bring them back). The sources are in content/deprecated_pages/tutorials/.
+RedirectMatch 404 ^/tutorials(/|$)
+RedirectMatch 404 ^/deprecated_pages/tutorials(/|$)
