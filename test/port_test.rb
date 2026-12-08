@@ -13,7 +13,7 @@ class PortTest < Minitest::Test
   # first one (figure pointers) was computed and thrown away. Keep that.
   def test_pretextile_keeps_only_image_rewrite
     out = PreTextileFilter.new({}).run('(1) see !a.png!')
-    assert_includes out, '<div class="imageZoom"><a href="a.png" class="fancybox">'
+    assert_includes out, '<div class="imageZoom"><a href="a.png" class="glightbox" data-gallery="textile">'
     refute_includes out, 'figurePointer'
     assert_includes out, '(1) see'
   end
@@ -37,5 +37,15 @@ class PortTest < Minitest::Test
     assert_includes html, 'href="/blog/2013-01-06-x/a.png"'
     assert_includes html, 'src="/blog/2013-01-06-x/b.png"'
     assert_includes html, 'title="Cap"'
+    assert_includes html, 'class="glightbox"'
+    assert_includes html, 'data-title="Cap"'
+    assert_includes html, 'data-gallery="fancybox"'
+    refute_match(/fancybox-|data-fancybox/, html)
+  end
+
+  def test_fancy_image_context_names_the_gallery
+    @item = Struct.new(:identifier).new('/blog/x/')
+    html = fancyImage(@item, 'a.png', 'a.png', 'Cap', 'nathan')
+    assert_includes html, 'data-gallery="nathan"'
   end
 end

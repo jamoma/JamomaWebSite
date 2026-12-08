@@ -75,15 +75,13 @@ Try it first with the manual run (Actions, site, Run workflow, "dry run" ticked)
 | `layouts/` | page templates (`default`, `post`, `category`) and the parts (`head`, `header`, `footer`, ...) |
 | `lib/` | Nanoc helpers and filters (blog and category pages, `fancyImage`, the `pretextile` filter) |
 | `Rules` | which items are compiled how and where they are written |
-| `preParsedContent/` | module documentation, fancyBox and Prism, copied unchanged into `output/` |
+| `preParsedContent/` | module documentation and Prism, copied unchanged into `output/` |
 | `scripts/`, `test/` | checks, deploy script, screenshot comparison (`scripts/screenshots.md`), tests |
 
 ## Credits
 
 - [Nanoc](https://nanoc.app/), by Denis Defreyne.
 - The blog part is based on [nanoc-blog](https://github.com/vipulnsward/nanoc-blog) by vipulnsward.
-- [Bootstrap](https://getbootstrap.com/) 5.3 and [jQuery](https://jquery.com/) 3.7, loaded from a CDN.
-- [fancyBox](https://github.com/fancyapps/fancyBox) 2 shows the zoomable images. It is licensed under Creative Commons Attribution-NonCommercial 3.0:
-  free for personal and non-profit sites; commercial use needs the author's permission.
+- [Bootstrap](https://getbootstrap.com/) 5.3 and [GLightbox](https://github.com/biati-digital/glightbox) 3.3 (MIT), loaded from a CDN.
 - [Prism](https://prismjs.com/) highlights code.
 - The colours were derived with lavishbootstrap.com (see `content/css/styles.css`).
