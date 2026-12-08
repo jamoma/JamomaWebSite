@@ -66,4 +66,11 @@ class PortTest < Minitest::Test
     assert_match(%r{^RedirectMatch 404 \^/deprecated_pages/tutorials\(/\|\$\)$}, rules)
     assert_match(%r{^Redirect 301 /download/0\.6/ }, rules)  # the existing redirect stays
   end
+
+  def test_no_blog_post_links_to_the_offline_tutorials
+    bad = Dir[File.join(ROOT, 'content', 'blog', '**', '*.{textile,html}')].select do |f|
+      File.read(f, encoding: 'UTF-8') =~ %r{(\]|\)|"):/tutorials/|href="/tutorials/}
+    end
+    assert_empty bad.map { |f| f.sub(ROOT + '/', '') }, 'these posts link to the offline /tutorials/ (use /max/tutorials/)'
+  end
 end
