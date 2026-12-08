@@ -1,0 +1,25 @@
+# Checks the external links of the built site (scripts/check_external_links.rb) every Monday and on demand.
+# It does not run on pull requests or pushes: other sites go up and down, and that must never block a publish.
+# A run fails when a link that is not listed in scripts/known_dead_links.txt answers 404/410 or no longer resolves;
+# GitHub then mails the people who watch the repository. Never uploads anything.
+name: links
+
+on:
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+          bundler-cache: true
+      - run: bundle exec nanoc compile
+      - run: bundle exec ruby scripts/check_external_links.rb

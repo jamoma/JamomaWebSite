@@ -57,6 +57,10 @@ a post without `created_at` takes the date from its folder name. Run `bundle exe
 A push to `master` then uploads `output/` to Domeneshop with `scripts/deploy.sh` (rsync over SSH to `login.domeneshop.no`). The upload never deletes
 anything on the server, and the server's SSH host key is pinned in `scripts/known_hosts`. No Ruby or Nanoc is needed on the server.
 
+`.github/workflows/links.yml` checks every external link of the built site once a week (Monday) and on demand (Actions, links, Run workflow); it never runs on pull requests, so a site that is down cannot block a publish.
+A link that answers 404/410 or no longer resolves fails the run, unless it is listed in `scripts/known_dead_links.txt` (links nobody has found a replacement for; the run says which ones have come back).
+Answers like 403 or 429 are only listed as warnings, since many sites refuse scripts. Run it locally with `bundle exec nanoc compile && bundle exec ruby scripts/check_external_links.rb`.
+
 The workflow needs three repository secrets (Settings, Secrets and variables, Actions), set once by someone with admin rights:
 
 | Secret | What |
