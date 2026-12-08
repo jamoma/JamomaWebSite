@@ -26,6 +26,17 @@ ruby scripts/check_build.rb
 
 ## Write a blog post
 
+The quickest start is the script, which asks for the title, author, location and categories and makes the folder and the front matter:
+
+```
+ruby scripts/new_post.rb                        # asks for everything; press Return to accept a [default]
+ruby scripts/new_post.rb "Jamoma 0.6 is out"    # asks for the rest
+ruby scripts/new_post.rb "Title" --categories release,download --yes   # no questions (see --help)
+```
+
+It suggests the categories used before and spells a category like the existing one (`osc` becomes `OSC`). It only creates the file; nothing is committed or published.
+By hand it is this:
+
 Make a folder `content/blog/YYYY-MM-DD-short-title/` with a file `index.textile` (or `index.html`), and put the post's images in `images/` inside it:
 
 ```
