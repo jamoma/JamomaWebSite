@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Irin
+description: "Irin, by Carlos Caires, is online again after a hiatus."
 kind: article
 menu: blog
 created_at: 2006-04-12
