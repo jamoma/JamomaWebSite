@@ -113,4 +113,18 @@ class DeployTest < Minitest::Test
     assert st.success?
     assert_match(/--max-delete=7( |\z)/, recorded)
   end
+
+  def test_backup_tutorials_only_reads_the_server_folder
+    dest = File.join(@dir, 'backup')
+    _, st = run_deploy({ 'DEPLOY_USER' => 'u', 'DEPLOY_PATH' => 'www/jamoma' }, '--backup-tutorials', dest)
+    assert st.success?
+    assert_match(%r{u@login\.domeneshop\.no:www/jamoma/tutorials/ #{Regexp.escape(dest)}/?\s*\z}, recorded)
+    refute_match(/--delete|--remove-source-files/, recorded)
+    assert_match(/StrictHostKeyChecking=yes/, recorded)
+  end
+
+  def test_backup_tutorials_needs_a_folder
+    _, st = run_deploy({ 'DEPLOY_USER' => 'u', 'DEPLOY_PATH' => 'www/jamoma' }, '--backup-tutorials')
+    refute st.success?
+  end
 end
