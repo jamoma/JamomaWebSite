@@ -36,11 +36,54 @@ module OpenGraphHelper
     nil
   end
 
-  # The meta tags. url is the full address of the page; image is a path or address (default: the site's picture).
-  def open_graph_tags(title:, url:, description: nil, type: 'website', image: nil)
+  CONTENT_DIR = File.expand_path('../content', __dir__)
+  # Pictures at least this much wider than tall fit the large card (it shows 1.91:1) without losing much.
+  WIDE_RATIO = 1.5
+
+  # [width, height] of a PNG, JPEG or GIF from its bytes, or nil.
+  def open_graph_image_size(bytes)
+    bytes = bytes.b
+    if bytes.start_with?("\x89PNG\r\n\x1a\n".b) && bytes.bytesize >= 24
+      bytes[16, 8].unpack('NN')
+    elsif bytes.start_with?('GIF8'.b) && bytes.bytesize >= 10
+      bytes[6, 4].unpack('vv')
+    elsif bytes.start_with?("\xFF\xD8".b)
+      pos = 2
+      while pos + 9 < bytes.bytesize
+        break unless bytes.getbyte(pos) == 0xFF
+        marker = bytes.getbyte(pos + 1)
+        if (0xC0..0xCF).cover?(marker) && ![0xC4, 0xC8, 0xCC].include?(marker)
+          height, width = bytes[pos + 5, 4].unpack('nn')
+          return [width, height]
+        end
+        pos += 2 + bytes[pos + 2, 2].unpack1('n')
+      end
+      nil
+    end
+  end
+
+  # 'summary_large_image' for a wide picture, else 'summary' (the small thumbnail, shown whole).
+  def open_graph_card(size)
+    size && size[1].positive? && size[0].to_f / size[1] >= WIDE_RATIO ? 'summary_large_image' : 'summary'
+  end
+
+  # The card for a picture at a full address: read from its file in content/ if it is on this site.
+  def open_graph_card_for(url)
+    uri = URI.parse(url)
+    return 'summary' unless %w[jamoma.org www.jamoma.org].include?(uri.host)
+    file = File.join(CONTENT_DIR, URI::DEFAULT_PARSER.unescape(uri.path))
+    open_graph_card(File.file?(file) ? open_graph_image_size(File.binread(file, 262_144)) : nil)
+  rescue URI::Error
+    'summary'
+  end
+
+  # The meta tags. url is the full address of the page; image is a path or address (default: the site's picture);
+  # card is the Twitter card (default: by the shape of the picture, see open_graph_card_for).
+  def open_graph_tags(title:, url:, description: nil, type: 'website', image: nil, card: nil)
     desc = open_graph_excerpt(open_graph_text(description))
     desc = DEFAULT_DESCRIPTION if desc.empty?
     image = SITE_URL + (image || DEFAULT_IMAGE) unless image.to_s.start_with?('http')
+    card ||= open_graph_card_for(image)
     tag = ->(attr, name, value) { %(<meta #{attr}="#{name}" content="#{CGI.escapeHTML(value.to_s)}">) }
     [
       tag.('property', 'og:site_name', 'Jamoma'),
@@ -49,7 +92,7 @@ module OpenGraphHelper
       tag.('property', 'og:url', url),
       tag.('property', 'og:description', desc),
       tag.('property', 'og:image', image),
-      tag.('name', 'twitter:card', 'summary_large_image')
+      tag.('name', 'twitter:card', card)
     ].join("\n  ")
   end
 end
