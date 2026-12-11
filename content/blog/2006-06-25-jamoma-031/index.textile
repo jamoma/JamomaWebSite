@@ -82,10 +82,10 @@ h3. Version 0.3 (9 April 2006)
 ** Added @inspector attribute.  If 1 it will add an inspector button to the upper-right corner of the gui.  The default is 0.  To use an inspector in your module you must define this, then capture the message from the second outlet of jmod.hub to open your custom inspector window.
 ** jmod.gui now sports panels dedicated for ambisonic and video modules (not just audio modules).  The video panel provides a more immediate interface for previewing, bypassing, muting, and freezing video output from a module.  
 * Added new folder for 3rd part libraries and externals
-** Added zipped version of 3rd part GNU LGPL externals made by jasch/ICST (http://www.icst.net/downloads/) in new folder /library/externals_3rd_part:
+** Added zipped version of 3rd part GNU LGPL externals made by jasch/ICST (https://www.icst.net/downloads/) in new folder /library/externals_3rd_part:
 ** ambiencode~: Ambisonic encoding
 ** ambidecode~: Ambisonic decoding
-** Added ttblue library (http://sourceforge.net/projects/ttblue). Used for compiling jmod.limiter~ and jmod.saturation~.
+** Added ttblue library (https://sourceforge.net/projects/ttblue). Used for compiling jmod.limiter~ and jmod.saturation~.
 * Documentation:
 ** Change log is now a separate rich text format file.
 ** Further work on JIG, both to reflect the change to OpenSoundControl, and to provide more details. Removed some restrictions that are no longer required. 

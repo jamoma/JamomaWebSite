@@ -20,6 +20,6 @@ The picture below illustrates what kind of module you'll be able to create to ha
 
 <%= fancyImage @item, "images/example-of-j.map-feature.png", "images/example-of-j.map-feature.png", "example of j.map feature" %>
 
-If you're interested in testing the new 0.6.0-a28 release you can get it "here":http://www.jamoma.org/download/0.6/.
+If you're interested in testing the new 0.6.0-a28 release you can get it "here":https://www.jamoma.org/download/0.6/.
 
 

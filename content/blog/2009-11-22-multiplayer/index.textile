@@ -16,6 +16,6 @@ categories:
 
 The Multiplayer by Marlon Schumacher is a MaxMSP-based application for general purpose multichannel file playback and ambisonic decoding, developed as part of the OMprisma Library for IRCAM’s OpenMusic 6.1.
 
-It is implemented as a set of modules complying with the "Jamoma framework":http://www.jamoma.org/.
+It is implemented as a set of modules complying with the "Jamoma framework":https://www.jamoma.org/.
 
-Multiplayer 0.1b7 is now available as part of "Ircam Forum":http://forum.ircam.fr/.
+Multiplayer 0.1b7 is now available as part of "Ircam Forum":https://forum.ircam.fr/.

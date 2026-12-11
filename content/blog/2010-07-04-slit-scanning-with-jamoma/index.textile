@@ -11,7 +11,7 @@ categories:
 - slitscan
 - video
 ---
-Today "Alexander":http://www.arj.no added a great feature to the jmod.motiongram% module providing a nice option both for creative and analysis use.
+Today "Alexander":https://www.arj.no added a great feature to the jmod.motiongram% module providing a nice option both for creative and analysis use.
 
 Watch the movie to see how easy it is to do slit-scanning with Jamoma now.
 

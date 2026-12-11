@@ -1,0 +1,43 @@
+# http:// links that stay http (see test_http_links_are_only_the_listed_ones). Dead links in scripts/known_dead_links.txt are allowed too.
+
+# Sites without https (checked 2026-12-11)
+http://diemo.concatenative.net/
+http://diemo.free.fr/wp/?p=326
+http://hapax84.free.fr/telecharg.html
+http://homepage.oniduo.pt/carlos.caires/sw/sw@carloscaires_eng.html
+http://icmc2010.org/
+http://moviestar.marieke.nu/
+http://navidnavab.net/software.html
+http://nime2008.casapaganini.org/
+http://retnull.com
+http://ftm.ircam.fr
+http://ftm.ircam.fr/index.php/Main_Page
+http://www.maximilianmarcoll.de/COOPER.html
+http://www.mathieuchamagne.com
+
+# Dead over http and https (checked 2026-12-11); left as written
+http://blog.74objects.com/2009/12/03/writing-dsp-objects/
+http://jamoma.org/download/Jamoma-0.5.1-rc8.zip
+http://jamoma.org/download/Jamoma-0.5.1-rc8.dmg
+http://jamoma.org/download/Jamoma-0.5.2-b2.dmg
+http://recherche.ircam.fr/equipes/temps-reel/ftm/index.html
+http://www.blueyeti.fr/en/
+http://www.gmea.net/activite/diffusion/routes/2009_2010/lutherie.htm#memoire
+http://www.jamoma.org/chat/chat
+http://www.jamoma.org/download/Jamoma-0.5.3-b1-Mac
+http://www.jamoma.org/wiki/ChangeLog
+http://www.jamoma.org/wiki/FrontPage/changes_rss
+http://www.jamoma.org/wiki/FrontPage/pages_rss
+http://www.jamoma.org/wiki/UpdatingToNewCore
+http://www.ohloh.net/p/27434/widgets/project_thin_badge.js
+http://128.97.152.24/audio/theatermax/
+http://groupware.bek.no/groups/jamoma/weblog/21c10/Jamoma_goes_fashion.html
+http://groupware.bek.no/groups/jamoma/weblog/5dce3/New_Jamoma_web_site_on_rails.html
+http://groupware.bek.no/groups/jamoma/weblog/ecd41/Slit-scanning_with_Jamoma.html
+http://groupware.bek.no/groups/jamoma/wiki/
+http://groupware.bek.no/groups/jamoma/wiki/c05cb/Documentation_and_tutorials.html
+http://homepage.mac.com/jeremyjwelsh/iblog/B1659270737/
+http://pledgie.com/campaigns/5615
+http://www.icmc2005.org/index.php?selectedPage=119
+http://www.pledgie.com/campaigns/5615
+http://www.pledgie.com/campaigns/5615.png?skin_name=chrome

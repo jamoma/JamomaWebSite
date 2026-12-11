@@ -13,7 +13,7 @@ categories:
 - OSC
 ---
 
-The move to "OpenSoundControl":https://opensoundcontrol.stanford.edu/ is now complete. "Alexander Refsum Jensenius":https://web.archive.org/web/20070824030638/http://arj.no/blog/ has been adding several new video modules in the last few days. We probably still have some work to do before v.0.3.0 can be released, but I've decided to upload a "preview":http://www.jamoma.org.
+The move to "OpenSoundControl":https://opensoundcontrol.stanford.edu/ is now complete. "Alexander Refsum Jensenius":https://web.archive.org/web/20070824030638/http://arj.no/blog/ has been adding several new video modules in the last few days. We probably still have some work to do before v.0.3.0 can be released, but I've decided to upload a "preview":https://www.jamoma.org.
 
 There are several reasons for this. The most important is that the port to OSC implies some important changes in how to use Jamoma and how modules have to be created, and if anyone lese is using it at the moment, they might just as well adapt to the new way of doing it the sooner the better.
 

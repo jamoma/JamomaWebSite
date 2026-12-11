@@ -20,6 +20,6 @@ But why should you try the 0.6 version ? because you'll get the benefit of a rea
 
 One to patch some sharable and modular ressources and one to patch a specific behavior remotely.
 
-If you're interested in testing the new 0.6.0-a29 release you can get it "here":http://www.jamoma.org/download/0.6/.
+If you're interested in testing the new 0.6.0-a29 release you can get it "here":https://www.jamoma.org/download/0.6/.
 
 

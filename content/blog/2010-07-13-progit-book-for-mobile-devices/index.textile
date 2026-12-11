@@ -11,8 +11,8 @@ categories:
 - Git
 ---
 
-ProGit, the eminent introduction to and reference on GIT, is now available for "iPad":http://progit.org/2010/05/17/progit-for-the-ipad.html and
-"Kindle":http://progit.org/2010/06/06/pro-git-on-kindle.html.
+ProGit, the eminent introduction to and reference on GIT, is now available for "iPad":https://progit.org/2010/05/17/progit-for-the-ipad.html and
+"Kindle":https://progit.org/2010/06/06/pro-git-on-kindle.html.
 
 <%= fancyImage @item, "images/bookshelf.png", "images/bookshelf-thumb.png", "GIT Pro at Apple book store", "bookstore" %>
 

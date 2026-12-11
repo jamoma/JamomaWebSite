@@ -14,7 +14,7 @@ categories:
 - video
 ---
 
-"v001":http://001.vade.info/ is a simple and elegant framework for building modular and reusable performance patches for Max/MSP and Jitter
+"v001":https://001.vade.info/ is a simple and elegant framework for building modular and reusable performance patches for Max/MSP and Jitter
 
 The lowest level patches in v.001 are abstractions that encapsulate the funcionality of the most commonly used Max/MSP GUI objects (and associated helper patches), rolled into one easy to use bpatcher system of GUI widgets that can be redefined dynamically in performance.
 

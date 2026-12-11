@@ -19,7 +19,7 @@ categories:
 Traditionally, January seems to be one of the most active months for Jamoma development. This year was no exception. Here are some highlights:
 
 * Jamoma Foundation project extended to allow compiling for the iPhone/iPod/iPad.
-* Jamoma DSP expanded through the addition of a new FFT Lib extension for spectral processing, based on the "Ooura library":http://www.kurims.kyoto-u.ac.jp/~ooura/.
+* Jamoma DSP expanded through the addition of a new FFT Lib extension for spectral processing, based on the "Ooura library":https://www.kurims.kyoto-u.ac.jp/~ooura/.
 * Jamoma DSP's Filter Lib optimization and clean-up work
 * Jamoma Multicore was largely re-written to address limitations of the internal architecture as it had previously existed.
 * Ruby language binding fleshed out and made to work doing live-coding DSP with Jamoma Multicore.

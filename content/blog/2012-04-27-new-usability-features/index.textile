@@ -14,7 +14,7 @@ categories:
 - documentation
 ---
 
-Besides working on the next big thing ["Video preview of Jamoma 0.6":http://vimeo.com/35026525], we are also improving the current Jamoma version in many ways, including usability.
+Besides working on the next big thing ["Video preview of Jamoma 0.6":https://vimeo.com/35026525], we are also improving the current Jamoma version in many ways, including usability.
 
 Last year we have already seen the addition of *Clippings* for all the distro and UserLib modules.
 
