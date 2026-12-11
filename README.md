@@ -74,8 +74,9 @@ anything on the server, and the server's SSH host key is pinned in `scripts/know
 `.github/workflows/links.yml` checks every external link of the built site once a week (Monday) and on demand (Actions, links, Run workflow); it never runs on pull requests, so a site that is down cannot block a publish.
 A link that answers 404/410 or no longer resolves fails the run, unless it is listed in `scripts/known_dead_links.txt` (links nobody has found a replacement for; the run says which ones have come back).
 
-Write links with `https://`. A test fails on an `http://` link unless it is in `scripts/known_dead_links.txt` or `scripts/http_links.txt` (sites without https, and dead links left as written).
 Answers like 403 or 429 are only listed as warnings, since many sites refuse scripts. Run it locally with `bundle exec nanoc compile && bundle exec ruby scripts/check_external_links.rb`.
+
+Write links with `https://`. A test fails on an `http://` link unless it is in `scripts/known_dead_links.txt` or `scripts/http_links.txt` (sites without https, and dead links left as written).
 
 The workflow needs three repository secrets (Settings, Secrets and variables, Actions), set once by someone with admin rights:
 
