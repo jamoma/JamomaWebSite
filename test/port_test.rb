@@ -60,6 +60,18 @@ class PortTest < Minitest::Test
     assert_equal '/css/nope.css', asset_url('/css/nope.css')
   end
 
+  # jamoma.org without www redirects (301) to the same path on https://www.jamoma.org. The rule sits in <IfModule mod_rewrite.c>,
+  # so a server without mod_rewrite ignores it instead of failing every request with a 500.
+  def test_bare_domain_redirects_to_www
+    rules = File.read(File.join(ROOT, 'content', '.htaccess'))
+    block = rules[%r{^<IfModule mod_rewrite\.c>\n(.*?)^</IfModule>}m, 1]
+    refute_nil block, 'the rewrite rules must be inside <IfModule mod_rewrite.c>'
+    assert_match(/^\s*RewriteEngine On$/, block)
+    assert_match(/^\s*RewriteCond %\{HTTP_HOST\} \^jamoma\\\.org\$ \[NC\]$/, block)
+    assert_match(%r{^\s*RewriteRule \^\(\.\*\)\$ https://www\.jamoma\.org/\$1 \[R=301,L\]$}, block)
+    refute_match(/^\s*Rewrite/, rules.sub(block, ''), 'no rewrite rules outside the IfModule block')
+  end
+
   def test_old_tutorials_are_taken_offline_by_htaccess
     rules = File.read(File.join(ROOT, 'content', '.htaccess'))
     assert_match(%r{^RedirectMatch 404 \^/tutorials\(/\|\$\)$}, rules)
