@@ -19,11 +19,11 @@ categories:
 ---
 Time before lunch was spent on general development, exploring the environment, helping everyone setting up svn so that they can get updates from the repository, etc. Also several bugs were recognized, some of which were fixed. We have started using the Sourceforge bug tracker again for "bug reports":http://sourceforge.net/tracker/?group_id=78108&atid=552170.
 
-First presentation after lunch is Pascal Baltazar, presenting his performance environment *Z*.
+First presentation after lunch is P. Baltazar, presenting his performance environment *Z*.
 
 Z seems more customized to his own artistic use than Jamoma, but have some really interesting implementations for spatialisation, with each module having effect sends to two different reverbs, as well as a dynamic system for amplitude panning to four selectable speakers. Speaking for myself (Trond) I believe that the spatialisation was a strongly integrated part of his performance last Saturday.
 
-Z also have a very well developed system for mapping. This Pascal has ported to Jamoma, although it remains to be updated for the new core of version 0.4.
+Z also have a very well developed system for mapping. This P. has ported to Jamoma, although it remains to be updated for the new core of version 0.4.
 
 Next Antonio de Sousa Dias did a general presentation of "CICM - Centre de researche Informatique et Création Musicale":https://web.archive.org/web/20131101160213/http://cicm.mshparisnord.org/. He then went on to present an number of environments developed at CICM.
 

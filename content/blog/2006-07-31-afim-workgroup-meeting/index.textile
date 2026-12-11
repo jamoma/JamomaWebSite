@@ -5,7 +5,7 @@ kind: article
 menu: blog
 created_at: 2006-07-31
 location: Paris, France
-author: Pascal Baltazar
+author: P. Baltazar
 h1: AFIM workgroup meeting
 categories:
 - framework
@@ -17,7 +17,7 @@ categories:
 - spatialisation
 - sensors
 ---
-_In July a French development team related to a workgroup commissioned by the AFIM (French Association of Musical Computing) had a meeting in Paris. Below is a resume written by Pascal and posted to the Jamoma-devel mailing list:_
+_In July a French development team related to a workgroup commissioned by the AFIM (French Association of Musical Computing) had a meeting in Paris. Below is a resume written by P. and posted to the Jamoma-devel mailing list:_
 
 First, this group is related to a workgroup commissioned by the AFIM (French Association of Musical Computing). For those reading french, there's a report of our activity here:
 
@@ -38,7 +38,7 @@ So, as a first phase of our future development, we've set up as a kind of parall
 
 The developers in the team are:
 
-* Mathieu Chamagne, Nicolas Carrière and Pascal Baltazar, composers.
+* Mathieu Chamagne, Nicolas Carrière and P. Baltazar, composers.
 * Olivier Pfeiffer and François Weber, sound managers for theatre.
 * Jean-Michel Couturier, interactive systems designer,
 "http://www.blueyeti.fr/en/":https://web.archive.org/web/20190723023255/http://www.blueyeti.fr/en/

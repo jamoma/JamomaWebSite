@@ -32,7 +32,7 @@ Schedule of the workshop :
 05:00 - Looking into the future, Q&A, suggestions?
 
 The presentation will be led by the core Jamoma team :
-* Pascal Baltazar
+* P. Baltazar
 * Alexander Refsum Jensenius
 * Trond Lossius
 * Tim Place
@@ -62,7 +62,7 @@ Programme de la journée :
 04:30 - Case Study: Jamoma in use 
 05:00 - Looking into the future, Q&A, suggestions?
 
-La présentation sera menée par toute l'équipe de Jamoma : Tim A. Place, Trond Lossius, Alexander R. Jensenius, Pascal Baltazar, Dave Watson.
+La présentation sera menée par toute l'équipe de Jamoma : Tim A. Place, Trond Lossius, Alexander R. Jensenius, P. Baltazar, Dave Watson.
 
 L'atelier se déroulera en langue anglaise, de 10h à 18h, et sera gratuit.
 

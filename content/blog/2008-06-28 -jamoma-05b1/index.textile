@@ -20,7 +20,7 @@ The agenda for the workshop was pretty simple:
 * No new features
 * Canard heaven
 
-We're not all the way there yet (except for canard heaven), but we certainly came a long way. Today Pascal has uploaded the first beta for Jamoma 0.5 (check the front page). If you want to give it a try, please take note of the following:
+We're not all the way there yet (except for canard heaven), but we certainly came a long way. Today P. has uploaded the first beta for Jamoma 0.5 (check the front page). If you want to give it a try, please take note of the following:
 
 * Jamoma 0.5 only work with Max 5.0.3 or higher. Max 5.0.3 was released earlier today.
 * So far it's Intel-Mac only. Windows and Universal Binary to come once we've got some compiling issues sorted out.

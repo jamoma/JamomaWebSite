@@ -14,7 +14,7 @@ categories:
 - Virage
 ---
 
-<%= fancyImage @item, "images/pascal.jpg", "images/pascal-thumb.jpg", "Pascal show Jamoma and the Virage Sequencer" %>
+<%= fancyImage @item, "images/pascal.jpg", "images/pascal-thumb.jpg", "P. show Jamoma and the Virage Sequencer" %>
 
 <%= fancyImage @item, "images/matralab.jpg", "images/matralab-thumb.jpg", "In the Matralab" %>
 
