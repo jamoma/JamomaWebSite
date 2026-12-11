@@ -89,7 +89,7 @@ class PortTest < Minitest::Test
         assert patterns.any? { |re| re.match?(path) }, "#{path} should be offline"
       end
     end
-    %w[/about/team/ /about/support/ /forums/developers/ /forums/users/ /cplusplus/ /max/ /max/tutorials/ /blog/ /download/].each do |path|
+    %w[/about/team/ /about/support/ /community/ /cplusplus/ /max/ /max/tutorials/ /blog/ /download/].each do |path|
       refute patterns.any? { |re| re.match?(path) }, "#{path} must stay online"
     end
   end
@@ -97,7 +97,7 @@ class PortTest < Minitest::Test
   def test_no_blog_post_links_to_the_offline_pages_that_have_a_current_version
     pattern = %r{:(https?://(www\.)?jamoma\.org)?/(team|support|forum-developers|forum-users)/|href="(https?://(www\.)?jamoma\.org)?/(team|support|forum-developers|forum-users)/}
     bad = Dir[File.join(ROOT, 'content', 'blog', '**', '*.{textile,html}')].select { |f| File.read(f, encoding: 'UTF-8') =~ pattern }
-    assert_empty bad.map { |f| f.sub(ROOT + '/', '') }, 'use /about/team/, /about/support/, /forums/developers/, /forums/users/'
+    assert_empty bad.map { |f| f.sub(ROOT + '/', '') }, 'use /about/team/, /about/support/, /community/'
   end
 
   def test_no_page_links_to_the_offline_pages_that_have_no_replacement
@@ -107,10 +107,28 @@ class PortTest < Minitest::Test
     assert_empty bad.map { |f| f.sub(ROOT + '/', '') }, 'these link to /core/, /projects/, /newsletter/ or /issues/ (offline)'
   end
 
+  # The two forum pages (/forums/users/, /forums/developers/) became one page, /community/; the old addresses redirect to it.
+  def test_old_forum_pages_redirect_to_the_community_page
+    rules = File.read(File.join(ROOT, 'content', '.htaccess')).scan(/^RedirectMatch 301 (\S+) (\S+)$/)
+    %w[/forums /forums/ /forums/users/ /forums/developers/ /forums/users/index.html].each do |path|
+      rule = rules.find { |re, _| Regexp.new(re).match?(path) }
+      refute_nil rule, "#{path} should redirect"
+      assert_equal 'https://www.jamoma.org/community/', rule[1], path
+    end
+    refute rules.any? { |re, _| Regexp.new(re).match?('/community/') }, '/community/ must not redirect'
+  end
+
+  def test_no_page_links_to_the_old_forum_pages
+    pattern = %r{(?::|href=")(?:https?://(?:www\.)?jamoma\.org)?/forums(?:/|(?![\w-]))}
+    files = Dir[File.join(ROOT, 'content', '**', '*.{textile,html}')] + Dir[File.join(ROOT, 'layouts', '*.html')]
+    bad = files.reject { |f| f.include?('/deprecated_pages/') }.select { |f| File.read(f, encoding: 'UTF-8') =~ pattern }
+    assert_empty bad.map { |f| f.sub(ROOT + '/', '') }, 'the forum pages are now /community/'
+  end
+
   def test_no_page_links_to_the_old_forum_address
     pattern = %r{(?::|href=")(?:https?://(?:www\.)?jamoma\.org)?/forum(?:/|(?![\w-]))}
     bad = Dir[File.join(ROOT, 'content', '**', '*.{textile,html}')].select { |f| File.read(f, encoding: 'UTF-8') =~ pattern }
-    assert_empty bad.map { |f| f.sub(ROOT + '/', '') }, '/forum/ is gone: link to /forums/users/ or /forums/developers/'
+    assert_empty bad.map { |f| f.sub(ROOT + '/', '') }, '/forum/ is gone: link to /community/'
   end
 
   # The old repositories were merged into JamomaCore (or deleted); `dev` is gone.

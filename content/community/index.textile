@@ -1,0 +1,26 @@
+---
+title: Community
+description: "Ask questions about Jamoma and discuss its use and development in the Jamoma user and developer groups on Google Groups."
+menu: community
+---
+
+Questions, ideas and discussion about Jamoma take place in two groups on Google Groups. Anyone can read them; to post, join the group with a Google account. Members can also post by email.
+
+h3. Jamoma users
+
+For questions about using Jamoma, and for sharing what you make with it.
+
+* "Read the user group":https://groups.google.com/g/jamoma-users
+* Post by email: "jamoma-users@googlegroups.com":mailto:jamoma-users@googlegroups.com
+
+h3. Jamoma developers
+
+For discussion of the development of Jamoma: the code, building it, and contributing.
+
+* "Read the developer group":https://groups.google.com/g/jamoma-dev
+* Post by email: "jamoma-dev@googlegroups.com":mailto:jamoma-dev@googlegroups.com
+
+h3. Other ways to get in touch
+
+* Source code and bug reports: "Jamoma on GitHub":https://github.com/jamoma
+* The core team, off-list: "jamoma@jamoma.org":mailto:jamoma@jamoma.org

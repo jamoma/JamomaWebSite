@@ -70,8 +70,7 @@ class BuildTest < Minitest::Test
       "blog/archive/index.html" => "All news posts from the Jamoma project since 2005: releases, workshops, publications and development updates.",
       "download/index.html" => "Download Jamoma for Max: install it with the Package Manager in Max 7.1 or newer, or manually.",
       "publications/index.html" => "Papers and articles about the development and use of Jamoma.",
-      "forums/users/index.html" => "The Jamoma user forum: ask questions and discuss using Jamoma.",
-      "forums/developers/index.html" => "The Jamoma developer forum: discussion of the development of Jamoma.",
+      "community/index.html" => "Ask questions about Jamoma and discuss its use and development in the Jamoma user and developer groups on Google Groups.",
       "max/tutorials/index.html" => "Tutorials for Jamoma for Max are forthcoming.",
       "pd/tutorials/index.html" => "Tutorials for Jamoma for PureData (Pd) are forthcoming.",
       "privacy/index.html" => "Terms and privacy: the Jamoma mailing lists run on Google Groups, and subscriber lists are never passed on to third parties."
@@ -82,6 +81,19 @@ class BuildTest < Minitest::Test
   end
 
   # Every post has a usable description: not a date stamp, a bare address or a stray textile marker.
+  # One community page links to the two Google Groups (Google no longer allows them to be embedded).
+  def test_community_page_links_to_both_google_groups
+    FileUtils.rm_rf(File.join(ROOT, 'output', 'forums'))   # Nanoc does not remove stale output
+    compile('SITE_DEPRECATED' => nil)
+    html = File.read(File.join(ROOT, 'output', 'community', 'index.html'), encoding: 'UTF-8')
+    assert_includes html, 'href="https://groups.google.com/g/jamoma-users"'
+    assert_includes html, 'href="https://groups.google.com/g/jamoma-dev"'
+    assert_includes html, 'href="/community/">Community</a>'          # in the menu
+    refute File.exist?(File.join(ROOT, 'output', 'forums')), 'the old forum pages are no longer built'
+    embeds = Dir[File.join(ROOT, 'output', '**', '*.html')].select { |f| File.read(f, encoding: 'UTF-8').include?('groups.google.com/forum/embed') }
+    assert_empty embeds.map { |f| f.sub(ROOT + '/', '') }, 'Google Groups can no longer be embedded'
+  end
+
   def test_blog_post_descriptions_are_usable
     compile('SITE_DEPRECATED' => nil)
     bad = Dir[File.join(ROOT, 'output', 'blog', '20*', 'index.html')].filter_map do |f|

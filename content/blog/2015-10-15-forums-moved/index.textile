@@ -12,7 +12,7 @@ categories:
 - mailing-lists
 ---
 
-We have recently moved the forums from SourceForge to Google Groups. The web site has been updated accordingly, and now embeds the "developer forum":/forums/developers/ and "user forum":/forums/users/.
+We have recently moved the forums from SourceForge to Google Groups. The web site has been updated accordingly, and now embeds the "developer forum":https://groups.google.com/g/jamoma-dev and "user forum":https://groups.google.com/g/jamoma-users.
 
 For anyone needing to access the old archives, they can still be found here:
 
