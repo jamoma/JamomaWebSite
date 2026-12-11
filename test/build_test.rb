@@ -143,6 +143,55 @@ class BuildTest < Minitest::Test
     refute_match %r{href="http://www\.jamoma\.org}, feed
   end
 
+  # True if path (from the site root) is a file of the build, with the exact case of every name (the server is case-sensitive,
+  # macOS is not), or a folder with an index.html or index.php.
+  def built?(path)
+    parts = path.split('/').reject(&:empty?)
+    dir = File.join(ROOT, 'output')
+    parts.each do |name|
+      return false unless File.directory?(dir) && Dir.children(dir).include?(name)
+      dir = File.join(dir, name)
+    end
+    File.file?(dir) || %w[index.html index.php].any? { |i| File.file?(File.join(dir, i)) }
+  end
+
+  # Links to the site's own pages and files, as [page, link, path from the root], from every built HTML page matching only.
+  def own_links(only)
+    Dir[File.join(ROOT, 'output', '**', '*.html')].flat_map do |f|
+      page = f.delete_prefix(File.join(ROOT, 'output')).sub(%r{index\.html\z}, '')
+      next [] unless page =~ only
+      File.read(f, encoding: 'UTF-8').scan(/(?:href|src)\s*=\s*["']([^"'#]+)/i).flatten.uniq.filter_map do |link|
+        link = CGI.unescapeHTML(link)
+        next if link =~ %r{\A(?:[a-z]+:|//)}i && link !~ %r{\Ahttps?://(?:www\.)?jamoma\.org(?:/|\z)}i
+        path = link.sub(%r{\Ahttps?://(?:www\.)?jamoma\.org}i, '').split('?').first.to_s
+        path = File.expand_path(path, page.end_with?('/') ? page : File.dirname(page)) unless path.start_with?('/')
+        [page, link, path.gsub(/%([0-9A-F]{2})/i) { Regexp.last_match(1).hex.chr }.force_encoding('UTF-8')]
+      end
+    end
+  end
+
+  # Pages other than blog posts and the lists of posts (blog index, archive, categories): every link to the site itself works.
+  def test_own_links_work_outside_the_blog
+    compile('SITE_DEPRECATED' => nil)
+    redirects = File.read(File.join(ROOT, 'output', '.htaccess')).scan(/^RedirectMatch 301 (\S+)|^Redirect 301 (\S+)/)
+                    .map { |re, prefix| re ? Regexp.new(re) : /\A#{Regexp.escape(prefix)}/ }
+    broken = own_links(%r{\A/(?!blog/|categories/)}).reject { |_, _, path| built?(path) || redirects.any? { |re| re.match?(path) } }
+    assert_empty broken.map { |page, link, _| "#{page}: #{link}" }
+  end
+
+  # A link in a post that works on the post must also work where the post is shown in a list (blog index, archive,
+  # categories): no relative links, and no addresses without https://.
+  def test_post_links_do_not_depend_on_the_page_they_are_shown_on
+    files = Dir[File.join(ROOT, 'content', 'blog', '20*', '*.{textile,html}')]
+    bad = files.flat_map do |f|
+      text = File.read(f, encoding: 'UTF-8')
+      links = text.scan(/":([^\s"<>]+)/).flatten + text.scan(/(?:href|src)\s*=\s*["']([^"']+)/i).flatten
+      links.map { |l| l.sub(/[.,;:!?)]+\z/, '') }.reject { |l| l =~ %r{\A(?:[a-z]+:|/|#)}i || l.empty? }
+           .map { |l| "#{f.sub(ROOT + '/', '')}: #{l}" }
+    end
+    assert_empty bad
+  end
+
   def test_blog_post_descriptions_are_usable
     compile('SITE_DEPRECATED' => nil)
     bad = Dir[File.join(ROOT, 'output', 'blog', '20*', 'index.html')].filter_map do |f|

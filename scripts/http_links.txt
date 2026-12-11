@@ -24,7 +24,6 @@ http://recherche.ircam.fr/equipes/temps-reel/ftm/index.html
 http://www.blueyeti.fr/en/
 http://www.gmea.net/activite/diffusion/routes/2009_2010/lutherie.htm#memoire
 http://www.jamoma.org/chat/chat
-http://www.jamoma.org/download/Jamoma-0.5.3-b1-Mac
 http://www.jamoma.org/wiki/ChangeLog
 http://www.jamoma.org/wiki/FrontPage/changes_rss
 http://www.jamoma.org/wiki/FrontPage/pages_rss

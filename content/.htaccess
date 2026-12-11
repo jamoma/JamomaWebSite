@@ -23,3 +23,6 @@ RedirectMatch 404 ^/deprecated_pages(/|$)
 
 # The user and developer forum pages became one page, /community/ (Google Groups can no longer be embedded).
 RedirectMatch 301 ^/forums(/.*)?$ https://www.jamoma.org/community/
+
+# The favicon kit's code sample, published by mistake; the file stays on the server (the upload never deletes).
+RedirectMatch 404 ^/images/favicon/code(/|$)

@@ -121,6 +121,13 @@ class PortTest < Minitest::Test
     assert_empty bad.map { |f| f.sub(ROOT + '/', '') }
   end
 
+  # The favicon kit's code sample (/images/favicon/code/, removed from the repository) stays on the server: it is offline.
+  def test_favicon_code_sample_is_offline
+    patterns = offline_patterns
+    %w[/images/favicon/code /images/favicon/code/].each { |path| assert patterns.any? { |re| re.match?(path) }, path }
+    refute patterns.any? { |re| re.match?('/images/favicon/favicon-32x32.png') }, 'the icons stay online'
+  end
+
   def test_only_the_old_tutorials_are_kept
     assert_equal %w[tutorials], Dir.children(File.join(ROOT, 'content', 'deprecated_pages')).reject { |n| n.start_with?('.') }.sort
   end

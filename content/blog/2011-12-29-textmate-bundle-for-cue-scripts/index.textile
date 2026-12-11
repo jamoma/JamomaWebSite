@@ -19,6 +19,6 @@ Everyone that has been doing a bit of coding, know that syntax highlighting is e
 
 If you want to start using it straight away, you can download it here:
 
-Download the "OSC for Jamoma TextMate bundle":attachments/OSC-for-Jamoma.tmbundle.zip
+Download the "OSC for Jamoma TextMate bundle":/blog/2011-12-29-textmate-bundle-for-cue-scripts/attachments/OSC-for-Jamoma.tmbundle.zip
 
 *UPDATE:* The TextMate bundle is now included with Jamoma installers for Mac
