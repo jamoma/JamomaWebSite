@@ -14,7 +14,7 @@ h2. Core developers
 In order of the "amount of commits":https://www.openhub.net/p/jamoma/contributors to our code repository, Jamoma is what it is through the efforts of:
 
 * "Tim Place":https://timothy.place/
-* "Trond Lossius":http://www.trondlossius.no/
+* "Trond Lossius":https://trondlossius.no/
 * "Théo De La Hogue":https://theod.fr
 * "Nils Peters":https://www.nilspeters.info
 * "Pia Baltazar":https://www.baltazar.studio
@@ -30,7 +30,7 @@ In order of the "amount of commits":https://www.openhub.net/p/jamoma/contributor
 
 h2. Additional contributions
 
-We are greatful to everyone that have contributed with additional ideas, advices, code, tutorials, modules for the UserLib, etc. In alphabetical order:
+We are grateful to everyone that have contributed with additional ideas, advices, code, tutorials, modules for the UserLib, etc. In alphabetical order:
 
 * Casey Basichis
 * Charles Bascou
