@@ -94,6 +94,15 @@ class BuildTest < Minitest::Test
     assert_empty embeds.map { |f| f.sub(ROOT + '/', '') }, 'Google Groups can no longer be embedded'
   end
 
+  # The footer's copyright runs to the year of the build; the hosting credit (BEK) is gone since the move to Domeneshop.
+  def test_footer_has_the_current_year_and_no_hosting_line
+    compile('SITE_DEPRECATED' => nil)
+    footer = File.read(File.join(ROOT, 'output', 'index.html'), encoding: 'UTF-8')[%r{<footer.*</footer>}m]
+    assert_includes footer, "Copyright © 2003–#{Time.now.year} by the contributing authors."
+    refute_match(/hosted|BEK/, footer)
+    assert_includes footer, '<a href="/privacy/">Terms and privacy</a>'
+  end
+
   def test_blog_post_descriptions_are_usable
     compile('SITE_DEPRECATED' => nil)
     bad = Dir[File.join(ROOT, 'output', 'blog', '20*', 'index.html')].filter_map do |f|
