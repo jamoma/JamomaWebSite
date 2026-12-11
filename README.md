@@ -5,7 +5,7 @@ A push to the `master` branch builds the site on GitHub and publishes it to the 
 
 ## Preview the site on your own computer
 
-You need Ruby 3.2 (see `.ruby-version`; with [rbenv](https://github.com/rbenv/rbenv): `rbenv install 3.2.2`).
+You need Ruby 4.0 (the exact version is in `.ruby-version`, which the GitHub workflows read too; with [rbenv](https://github.com/rbenv/rbenv): `rbenv install 4.0.10`).
 
 ```bash
 bundle install
