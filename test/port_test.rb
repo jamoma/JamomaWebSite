@@ -113,6 +113,14 @@ class PortTest < Minitest::Test
     refute_match(/newsletter/i, File.read(File.join(ROOT, 'content', 'privacy', 'index.html'), encoding: 'UTF-8'))
   end
 
+  # redmine.jamoma.org (the old bug tracker and wiki) is gone. Only blog posts, kept as history, may still link to it.
+  def test_only_blog_posts_link_to_redmine
+    files = Dir[File.join(ROOT, 'content', '**', '*.{textile,html,md}')].reject { |f| f.include?('/content/blog/') } +
+            Dir[File.join(ROOT, 'layouts', '**', '*.html')]
+    bad = files.select { |f| File.read(f, encoding: 'UTF-8').include?('redmine.jamoma.org') }
+    assert_empty bad.map { |f| f.sub(ROOT + '/', '') }
+  end
+
   def test_only_the_old_tutorials_are_kept
     assert_equal %w[tutorials], Dir.children(File.join(ROOT, 'content', 'deprecated_pages')).reject { |n| n.start_with?('.') }.sort
   end

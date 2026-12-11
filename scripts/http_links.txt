@@ -29,7 +29,6 @@ http://www.jamoma.org/wiki/ChangeLog
 http://www.jamoma.org/wiki/FrontPage/changes_rss
 http://www.jamoma.org/wiki/FrontPage/pages_rss
 http://www.jamoma.org/wiki/UpdatingToNewCore
-http://www.ohloh.net/p/27434/widgets/project_thin_badge.js
 http://128.97.152.24/audio/theatermax/
 http://groupware.bek.no/groups/jamoma/weblog/21c10/Jamoma_goes_fashion.html
 http://groupware.bek.no/groups/jamoma/weblog/5dce3/New_Jamoma_web_site_on_rails.html
@@ -37,7 +36,4 @@ http://groupware.bek.no/groups/jamoma/weblog/ecd41/Slit-scanning_with_Jamoma.htm
 http://groupware.bek.no/groups/jamoma/wiki/
 http://groupware.bek.no/groups/jamoma/wiki/c05cb/Documentation_and_tutorials.html
 http://homepage.mac.com/jeremyjwelsh/iblog/B1659270737/
-http://pledgie.com/campaigns/5615
 http://www.icmc2005.org/index.php?selectedPage=119
-http://www.pledgie.com/campaigns/5615
-http://www.pledgie.com/campaigns/5615.png?skin_name=chrome

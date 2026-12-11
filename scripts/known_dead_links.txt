@@ -26,7 +26,6 @@ http://redmine.jamoma.org/projects/foundation/versions/19
 http://redmine.jamoma.org/projects/jamoma/issues
 http://redmine.jamoma.org/projects/jamoma/wiki/Art_Projects_Using_Jamoma
 http://redmine.jamoma.org/projects/modular/issues
-http://redmine.jamoma.org/projects/modular/issues?set_filter=1&amp;tracker_id=1
 http://redmine.jamoma.org/wiki/modular/Change_Log
 http://redmine.jamoma.org/wiki/modular/Jamoma_05
 http://sourceforge.net/tracker/?group_id=78108&atid=552170

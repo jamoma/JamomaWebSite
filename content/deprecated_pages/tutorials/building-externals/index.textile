@@ -12,7 +12,7 @@ Jamoma has become a fairly large project with a number of dependencies. This pag
 
 h2. On the Mac platform
 
-Assuming you did follow the "Setup instructions":http://redmine.jamoma.org/projects/modular/wiki/Setting_up_a_development_environment, "install git":http://redmine.jamoma.org/projects/jamoma/wiki/Installing_and_setting_up_GIT and "checked out all the Jamoma repositories":http://redmine.jamoma.org/projects/jamoma/wiki/Checking_out_Jamoma_from_GIT, first make sure you do the steps below as an admin user or give yourself write permission to /Library/Frameworks and /Applications/Max5.
+Assuming you did follow the setup instructions, install git and checked out all the Jamoma repositories, first make sure you do the steps below as an admin user or give yourself write permission to /Library/Frameworks and /Applications/Max5.
 
 From the main Jamoma repository, navigate to the "Tools" folder using the following command:
 
