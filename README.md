@@ -14,7 +14,7 @@ bundle exec nanoc live
 
 Open <http://127.0.0.1:3000/>. `nanoc live` recompiles when you save a file in `content/`, `layouts/` or `lib/`, so a new post can be
 checked in the browser before anything is pushed. Stop it with Ctrl-C. To only build: `bundle exec nanoc compile` (the site goes to `output/`).
-The old, offline pages (`content/deprecated_pages/`, `preParsedContent/modules`) are not built unless you ask: `SITE_DEPRECATED=1 bundle exec nanoc live`.
+The old, offline tutorials (`content/deprecated_pages/tutorials/`, `preParsedContent/modules`) are not built unless you ask: `SITE_DEPRECATED=1 bundle exec nanoc live`.
 
 Before you push, run the checks that GitHub will run:
 

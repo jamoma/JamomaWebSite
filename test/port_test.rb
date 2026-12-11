@@ -107,6 +107,16 @@ class PortTest < Minitest::Test
     assert_match(%r{^Redirect 301 /download/0\.6/ }, rules)  # the existing redirect stays
   end
 
+  # Of the old pages only the tutorials are kept (to be updated); the rest were removed (they are in the git history).
+  # There is no newsletter any more; the privacy page only speaks of the mailing lists.
+  def test_privacy_page_does_not_mention_a_newsletter
+    refute_match(/newsletter/i, File.read(File.join(ROOT, 'content', 'privacy', 'index.html'), encoding: 'UTF-8'))
+  end
+
+  def test_only_the_old_tutorials_are_kept
+    assert_equal %w[tutorials], Dir.children(File.join(ROOT, 'content', 'deprecated_pages')).reject { |n| n.start_with?('.') }.sort
+  end
+
   def test_deprecated_pages_are_offline_but_the_current_site_is_not
     patterns = offline_patterns
     %w[/deprecated_pages /deprecated_pages/ /deprecated_pages/modular/ /deprecated_pages/tutorials/sound-fx-modules/].each do |path|

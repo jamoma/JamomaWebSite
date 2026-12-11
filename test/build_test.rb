@@ -35,7 +35,7 @@ class BuildTest < Minitest::Test
   def test_old_pages_are_built_when_asked
     clear_old_output
     compile('SITE_DEPRECATED' => '1')
-    assert File.exist?(File.join(ROOT, 'output', 'deprecated_pages', 'modular', 'index.html'))
+    assert File.exist?(File.join(ROOT, 'output', 'deprecated_pages', 'tutorials', 'anatomy-of-a-preset', 'index.html'))
     assert File.exist?(File.join(ROOT, 'output', 'tutorials', 'modules', 'jmod.cueManager.html'))
   ensure
     clear_old_output
