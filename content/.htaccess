@@ -1,3 +1,11 @@
+# jamoma.org without www goes to the same page on https://www.jamoma.org (one address for every page).
+# Inside IfModule, so a server without mod_rewrite ignores the rule instead of failing every request.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^jamoma\.org$ [NC]
+  RewriteRule ^(.*)$ https://www.jamoma.org/$1 [R=301,L]
+</IfModule>
+
 Redirect 301 /download/0.6/ https://github.com/jamoma/JamomaMax/releases/latest
 
 # The old Jamoma Modular tutorials are offline until they are updated (the files stay on the server and in the repository;
