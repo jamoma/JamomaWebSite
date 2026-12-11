@@ -26,7 +26,7 @@ In order of the "amount of commits":https://www.openhub.net/p/jamoma/contributor
 * Dave Watson
 * "Mathieu Chamagne":http://www.mathieuchamagne.com
 * "Adrian Gierakowski":https://web.archive.org/web/20110426164447/http://www.audibledata.com:80/About.html
-* "Henrique Matias":http://hems.io
+* "Henrique Matias":https://hems.io
 
 h2. Additional contributions
 

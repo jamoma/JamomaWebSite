@@ -14,7 +14,7 @@ categories:
 - Jamoma-0.5
 - Max-5
 ---
-"http://www.jamoma.org":http://www.jamoma.org
+"https://www.jamoma.org":https://www.jamoma.org
 
 Jamoma is an open-source project for structured programming in Max/MSP/Jitter and is based on modular principles that allow the reuse of functionalities where all parameters remain customizable to specific needs.
 

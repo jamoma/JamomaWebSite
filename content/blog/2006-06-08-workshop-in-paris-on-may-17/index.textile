@@ -46,4 +46,4 @@ Another interesting observation: Mathieu Chamagne use a touch-sensitive display 
 
 Links:
 
-"Peralvino":http://www.didascalie.net/tiki-index.php?page=Peralvino_zone by Olivier Pfeiffer
+"Peralvino":https://www.didascalie.net/tiki-index.php?page=Peralvino_zone by Olivier Pfeiffer

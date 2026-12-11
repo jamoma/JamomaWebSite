@@ -14,11 +14,11 @@ categories:
 - Borealis
 ---
 
-p=. <iframe src="http://player.vimeo.com/video/60248898?title=0&amp;byline=0&amp;portrait=0" width="500" height="281" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
+p=. <iframe src="https://player.vimeo.com/video/60248898?title=0&amp;byline=0&amp;portrait=0" width="500" height="281" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
 
 _What happens when sound is being absorbed rather than reflected? How do we, subconciously, use spatial hearing to navigate space. Experience variations from absolute and pressing silence to illusions of soundcapes in the anechoic chamber at Haukeland hospital, one of the most fascinating place to be found in Bergen._
 
-_The sound installation “Lontano” lasts about half an hour and can be experienced during the "Borealis Festival":http://www.borealisfestival.no – from 6 to 10 March – every hour between 12 and 16. NB! There is very limited space – only 4 people at a time – so sign up for a viewing at stine@borealisfestival.no!_
+_The sound installation “Lontano” lasts about half an hour and can be experienced during the "Borealis Festival":https://www.borealisfestival.no – from 6 to 10 March – every hour between 12 and 16. NB! There is very limited space – only 4 people at a time – so sign up for a viewing at stine@borealisfestival.no!_
 
 %{color:blue}NB! There is very limited space – only 4 people at a time – so sign up for a viewing at stine@borealisfestival.no!%
 

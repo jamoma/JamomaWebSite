@@ -16,6 +16,6 @@ categories:
 
 <%= fancyImage @item, "images/touchosc.png", "images/touchosc-thumb.png", "Jamoma and Touch OSC" %>
 
-Diemo Schwarz made a nice little tool that generates default templates for the "Touch OSC app":http://hexler.net/software/touchosc for iPad automatically from the parameter declaration of a Jamoma module. How cool is that?
+Diemo Schwarz made a nice little tool that generates default templates for the "Touch OSC app":https://hexler.net/software/touchosc for iPad automatically from the parameter declaration of a Jamoma module. How cool is that?
 
 Read more and download for free at "Diemo's page":http://diemo.free.fr/wp/?p=326.

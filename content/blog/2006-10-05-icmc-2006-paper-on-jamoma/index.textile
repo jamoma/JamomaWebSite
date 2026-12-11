@@ -12,4 +12,4 @@ categories:
 - ICMC
 ---
 
-The paper on Jamoma for the upcoming International Computer Music Conference is now available for download from the "front page":http://www.jamoma.org.
+The paper on Jamoma for the upcoming International Computer Music Conference is now available for download from the "front page":https://www.jamoma.org.

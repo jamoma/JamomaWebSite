@@ -68,7 +68,7 @@ h2(page-header). i-score
 
 <%= fancyImage @item, "images/jamoma-and-i-score.png", "images/jamoma-and-i-score.png", "Jamoma and i-score", "i-score" %>
 
-<a href="http://i-score.org/" target="_blank">i-score</a> is an intermedia sequencer for flexible scripting of interactive scenarios. i-score communicates with Jamoma for Max using the <a href="https://github.com/Minuit/minuit" target="_blank">Minuit</a> protocol.
+<a href="https://i-score.org/" target="_blank">i-score</a> is an intermedia sequencer for flexible scripting of interactive scenarios. i-score communicates with Jamoma for Max using the <a href="https://github.com/Minuit/minuit" target="_blank">Minuit</a> protocol.
 
 Once the connection between i-score and Jamoma has been set up, i-score instantly knows about all models and parameters in Jamoma, as well as their current state. This can be used to compose a timeline of cues and automations. When played back, i-score conducts the Jamoma system.
 

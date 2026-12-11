@@ -12,7 +12,7 @@ categories:
 - Teatrix
 ---
 
-This week me, Tim and Alexander are taking part in the "Teatrix":https://web.archive.org/web/20060211113036/http://www.bek.no:80/events/teatrix_ws workshop hosted by "BEK":http://www.bek.no at Scene USF, Bergen. A log from the workshop can be found "here":https://web.archive.org/web/20090130045542/http://www.bek.no:80/int/Members/teatrix. We use the oportunity to further development of Jamoma, with a bunch of new modules, additions and changes to the core, etc. being done. Below is a list of new modules:
+This week me, Tim and Alexander are taking part in the "Teatrix":https://web.archive.org/web/20060211113036/http://www.bek.no:80/events/teatrix_ws workshop hosted by "BEK":https://www.bek.no at Scene USF, Bergen. A log from the workshop can be found "here":https://web.archive.org/web/20090130045542/http://www.bek.no:80/int/Members/teatrix. We use the oportunity to further development of Jamoma, with a bunch of new modules, additions and changes to the core, etc. being done. Below is a list of new modules:
 
 * jmod.echo~.mod - stereo echo effect.
 * jmod.mappings.mod - manage parameter mappings for jamoma modules. 

@@ -25,6 +25,6 @@ However if the model/view separation convention seems boring to you, it is now p
 
 Finally the 0.6 version will provide an original *protocol solution* to easily set, get, listen and discover any registered model, view, parameter, message or return in your patcher from a remote network client. While this feature can unfortunately not be considered as completed as of Jamoma 0.6.0-a25 version, we encourage you to look at the *j.modular.maxhelp* to know more about this upcoming feature.
 
-If you're interested in testing the new 0.6.0-a25 release you can get it "here":http://www.jamoma.org/download/0.6/.
+If you're interested in testing the new 0.6.0-a25 release you can get it "here":https://www.jamoma.org/download/0.6/.
 
 

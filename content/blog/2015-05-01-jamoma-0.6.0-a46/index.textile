@@ -12,7 +12,7 @@ categories:
 - Jamoma-0.6
 ---
 
-A new alpha release of Jamoma package for Max has been posted in the "download section of the site":http://www.jamoma.org/download/. This new release (0.6.0-a46) includes all of the development that has happened over the past 6 months.
+A new alpha release of Jamoma package for Max has been posted in the "download section of the site":https://www.jamoma.org/download/. This new release (0.6.0-a46) includes all of the development that has happened over the past 6 months.
 
 <%= fancyImage @item, "images/ramp_and_dataspace.png", "images/ramp_and_dataspace.png", "Ramping and dataspace" %>
 

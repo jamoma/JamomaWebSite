@@ -8,10 +8,10 @@ h3. Mac
 
 h4. Version 0.5.*
 
-* "Version 0.5.7":http://www.jamoma.org/download/Jamoma-0.5.7-Mac (12 January 2013)
-* "Version 0.5.7 package":http://www.jamoma.org/download/Jamoma-0.5.7-Package-Mac (10 April 2013)
-* "Version 0.5.6":http://www.jamoma.org/download/Jamoma-0.5.6-b7-Mac (24 April 2012)
-* "Version 0.5.4":http://www.jamoma.org/download/Jamoma-0.5.4-Mac (4 October 2011)
+* "Version 0.5.7":https://www.jamoma.org/download/Jamoma-0.5.7-Mac (12 January 2013)
+* "Version 0.5.7 package":https://www.jamoma.org/download/Jamoma-0.5.7-Package-Mac (10 April 2013)
+* "Version 0.5.6":https://www.jamoma.org/download/Jamoma-0.5.6-b7-Mac (24 April 2012)
+* "Version 0.5.4":https://www.jamoma.org/download/Jamoma-0.5.4-Mac (4 October 2011)
 * "Version 0.5.3-b3":http://www.jamoma.org/download/Jamoma-0.5.3-b1-Mac (18 July 2011)
 
 h3. Windows

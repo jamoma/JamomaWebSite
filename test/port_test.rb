@@ -72,6 +72,22 @@ class PortTest < Minitest::Test
     refute_match(/^\s*Rewrite/, rules.sub(block, ''), 'no rewrite rules outside the IfModule block')
   end
 
+  # Links use https. The http:// links left are dead (scripts/known_dead_links.txt) or listed in scripts/http_links.txt
+  # (sites without https, and dead links that stay as written). A new http:// link fails here: write it with https.
+  def test_http_links_are_only_the_listed_ones
+    listed = %w[known_dead_links.txt http_links.txt].flat_map do |name|
+      File.readlines(File.join(ROOT, 'scripts', name), chomp: true).map(&:strip).reject { |l| l.empty? || l.start_with?('#') }
+    end
+    files = Dir[File.join(ROOT, 'content', '**', '*.{textile,html,md}')].reject { |f| f.include?('/deprecated_pages/') } +
+            Dir[File.join(ROOT, 'layouts', '**', '*.html')]
+    found = files.flat_map do |f|
+      File.read(f, encoding: 'UTF-8').scan(%r{(?<![/\w])http://[^\s"'<>)\]]+}).map { |u| u.sub(/[.,;:!?]+\z/, '') }
+                .reject { |u| u.start_with?('http://web.archive.org', 'http://www.w3.org') }
+                .map { |u| "#{f.sub(ROOT + '/', '')}: #{u}" unless listed.include?(u) }.compact
+    end
+    assert_empty found, 'write these links with https (or list them in scripts/http_links.txt if the site has no https)'
+  end
+
   def test_old_tutorials_are_taken_offline_by_htaccess
     rules = File.read(File.join(ROOT, 'content', '.htaccess'))
     assert_match(%r{^RedirectMatch 404 \^/tutorials\(/\|\$\)$}, rules)

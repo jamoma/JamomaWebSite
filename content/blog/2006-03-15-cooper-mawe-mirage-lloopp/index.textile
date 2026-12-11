@@ -24,4 +24,4 @@ Here are some more environments for MaxMSP modules more or less related to the p
 
 "mirage":https://web.archive.org/web/20070630060553/http://www.incidentsmemorables.org:80/mirage/ is a software written in a Max environment, initially conceived for sounds and recently equiped with powerful tools to treat images (Jitter, SoftVNS, etc.).
 
-"lloopp":http://lloopp.klingt.org/start.html is a software written in max/msp, designed for live-improvising on a macintosh.
+"lloopp":https://lloopp.klingt.org/start.html is a software written in max/msp, designed for live-improvising on a macintosh.

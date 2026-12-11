@@ -41,7 +41,7 @@ The @git submodule update@ command will take a while since it is downloading the
 
 h2. Packages
 
-Max 6.1 introduced a new feature called "Packages":http://www.youtube.com/watch?feature=player_embedded&v=Rh8v1U0dCi4. The files for Jamoma in Implementations/Max/Jamoma are organized as a package.  When you run the Ruby script for Jamoma it builds the missing items into the correct locations of this folder.  Namely:
+Max 6.1 introduced a new feature called "Packages":https://www.youtube.com/watch?feature=player_embedded&v=Rh8v1U0dCi4. The files for Jamoma in Implementations/Max/Jamoma are organized as a package.  When you run the Ruby script for Jamoma it builds the missing items into the correct locations of this folder.  Namely:
 
 * externals - Max externals are built into this folder.
 * extensions - jcom.loader gets built to this folder.
