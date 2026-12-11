@@ -62,6 +62,15 @@ class PortTest < Minitest::Test
 
   # jamoma.org without www redirects (301) to the same path on https://www.jamoma.org. The rule sits in <IfModule mod_rewrite.c>,
   # so a server without mod_rewrite ignores it instead of failing every request with a 500.
+  # HSTS: browsers that have seen jamoma.org use https only, for a year. Not for subdomains (api.jamoma.org and any future
+  # one decide for themselves), not preloaded. Inside IfModule, so a server without mod_headers ignores it.
+  def test_hsts_header_is_set
+    rules = File.read(File.join(ROOT, 'content', '.htaccess'))
+    block = rules[%r{^<IfModule mod_headers\.c>\n(.*?)^</IfModule>}m, 1]
+    refute_nil block, 'the header must be inside <IfModule mod_headers.c>'
+    assert_match(/^\s*Header always set Strict-Transport-Security "max-age=31536000"$/, block)
+  end
+
   def test_bare_domain_redirects_to_www
     rules = File.read(File.join(ROOT, 'content', '.htaccess'))
     block = rules[%r{^<IfModule mod_rewrite\.c>\n(.*?)^</IfModule>}m, 1]

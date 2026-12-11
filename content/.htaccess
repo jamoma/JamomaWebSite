@@ -1,3 +1,9 @@
+# HSTS: a browser that has seen jamoma.org over https uses https only, for a year (max-age in seconds). Only this host:
+# no includeSubDomains, no preload. To withdraw it, send max-age=0 for a while before removing the line.
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
+
 # jamoma.org without www goes to the same page on https://www.jamoma.org (one address for every page).
 # Inside IfModule, so a server without mod_rewrite ignores the rule instead of failing every request.
 <IfModule mod_rewrite.c>
