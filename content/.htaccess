@@ -5,9 +5,12 @@ Redirect 301 /download/0.6/ https://github.com/jamoma/JamomaMax/releases/latest
 RedirectMatch 404 ^/tutorials(/|$)
 
 # Old pages from an earlier version of the site, still on the server without their stylesheet. Offline until they are updated
-# or replaced (the current team and support pages are /about/team/ and /about/support/, the forums are /forums/).
+# or replaced (the current team and support pages are /about/team/ and /about/support/, the forums are /community/).
 # The files stay on the server; their sources are in content/deprecated_pages/.
 RedirectMatch 404 ^/(team|core|projects|issues|newsletter|support|modular|overview|sources|forum-users|forum-developers)(/|$)
 
 # Everything under /deprecated_pages/ (the old pages and tutorials, built from content/deprecated_pages/) is offline too, until updated.
 RedirectMatch 404 ^/deprecated_pages(/|$)
+
+# The user and developer forum pages became one page, /community/ (Google Groups can no longer be embedded).
+RedirectMatch 301 ^/forums(/.*)?$ https://www.jamoma.org/community/

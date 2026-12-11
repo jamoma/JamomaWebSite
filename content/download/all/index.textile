@@ -2,7 +2,7 @@
 title: Download Jamoma
 menu: getStarted
 ---
-Please report bugs on the "Jamoma users-list":https://web.archive.org/web/20160913062131/https://lists.sourceforge.net/lists/listinfo/jamoma-users, "forum":/forums/users/ or the "bug-tracker":http://redmine.jamoma.org/projects/modular/issues?set_filter=1&amp;tracker_id=1.
+Please report bugs on the "Jamoma users-list":https://web.archive.org/web/20160913062131/https://lists.sourceforge.net/lists/listinfo/jamoma-users, "forum":/community/ or the "bug-tracker":http://redmine.jamoma.org/projects/modular/issues?set_filter=1&amp;tracker_id=1.
 
 h3. Mac
 

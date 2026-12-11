@@ -12,7 +12,7 @@
 /about/team/
 /about/support/
 /privacy/
-/forums/users/
+/community/
 /404.html
 /blog/feed.xml
 /robots.txt
