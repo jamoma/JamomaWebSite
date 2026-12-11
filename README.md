@@ -77,6 +77,8 @@ Answers like 403 or 429 are only listed as warnings, since many sites refuse scr
 
 Write links with `https://`. A test fails on an `http://` link unless it is in `scripts/known_dead_links.txt` or `scripts/http_links.txt` (sites without https, and dead links left as written).
 
+`/sitemap.xml` (for search engines, linked from `robots.txt`) is built from every published page; pages that `content/.htaccess` takes offline or redirects are left out (`lib/sitemap.rb`). Dependabot (`.github/dependabot.yml`) opens a pull request once a month when a GitHub Action or a gem has a new version; the Ruby version itself (`.ruby-version`) is updated by hand.
+
 The workflow needs three repository secrets (Settings, Secrets and variables, Actions), set once by someone with admin rights:
 
 | Secret | What |
