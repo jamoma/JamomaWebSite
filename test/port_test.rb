@@ -62,6 +62,15 @@ class PortTest < Minitest::Test
 
   # jamoma.org without www redirects (301) to the same path on https://www.jamoma.org. The rule sits in <IfModule mod_rewrite.c>,
   # so a server without mod_rewrite ignores it instead of failing every request with a 500.
+  # HSTS: browsers that have seen jamoma.org use https only, for a year. Not for subdomains (api.jamoma.org and any future
+  # one decide for themselves), not preloaded. Inside IfModule, so a server without mod_headers ignores it.
+  def test_hsts_header_is_set
+    rules = File.read(File.join(ROOT, 'content', '.htaccess'))
+    block = rules[%r{^<IfModule mod_headers\.c>\n(.*?)^</IfModule>}m, 1]
+    refute_nil block, 'the header must be inside <IfModule mod_headers.c>'
+    assert_match(/^\s*Header always set Strict-Transport-Security "max-age=31536000"$/, block)
+  end
+
   def test_bare_domain_redirects_to_www
     rules = File.read(File.join(ROOT, 'content', '.htaccess'))
     block = rules[%r{^<IfModule mod_rewrite\.c>\n(.*?)^</IfModule>}m, 1]
@@ -105,6 +114,31 @@ class PortTest < Minitest::Test
     rules = File.read(File.join(ROOT, 'content', '.htaccess'))
     assert_match(%r{^RedirectMatch 404 \^/tutorials\(/\|\$\)$}, rules)
     assert_match(%r{^Redirect 301 /download/0\.6/ }, rules)  # the existing redirect stays
+  end
+
+  # Of the old pages only the tutorials are kept (to be updated); the rest were removed (they are in the git history).
+  # There is no newsletter any more; the privacy page only speaks of the mailing lists.
+  def test_privacy_page_does_not_mention_a_newsletter
+    refute_match(/newsletter/i, File.read(File.join(ROOT, 'content', 'privacy', 'index.html'), encoding: 'UTF-8'))
+  end
+
+  # redmine.jamoma.org (the old bug tracker and wiki) is gone. Only blog posts, kept as history, may still link to it.
+  def test_only_blog_posts_link_to_redmine
+    files = Dir[File.join(ROOT, 'content', '**', '*.{textile,html,md}')].reject { |f| f.include?('/content/blog/') } +
+            Dir[File.join(ROOT, 'layouts', '**', '*.html')]
+    bad = files.select { |f| File.read(f, encoding: 'UTF-8').include?('redmine.jamoma.org') }
+    assert_empty bad.map { |f| f.sub(ROOT + '/', '') }
+  end
+
+  # The favicon kit's code sample (/images/favicon/code/, removed from the repository) stays on the server: it is offline.
+  def test_favicon_code_sample_is_offline
+    patterns = offline_patterns
+    %w[/images/favicon/code /images/favicon/code/].each { |path| assert patterns.any? { |re| re.match?(path) }, path }
+    refute patterns.any? { |re| re.match?('/images/favicon/favicon-32x32.png') }, 'the icons stay online'
+  end
+
+  def test_only_the_old_tutorials_are_kept
+    assert_equal %w[tutorials], Dir.children(File.join(ROOT, 'content', 'deprecated_pages')).reject { |n| n.start_with?('.') }.sort
   end
 
   def test_deprecated_pages_are_offline_but_the_current_site_is_not

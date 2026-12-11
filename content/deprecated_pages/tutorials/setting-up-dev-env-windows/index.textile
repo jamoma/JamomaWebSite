@@ -34,7 +34,7 @@ replacing the @C:\PATH\TO\@ with a path to your cygwin installation folder. You 
 You will also probably want to put the path to cygwin\home
 USERNAME in the @Start in:@ filed in the same window.
 
-Once you have cygwin setup, follow the instructions here: http://redmine.jamoma.org/projects/jamoma/wiki/Installing_and_setting_up_GIT to set up git.
+Once you have cygwin setup, follow the instructions at "git-scm.com":https://git-scm.com/downloads to set up git.
 possible problems:
 
 1- In windows vista and 7 you might encounter some permissions problems. To avoid them, always run cygwin as admisitrator. You can do it by right clicking on the shortcut icon and selecting Run As Administrator 

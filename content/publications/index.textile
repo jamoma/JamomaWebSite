@@ -50,7 +50,7 @@ menu: whatIsJamoma
     J. Allison (2011): "Distributed Performance Systems Using HTML5 and Rails.":https://allisonic.com/assets/papers/SEAMUS2011_Distributed_Performance.pdf 26th Annual Conference of the Society for Electro-Acoustic Music in the United States. Miami. ["Slides":https://allisonic.com/assets/papers/Distributed_performance.mov] 
   </li>
   <li class="list-publications">
-    N. Peters (2010): "Sweet [re]production: Developing sound spatialization tools for musical applications with emphasis on sweet spot and off-center perception.":attachments/Petersthesis-web.pdf PhD thesis, McGill University, Montreal, Canada. 
+    N. Peters (2010): "Sweet [re]production: Developing sound spatialization tools for musical applications with emphasis on sweet spot and off-center perception.":/publications/attachments/PetersThesis-web.pdf PhD thesis, McGill University, Montreal, Canada. 
   </li>
   <span class="anchor" id="audiograph-paper"></span>
   <li class="list-publications">
@@ -85,7 +85,7 @@ menu: whatIsJamoma
     Lossius, T. (2008): "Controlling spatial sound within an installation art context":attachments/lossius-icmc2008.pdf. Proceedings of the International Computer Music Conference, 24-29 August 2008, Belfast. 
   </li>
   <li class="list-publications">
-    Jensenius, A. R., K. Nymoen and R. I. Godøy (2008): "A Multilayered GDIF-Based Setup for Studying Coarticulation in the Movements of Musicians.":http://www.hf.uio.no/imv/forskning/forskningsprosjekter/musicalactions/PDF/Jensenius_2008a.pdf Proceedings of the International Computer Music Conference, 24-29 August 2008, Belfast. 
+    Jensenius, A. R., K. Nymoen and R. I. Godøy (2008): "A Multilayered GDIF-Based Setup for Studying Coarticulation in the Movements of Musicians.":https://hdl.handle.net/11250/3606987 Proceedings of the International Computer Music Conference, 24-29 August 2008, Belfast. 
   </li>
   <li class="list-publications">
     Godoy, R. I., Jensenius, A. R. and K. Nymoen (2008): Production and perception of goal-points and coarticulations in music. Acoustics '08, 29 June- 4 July 2008, Paris. 

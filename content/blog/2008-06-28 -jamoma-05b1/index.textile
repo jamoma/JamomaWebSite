@@ -12,7 +12,7 @@ categories:
 - installer
 - download
 ---
-Just after "NIME":http://nime2008.casapaganini.org/ most of the Jamoma developers gathered in Albi for a hectic development workshop generously hosted by "GMEA":www.gmea.net.
+Just after "NIME":http://nime2008.casapaganini.org/ most of the Jamoma developers gathered in Albi for a hectic development workshop generously hosted by "GMEA":https://www.gmea.net/.
 
 The agenda for the workshop was pretty simple:
 

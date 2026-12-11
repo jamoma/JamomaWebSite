@@ -13,7 +13,7 @@
 #   item, use the pattern “/about/*/”; “/about/*” will also select the parent,
 #   because “*” matches zero or more characters.
 
-# The old pages (content/deprecated_pages/) and the old module pages (preParsedContent/modules) are offline: they are
+# The old tutorials (content/deprecated_pages/tutorials/) and the old module pages (preParsedContent/modules) are offline: they are
 # only built when asked for (SITE_DEPRECATED=1 bundle exec nanoc compile, or nanoc live), so a normal build, and
 # therefore the upload, does not contain them.
 route '/deprecated_pages/*' do
