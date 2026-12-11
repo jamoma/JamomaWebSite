@@ -103,6 +103,14 @@ class BuildTest < Minitest::Test
     assert_includes footer, '<a href="/privacy/">Terms and privacy</a>'
   end
 
+  # Pledgie (donations) closed in 2018 and the Ohloh badge script is gone: no page shows the button, the badge or the appeal.
+  # (Old posts that mention the campaign as news, with an archived link, stay.)
+  def test_no_page_has_the_pledgie_button_or_the_ohloh_badge
+    compile('SITE_DEPRECATED' => nil)
+    pages = Dir[File.join(ROOT, 'output', '**', '*.html')].select { |f| File.read(f, encoding: 'UTF-8') =~ %r{pledgie\.com/campaigns/\d+\.png|ohloh\.net|appreciated as a pledgie donation}i }
+    assert_empty pages.map { |f| f.sub(ROOT + '/', '') }
+  end
+
   def test_blog_post_descriptions_are_usable
     compile('SITE_DEPRECATED' => nil)
     bad = Dir[File.join(ROOT, 'output', 'blog', '20*', 'index.html')].filter_map do |f|
