@@ -14,8 +14,8 @@ We are grateful for the support we have received towards the development of Jamo
 * "COST Action on Gesture Controlled Audio Systems (ConGAS)":https://www.cost287.org/
 * "COST Action on Sonic Interaction Design (SID)":https://www.cost-sid.org/
 * "didascalie.net":https://didascalie.net/
-* "Faculty of Film, TV and Games, University of Inland Norway":https://www.inn.no/english/about-inn/faculty-of-film-tv-games/
 * "Electrotap":https://electrotap.com/
+* "Faculty of Film, TV and Games, University of Inland Norway":https://www.inn.no/english/about-inn/faculty-of-film-tv-games/
 * "GMEA - Centre National de création Musicale d'Albi-Tarn":https://www.gmea.net/       
 * "Hordaland County Council - Kulturelt utviklingsprogram (KUP)":https://web.archive.org/web/20131204052218/http://www.hordaland.no/Hordaland-fylkeskommune/Kultur/Kulturelt-utviklingsprogram-KUP/
 * "Interactive Media Art Laboratory Brussels (iMAL)":https://www.imal.org/
