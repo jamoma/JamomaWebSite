@@ -103,6 +103,46 @@ class BuildTest < Minitest::Test
     assert_includes footer, '<a href="/privacy/">Terms and privacy</a>'
   end
 
+  # Pledgie (donations) closed in 2018 and the Ohloh badge script is gone: no page shows the button, the badge or the appeal.
+  # (Old posts that mention the campaign as news, with an archived link, stay.)
+  def test_no_page_has_the_pledgie_button_or_the_ohloh_badge
+    compile('SITE_DEPRECATED' => nil)
+    pages = Dir[File.join(ROOT, 'output', '**', '*.html')].select { |f| File.read(f, encoding: 'UTF-8') =~ %r{pledgie\.com/campaigns/\d+\.png|ohloh\.net|appreciated as a pledgie donation}i }
+    assert_empty pages.map { |f| f.sub(ROOT + '/', '') }
+  end
+
+  # /sitemap.xml lists every published page with its https address; robots.txt points to it. Pages that are offline or
+  # redirected through .htaccess, and the 404 page, are not in it.
+  def test_sitemap_lists_the_published_pages
+    compile('SITE_DEPRECATED' => nil)
+    xml = File.read(File.join(ROOT, 'output', 'sitemap.xml'), encoding: 'UTF-8')
+    locs = xml.scan(%r{<loc>([^<]+)</loc>}).flatten.map { |loc| CGI.unescapeHTML(loc) }
+    refute_includes xml, '<lastmod>'                                  # file times are not real change dates
+    assert_operator locs.size, :>, 200
+    locs.each do |loc|
+      assert loc.start_with?('https://www.jamoma.org/'), loc
+      path = loc.sub('https://www.jamoma.org', '').b.gsub(/%([0-9A-F]{2})/i) { Regexp.last_match(1).hex.chr }.force_encoding('UTF-8')
+      file = File.join(ROOT, 'output', path.end_with?('/') ? path + 'index.html' : path)
+      assert File.exist?(file), "#{loc} is not in the build"
+    end
+    %w[/ /community/ /blog/ /blog/2013-06-03-swapping-jamoma-versions/ /about/team/].each do |path|
+      assert_includes locs, "https://www.jamoma.org#{path}"
+    end
+    assert_empty locs.grep(%r{\Ahttps://www\.jamoma\.org/(404\.html|forums|tutorials|deprecated_pages|download/0\.6/)}), 'offline or redirected pages'
+    assert_includes locs, 'https://www.jamoma.org/max/tutorials/'
+    refute_match(/[^\x00-\x7F]/, xml, 'addresses are percent-encoded')
+    assert_includes File.read(File.join(ROOT, 'output', 'robots.txt')), 'Sitemap: https://www.jamoma.org/sitemap.xml'
+  end
+
+  # The feed links use https, but the feed keeps its old id so feed readers treat it as the same feed.
+  def test_feed_uses_https_and_keeps_its_id
+    compile('SITE_DEPRECATED' => nil)
+    feed = File.read(File.join(ROOT, 'output', 'blog', 'feed.xml'), encoding: 'UTF-8')
+    assert_includes feed, '<id>http://www.jamoma.org/</id>'
+    assert_includes feed, '<link rel="self" href="https://www.jamoma.org/blog/feed.xml"'
+    refute_match %r{href="http://www\.jamoma\.org}, feed
+  end
+
   def test_blog_post_descriptions_are_usable
     compile('SITE_DEPRECATED' => nil)
     bad = Dir[File.join(ROOT, 'output', 'blog', '20*', 'index.html')].filter_map do |f|

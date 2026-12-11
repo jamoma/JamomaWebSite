@@ -88,6 +88,19 @@ class PortTest < Minitest::Test
     assert_empty found, 'write these links with https (or list them in scripts/http_links.txt if the site has no https)'
   end
 
+  # Dependabot opens a pull request each month when a GitHub Action or a gem has a new version (CI then tests it).
+  def test_dependabot_watches_actions_and_gems
+    require 'yaml'
+    config = YAML.safe_load(File.read(File.join(ROOT, '.github', 'dependabot.yml')))
+    assert_equal 2, config['version']
+    ecosystems = config['updates'].to_h { |u| [u['package-ecosystem'], u] }
+    %w[github-actions bundler].each do |eco|
+      refute_nil ecosystems[eco], "#{eco} is not watched"
+      assert_equal '/', ecosystems[eco]['directory']
+      assert_equal 'monthly', ecosystems[eco].dig('schedule', 'interval')
+    end
+  end
+
   def test_old_tutorials_are_taken_offline_by_htaccess
     rules = File.read(File.join(ROOT, 'content', '.htaccess'))
     assert_match(%r{^RedirectMatch 404 \^/tutorials\(/\|\$\)$}, rules)

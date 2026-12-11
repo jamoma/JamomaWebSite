@@ -1,0 +1,19 @@
+# Dependabot opens a pull request once a month when a GitHub Action or a gem has a new version; CI tests it like any
+# other pull request, and nothing is published until it is merged. Updates are grouped: at most one pull request per kind.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: bundler
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      gems:
+        patterns: ["*"]

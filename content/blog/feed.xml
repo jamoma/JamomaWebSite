@@ -1,1 +1,1 @@
-<%= atom_feed  :limit => 10 , :kind => 'article' %>
+<%# The feed keeps its first id (from the http days), so feed readers treat it as the same feed. %><%= atom_feed :limit => 10, :kind => 'article', :id => 'http://www.jamoma.org/' %>

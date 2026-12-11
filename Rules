@@ -168,6 +168,14 @@ end
 # @details: This needs to come before the general roule or we get messed up
 ##############################################################################
 
+compile '/sitemap/' do
+  filter :erb
+end
+
+route '/sitemap/' do
+  '/sitemap.xml'
+end
+
 compile '/blog/feed/' do
   filter :erb
 end
