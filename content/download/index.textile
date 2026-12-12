@@ -6,30 +6,26 @@ menu: getStarted
 
 &nbsp;
 
-h3. Jamoma 3 for Max 9
-
-"Jamoma 3.0.0-alpha.1":https://github.com/jamoma/JamomaMax3/releases/tag/v3.0.0-alpha.1 runs in Max 9 on macOS 12 or later (Apple silicon and Intel) and on Windows 10 or later (64-bit). It is the first alpha, meant for people who know the old Jamoma: not all of it is there yet, see "what is new, what is missing and what differs":https://github.com/jamoma/JamomaMax3/blob/v3.0.0-alpha.1/docs/for-jamoma-developers.md.
-
-p=. <a href="https://github.com/jamoma/JamomaMax3/releases/download/v3.0.0-alpha.1/Jamoma-3.0.0-alpha.1.zip" class="btn btn-primary">Download Jamoma 3.0.0-alpha.1</a>
-
-# Download the zip file and unpack it. It holds one folder, @Jamoma@, for both macOS and Windows.
-# Move the @Jamoma@ folder into @Documents/Max 9/Packages@. On Windows, if Max reports blocked files, open the zip's Properties, tick *Unblock* and unpack it again.
-# Restart Max. The Max console shows @Jamoma 3.0.0-alpha.1 (…) (abi 2) loaded@.
-
-Please report bugs and problems to the "Jamoma 3 issue tracker":https://github.com/jamoma/JamomaMax3/issues.
+<div class="alert alert-info">
+  <h3><strong>Jamoma 3 for Max 9</strong></h3>
+  <p><a href="https://github.com/jamoma/JamomaMax3/releases/tag/v3.0.0-alpha.1">Jamoma 3.0.0-alpha.1</a> runs in Max 9 on macOS 12 or later (Apple silicon and Intel) and on Windows 10 or later (64-bit). It is the first alpha—a new version developed from scratch—based on the specification and functionality of the earlier versions. Not everything has been reimplemented yet, see <a href="https://github.com/jamoma/JamomaMax3/blob/v3.0.0-alpha.1/docs/for-jamoma-developers.md">what is new, what is missing and what differs</a>.</p>
+  <p class="text-center my-4"><a href="https://github.com/jamoma/JamomaMax3/releases/download/v3.0.0-alpha.1/Jamoma-3.0.0-alpha.1.zip" class="btn btn-primary">Download Jamoma 3.0.0-alpha.1</a></p>
+  <ol>
+    <li>Download the zip file and unpack it. It holds one folder, <code>Jamoma</code>, for both macOS and Windows.</li>
+    <li>Move the <code>Jamoma</code> folder into <code>Documents/Max 9/Packages</code>. On Windows, if Max reports blocked files, open the zip's Properties, tick <strong>Unblock</strong> and unpack it again.</li>
+    <li>Restart Max. The Max console shows <code>Jamoma 3.0.0-alpha.1 (…) (abi 2) loaded</code>.</li>
+  </ol>
+  <p>Jamoma 3.0.0-alpha.1 is not yet available from the Max Package Manager.</p>
+  <p>Please report bugs and problems to the <a href="https://github.com/jamoma/JamomaMax3/issues">Jamoma 3 issue tracker</a>.</p>
+</div>
 
 &nbsp;
 
 h3. Jamoma 1 for earlier versions of Max
 
-<div class="alert alert-info">
-  <h3><strong>Install using Package Manager</strong></h3>
-  <p>The easiest way to install Jamoma 1 is to do it directly in Max using the Package Manager. Please follow the instructions in this video.</p>
-    
-  <p><style>.embed-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; } .embed-container iframe, .embed-container object, .embed-container embed { position: absolute; top: 5%; left: 5%; width: 90%; height: 90%; }</style><div class='embed-container'><iframe src='https://player.vimeo.com/video/161361407?title=0&byline=0&portrait=0' frameborder='0' webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe></div></p>
-  
-  <p><em>Package Manager is available in Max 7.1 and newer versions.</em></p>
-</div>
+<p>The easiest way to install Jamoma 1 is to do it directly in Max using the Package Manager. Please follow the instructions in this video.</p>
+<p><style>.embed-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; } .embed-container iframe, .embed-container object, .embed-container embed { position: absolute; top: 5%; left: 5%; width: 90%; height: 90%; }</style><div class='embed-container'><iframe src='https://player.vimeo.com/video/161361407?title=0&byline=0&portrait=0' frameborder='0' webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe></div></p>
+<p><em>Package Manager is available in Max 7.1 and newer versions.</em></p>
 
 Alternatively you can download the latest Jamoma 1 release from GitHub and install it yourself. The download is organised as a Max Package.
 

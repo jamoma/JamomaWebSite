@@ -204,6 +204,17 @@ class BuildTest < Minitest::Test
     assert_includes page, 'Max 9/Packages'
   end
 
+  # The blue box on the download page holds Jamoma 3, as plain HTML (no textile marks left), not the Package Manager.
+  def test_download_page_highlights_jamoma_3
+    compile('SITE_DEPRECATED' => nil)
+    page = File.read(File.join(ROOT, 'output', 'download', 'index.html'), encoding: 'UTF-8')
+    box = page[%r{<div class="alert alert-info">(.*?)</div>}m, 1]
+    assert_includes box, ALPHA_ZIP
+    assert_includes box, '<ol>'
+    refute_includes box, 'Install using Package Manager'
+    refute_match(/":http|@Jamoma|\*Unblock\*/, box)
+  end
+
   # The nightly builds page lists the alpha above the old automatic builds (the PHP listing of the server's folder).
   def test_nightly_builds_page_lists_the_alpha
     compile('SITE_DEPRECATED' => nil)
