@@ -143,6 +143,17 @@ class BuildTest < Minitest::Test
     refute_match %r{href="http://www\.jamoma\.org}, feed
   end
 
+  # Feed readers find the feed through the link in the page head: it is the site's own, not the FeedBurner copy.
+  def test_pages_advertise_the_sites_own_feed
+    compile('SITE_DEPRECATED' => nil)
+    %w[index.html blog/index.html download/index.html].each do |name|
+      page = File.read(File.join(ROOT, 'output', name), encoding: 'UTF-8')
+      links = page.scan(/<link[^>]*type="application\/atom\+xml"[^>]*>/)
+      assert_equal 1, links.size, name
+      assert_equal 'https://www.jamoma.org/blog/feed.xml', links.first[/href="([^"]+)"/, 1], name
+    end
+  end
+
   # True if path (from the site root) is a file of the build, with the exact case of every name (the server is case-sensitive,
   # macOS is not), or a folder with an index.html or index.php.
   def built?(path)
