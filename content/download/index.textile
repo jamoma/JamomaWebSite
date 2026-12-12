@@ -1,6 +1,6 @@
 ---
 title: Download Jamoma for Max
-description: "Download Jamoma 3.0.0-alpha.1 for Max 9 (macOS and Windows), or Jamoma 1 for Max 7 and 8."
+description: "Download Jamoma 3.0.0-alpha.1 for Max 9 (macOS and Windows), or Jamoma 1 for earlier versions of Max."
 menu: getStarted
 ---
 
@@ -20,7 +20,7 @@ Please report bugs and problems to the "Jamoma 3 issue tracker":https://github.c
 
 &nbsp;
 
-h3. Jamoma 1 for Max 7 and 8
+h3. Jamoma 1 for earlier versions of Max
 
 <div class="alert alert-info">
   <h3><strong>Install using Package Manager</strong></h3>

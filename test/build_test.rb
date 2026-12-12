@@ -68,7 +68,7 @@ class BuildTest < Minitest::Test
     {
       "blog/index.html" => "Recent news from the Jamoma project: new releases, workshops, publications and development updates.",
       "blog/archive/index.html" => "All news posts from the Jamoma project since 2005: releases, workshops, publications and development updates.",
-      "download/index.html" => "Download Jamoma 3.0.0-alpha.1 for Max 9 (macOS and Windows), or Jamoma 1 for Max 7 and 8.",
+      "download/index.html" => "Download Jamoma 3.0.0-alpha.1 for Max 9 (macOS and Windows), or Jamoma 1 for earlier versions of Max.",
       "publications/index.html" => "Papers and articles about the development and use of Jamoma.",
       "community/index.html" => "Ask questions about Jamoma and discuss its use and development in the Jamoma user and developer groups on Google Groups.",
       "max/tutorials/index.html" => "Tutorials for Jamoma for Max are forthcoming.",
