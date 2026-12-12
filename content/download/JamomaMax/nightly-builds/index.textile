@@ -1,5 +1,11 @@
 h1. Jamoma for Max <br/><small>Nightly builds</small>
 
+h3. Jamoma 3 for Max 9
+
+"Jamoma-3.0.0-alpha.1.zip":https://github.com/jamoma/JamomaMax3/releases/download/v3.0.0-alpha.1/Jamoma-3.0.0-alpha.1.zip - 10th of December 2026, for macOS and Windows. A first alpha: see "how to install it":/download/.
+
+h3. Jamoma 1 automatic builds
+
 Some robots are building Jamoma each times a human developer make a modification in code.
 Those binary packages are listed below :
 

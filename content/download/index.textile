@@ -1,37 +1,43 @@
 ---
 title: Download Jamoma for Max
-description: "Download Jamoma for Max: install it with the Package Manager in Max 7.1 or newer, or manually."
+description: "Download Jamoma 3.0.0-alpha.1 for Max 9 (macOS and Windows), or Jamoma 1 for earlier versions of Max."
 menu: getStarted
 ---
 
 &nbsp;
 
 <div class="alert alert-info">
-  <h3><strong>Install using Package Manager</strong></h3>
-  <p>The easiest way to install Jamoma for Max is to do it directly in Max using the Package Manager. Please follow the instructions in this video.</p>
-    
-  <p><style>.embed-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; } .embed-container iframe, .embed-container object, .embed-container embed { position: absolute; top: 5%; left: 5%; width: 90%; height: 90%; }</style><div class='embed-container'><iframe src='https://player.vimeo.com/video/161361407?title=0&byline=0&portrait=0' frameborder='0' webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe></div></p>
-  
-  <p><em>Package Manager is available in Max 7.1 and newer versions.</em></p>
+  <h3><strong>Jamoma 3 for Max 9</strong></h3>
+  <p><a href="https://github.com/jamoma/JamomaMax3/releases/tag/v3.0.0-alpha.1">Jamoma 3.0.0-alpha.1</a> runs in Max 9 on macOS 12 or later (Apple silicon and Intel) and on Windows 10 or later (64-bit). It is the first alpha—a new version developed from scratch—based on the specification and functionality of the earlier versions. Not everything has been reimplemented yet, see <a href="https://github.com/jamoma/JamomaMax3/blob/v3.0.0-alpha.1/docs/for-jamoma-developers.md">what is new, what is missing and what differs</a>.</p>
+  <p class="text-center my-4"><a href="https://github.com/jamoma/JamomaMax3/releases/download/v3.0.0-alpha.1/Jamoma-3.0.0-alpha.1.zip" class="btn btn-primary">Download Jamoma 3.0.0-alpha.1</a></p>
+  <ol>
+    <li>Download the zip file and unpack it. It holds one folder, <code>Jamoma</code>, for both macOS and Windows.</li>
+    <li>Move the <code>Jamoma</code> folder into <code>Documents/Max 9/Packages</code>. On Windows, if Max reports blocked files, open the zip's Properties, tick <strong>Unblock</strong> and unpack it again.</li>
+    <li>Restart Max. The Max console shows <code>Jamoma 3.0.0-alpha.1 (…) (abi 2) loaded</code>.</li>
+  </ol>
+  <p>Jamoma 3.0.0-alpha.1 is not yet available from the Max Package Manager.</p>
+  <p>Please report bugs and problems to the <a href="https://github.com/jamoma/JamomaMax3/issues">Jamoma 3 issue tracker</a>.</p>
 </div>
 
+&nbsp;
 
+h3. Jamoma 1 for earlier versions of Max
+
+<p>The easiest way to install Jamoma 1 is to do it directly in Max using the Package Manager. Please follow the instructions in this video.</p>
+<p><style>.embed-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; } .embed-container iframe, .embed-container object, .embed-container embed { position: absolute; top: 5%; left: 5%; width: 90%; height: 90%; }</style><div class='embed-container'><iframe src='https://player.vimeo.com/video/161361407?title=0&byline=0&portrait=0' frameborder='0' webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe></div></p>
+<p><em>Package Manager is available in Max 7.1 and newer versions.</em></p>
+
+Alternatively you can download the latest Jamoma 1 release from GitHub and install it yourself. The download is organised as a Max Package.
+
+p=. <a href="https://github.com/jamoma/JamomaMax/releases/latest" target="_blank" class="btn btn-secondary">Jamoma 1 on GitHub</a>
 
 &nbsp;
 
-h3. Install manually
+h3. Nightly builds
 
-Alternatively you can download the latst release from GitHub and install yourself. The download is organised as a Max Package.
+The nightly builds page lists Jamoma 3.0.0-alpha.1 and the automatic builds of Jamoma 1.
 
-p=. <a href="https://github.com/jamoma/JamomaMax/releases/latest" target="_blank" class="btn btn-primary">Latest Release on GitHub</a>
-
-&nbsp;
-
-h3. Nighly builds
-
-If you want to be up to speed with the most recent development, you can download the nightly builds. Any changes, addition and bug fixes that we do makes it into these releases within 24 hours.
-
-p=. <a href="/download/JamomaMax/nightly-builds/" target="_blank" class="btn btn-primary">Get Nightly Builds</a> 
+p=. <a href="/download/JamomaMax/nightly-builds/" target="_blank" class="btn btn-secondary">Get Nightly Builds</a> 
 
 &nbsp;
 
@@ -39,7 +45,7 @@ p=. <a href="/download/JamomaMax/nightly-builds/" target="_blank" class="btn btn
 
 <div class="alert alert-warning">
   <p><strong>Experiencing bugs or problems?</strong></p>
-  <p>Please report bugs to the "bug tracker":https://github.com/jamoma/JamomaMax/issues. If you need help and support, please contact us via the "user forum":https://groups.google.com/forum/#!forum/jamoma-users.</p>
+  <p>Please report bugs in Jamoma 1 to its "bug tracker":https://github.com/jamoma/JamomaMax/issues. If you need help and support, please contact us via the "user forum":https://groups.google.com/forum/#!forum/jamoma-users.</p>
 </div>
 
 &nbsp;
