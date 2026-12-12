@@ -1,0 +1,76 @@
+---
+title: "Jamoma 3.0 alpha 1: Revived and working in Max 9"
+h1: "Jamoma 3.0 alpha 1: Revived and working in Max 9"
+kind: article
+menu: blog
+created_at: 2026-12-12
+location: Bergen, Norway
+author: Trond Lossius
+description: Jamoma is back after a 10 year hiatus, and now works in Max 9
+categories:
+- release
+- installer
+- download
+---
+
+<%= fancyImage @item, "images/eq.png", "images/eq.png", "The Equalizer model and views, fully functional as described in two ICMC/SMC papers from 2014", "eq~.model" %>
+
+p(lead). After a nine-year hiatus, development of Jamoma has a fresh start, and the first alpha version of Jamoma 3 for Max 9 is out now.
+
+<p class="text-center my-4"><a href="https://github.com/jamoma/JamomaMax3/releases/download/v3.0.0-alpha.1/Jamoma-3.0.0-alpha.1.zip" class="btn btn-primary">Download Jamoma 3.0.0-alpha.1</a></p>
+
+From 2003, Jamoma for Max was developed by an international team of artists and researchers as an open-source modular framework and patching standard for "Cycling '74's Max":https://cycling74.com/products/max. Eventually, development stalled, partly because the C++ codebase had become outdated and partly because the ever-expanding set of Max modules was increasingly challenging to maintain, and had to be redesigned whenever new features were added. The team's last effort, a complete rewrite and modernisation of the code into a "header-only C++ library":https://github.com/jamoma/jamoma2, was never completed.
+
+h3. A fresh start
+
+<%= fancyImage @item, "images/amogwai.png", "images/amogwai.png", "Recreation of the former Amogwai Hipno plugin, with the iconic Hipnoscope", "amogwai~.model" %>
+
+Over the past three weeks, development has resumed, with the aim of reviving and modernising Jamoma. Rather than rescuing and upgrading the source code from previous versions, this is a completely new implementation of Jamoma, developed with assistance from "Claude Code":https://claude.com/product/claude-code and "Superpowers":https://github.com/obra/superpowers, written in C++ and targeting Max 9 on modern architectures. Jamoma now runs natively on Apple silicon and Intel Macs, as well as on 64-bit Windows.
+
+The new implementation is based on the previous specification as expressed in the earlier source code, Max patchers, and documentation, and shares many of the fundamental design ideas and development principles that drove prior development. As before, it comprises a C++ core and a Max implementation. Development is test-driven, and past Max implementation tests have been carried over and vastly expanded. At the time of release, the C++ core included 641 tests with 114,987 assertions, and the Max implementation included 303 test patchers with 2,241 assertions. The tests all pass on macOS and Windows.
+
+
+h3. What works?
+
+<%= fancyImage @item, "images/cuescript.png", "images/cuescript.png", "The Cue Script model can control all Jamoma models", "cue script" %>
+
+The first alpha version is a proof of concept, showing that Jamoma is up and running again. Many core functionalities are already implemented:
+
+* *The modular framework:* @j.model@, @j.parameter@, @j.message@, @j.return@ and their arrays, the namespace, @j.send@, @j.receive@, @j.remote@, @j.view@, @j.map@, @j.cue@ and support for OSC.
+* *The panel:* @j.ui@ with its menus for accessing documentation, presets and the current state, and an additional menu for inspecting the model's parameters, neatly presented using the brand new @j.inspector@ object.
+* *Data models:* Several of the data models have been ported, and there is a new one.
+** The new @cue_script@ model enables hand-written cues with waits, ramps and units, controlling other models.
+** The @mapper@ model can be used for mapping the value of a parameter in one model to the value of another parameter elsewhere, with a wide range of mapping curves.
+* *Audio models:* All of the stereo audio models of the old package have been ported, with the exception of the @vst~@ wrapper. This part of the work includes recreating externals for audio processing and audio routing inside models (@j.in~@, @j.out~@, @j.send~@, @j.receive~@, @j.xfade~@).
+
+In all, the Jamoma package so far offers 40 externals: 37 from the old package and three new ones (@j.cue_script@, @j.inspector@ and @j.namespace_menu@).
+
+
+h3. Try it out!
+
+<%= fancyImage @item, "images/mapper.png", "images/mapper.png", "Model for setting up mappings between parameters.", "mapper.model" %>
+
+# Download @Jamoma-3.0.0-alpha.1.zip@ from the "release page":https://github.com/jamoma/JamomaMax3/releases/tag/v3.0.0-alpha.1 and unpack it.
+# Move the @Jamoma@ folder into @Documents/Max 9/Packages@. On Windows, if Max reports blocked files, open the zip's Properties, tick *Unblock* and unpack it again.
+# Restart Max. The console shows @Jamoma 3.0.0-alpha.1 (…) (abi 2) loaded@.
+# Start with the help patchers of @j.model@, @j.parameter@ and @j.ui@.
+# The screenshots in this blog post are a good hint for model help patchers to test out.
+
+If you used the old Jamoma, most things behave as you remember. A few old patches will meet differences early on: @j.panorama~@ is now @j.stereo_balance~@ (the old name still works), attributes are written @name:attribute@, and cue files use @CUE <name>@. See "Jamoma 3 for those who know the old Jamoma":https://github.com/jamoma/JamomaMax3/blob/v3.0.0-alpha.1/docs/for-jamoma-developers.md and the "full list of changes":https://github.com/jamoma/JamomaMax3/blob/v3.0.0-alpha.1/docs/changes.md.
+  
+If something does not load, behaves differently without being on the list of changes, or crashes Max, "please report it":https://github.com/jamoma/JamomaMax3/issues/new?template=bug_report.md. Old patches that fail are especially useful.
+
+h3. What's next?
+
+<%= fancyImage @item, "images/brita.png", "images/brita.png", "Recreation of the former Hipno Brita plugin, with the iconic Hipnoscope", "brita~.model" %>
+
+73 of the old package's 110 externals are not ported. Also, many past models are still missing. Part of the future work is to decide what of this makes sense to bring back to life.
+
+* In the past, @Jamoma DSP@ offered a series of Max externals originally developed by Tim Place as TapTools. Many of these were recently revived by Tim in a "separate GitHub repository":https://github.com/tap/TapTools-Max. Rather than duplicating Tim's effort within Jamoma, it makes more sense to point to that repository.
+* None of the Jitter models have been ported so far. Many of the past Jitter models were part of the Musical Gestures Toolbox developed by Alexander Refsum Jensenius. He later moved first to MATLAB and then to "Python":https://github.com/fourMs/MGT-python for the Musical Gestures Toolbox, so these models might no longer be needed.
+* @Jamoma AudioGraph@ added multichannel audio signal cables. In 2018, Max 8 introduced "MC":https://docs.cycling74.com/userguide/mc/ as a new native system in Max for multichannel patching. In further development, the former use of AudioGraph will be replaced by MC, and it remains to be reviewed which Jamoma multichannel externals and models are still relevant. What's for certain is that the externals and models required to support spatialisation algorithms such as VBAP, ambisonics, DBAP, and ViMiC will be carried forward.
+* Three externals from the modular framework have not yet been ported: @j.modular@, @j.score@ and @j.ramp@. Their specifications and functionality remain to be assessed, and the question is whether it is still relevant to implement these externals the same way, or if other approaches will serve us better in the future. For instance, "ossia score":https://ossia.io has developed into an advanced intermedia sequencer. Rather than embedding all of that within Max externals, it makes more sense to ensure interoperability between ossia score and Jamoma using "OSCQuery":https://github.com/Vidvox/OSCQueryProposal.
+* While the ported externals and models are generally well documented, there are so far no tutorials. Past tutorials probably need to be rethought from the ground up.
+* Finally, when Jamoma 3 is ready for it, we would like to make it accessible through the Max Package Manager.
+
+But first of all, it is time to play around with what is already there, and also to start looking into patchers of our own that might not work again or that might be possible to bring back to life.
