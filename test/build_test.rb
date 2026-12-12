@@ -68,7 +68,7 @@ class BuildTest < Minitest::Test
     {
       "blog/index.html" => "Recent news from the Jamoma project: new releases, workshops, publications and development updates.",
       "blog/archive/index.html" => "All news posts from the Jamoma project since 2005: releases, workshops, publications and development updates.",
-      "download/index.html" => "Download Jamoma for Max: install it with the Package Manager in Max 7.1 or newer, or manually.",
+      "download/index.html" => "Download Jamoma 3.0.0-alpha.1 for Max 9 (macOS and Windows), or Jamoma 1 for Max 7 and 8.",
       "publications/index.html" => "Papers and articles about the development and use of Jamoma.",
       "community/index.html" => "Ask questions about Jamoma and discuss its use and development in the Jamoma user and developer groups on Google Groups.",
       "max/tutorials/index.html" => "Tutorials for Jamoma for Max are forthcoming.",
@@ -190,6 +190,26 @@ class BuildTest < Minitest::Test
            .map { |l| "#{f.sub(ROOT + '/', '')}: #{l}" }
     end
     assert_empty bad
+  end
+
+  ALPHA_ZIP = 'https://github.com/jamoma/JamomaMax3/releases/download/v3.0.0-alpha.1/Jamoma-3.0.0-alpha.1.zip'
+
+  # The download page offers Jamoma 3 first: its zip is the first download button, before the Package Manager (Jamoma 1).
+  def test_download_page_offers_jamoma_3_first
+    compile('SITE_DEPRECATED' => nil)
+    page = File.read(File.join(ROOT, 'output', 'download', 'index.html'))
+    assert_equal ALPHA_ZIP, page[/<a href="([^"]+)"[^>]*class="btn btn-primary"/, 1]
+    assert_operator page.index(ALPHA_ZIP), :<, page.index('Package Manager')
+    assert_includes page, 'Max 9'
+    assert_includes page, 'Max 9/Packages'
+  end
+
+  # The nightly builds page lists the alpha above the old automatic builds (the PHP listing of the server's folder).
+  def test_nightly_builds_page_lists_the_alpha
+    compile('SITE_DEPRECATED' => nil)
+    page = File.read(File.join(ROOT, 'output', 'download', 'JamomaMax', 'nightly-builds', 'index.php'))
+    assert_includes page, ALPHA_ZIP
+    assert_operator page.index(ALPHA_ZIP), :<, page.index('<?php')
   end
 
   def test_blog_post_descriptions_are_usable
