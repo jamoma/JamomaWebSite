@@ -34,4 +34,4 @@ The trick then is quite simple: We just need to put j.in~ on a separate branch o
 
 And finally, here's a demo of what it sounds like. First we hear the dry signal, then the wet, and finally a mix of the two.
 
-p=. <div style="max-width:500px"><div style="position:relative;padding-bottom:56.25%;height:0"><iframe src="https://trondlossius.no/video/demo-of-synced-wet-and-dry-mix-in-jamoma-audio-model/embed.html" title="Demo of synced wet and dry mix in Jamoma audio model" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div></div>
+p=. <div style="max-width:500px"><div style="position:relative;padding-bottom:78.72%;height:0"><iframe src="https://trondlossius.no/video/demo-of-synced-wet-and-dry-mix-in-jamoma-audio-model/embed.html" title="Demo of synced wet and dry mix in Jamoma audio model" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div></div>
