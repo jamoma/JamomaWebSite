@@ -11,7 +11,7 @@ categories:
 - dataspace
 - ramping
 ---
-p=. <iframe src="https://player.vimeo.com/video/45603843?title=0&amp;byline=0&amp;portrait=0" height="655" frameborder="0" width="425"></iframe>
+p=. <div style="max-width:425px"><div style="position:relative;padding-bottom:154.0%;height:0"><iframe src="https://trondlossius.no/video/dataspace-and-ramping-in-jamoma/embed.html" title="Dataspace and ramping in Jamoma" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div></div>
 
 Here's a sneak peek of the newest feature added to Jamoma: Support for dataspaces.
 
