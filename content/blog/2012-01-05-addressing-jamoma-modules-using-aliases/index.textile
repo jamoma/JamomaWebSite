@@ -15,7 +15,7 @@ categories:
 ---
 
 p=. <div style="max-width:500px"><div style="position:relative;padding-bottom:56.25%;height:0"><iframe src="https://trondlossius.no/video/jamoma-module-aliases/embed.html" title="Jamoma Module Aliases" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div></div>
-<a href="https://trondlossius.no/video/jamoma-module-aliases/">Jamoma Module Aliases</a> from <a href="https://vimeo.com/lossius">Trond Lossius</a> on <a href="https://vimeo.com">Vimeo</a>.
+<a href="https://trondlossius.no/video/jamoma-module-aliases/">Jamoma Module Aliases</a>.
 
 While we're on the screencast bandwagon, here's a video illustrating a new feature that has been implemented this week: The ability to use aliases for the names of Jamoma modules. The main purpose of this is to be able to change the names of modules dynamically so that the names reflect the content that it is currently being used for. Hopefully this will help making cue scripts more content-related and easier to read, edit and work on.
 
