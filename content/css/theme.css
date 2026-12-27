@@ -2,25 +2,46 @@
   Jamoma theme for Bootstrap 5.3. It replaces lavish.css (a Bootstrap 3 build made with
   lavishbootstrap.com) and reproduces its look on top of Bootstrap 5; site-specific rules stay in styles.css.
 
-  Lavish colours (derived from the image in styles.css):
-    #DDDDD9 body background          #C7C6B9 rules, borders, hover backgrounds
-    #A6A7A6 muted text               #67696D primary
-    #3F4040 text                     #3A3E44 navbar background
+  The colours are those of the default theme of Max 9 (default.maxtheme), defined as --j-* variables below;
+  test/theme_test.rb checks them and the contrast of text on them.
 */
 
 :root {
+  color-scheme: dark;
+
+  /* Max 9 default theme */
+  --j-patcher: #3c3c3c;      /* patcher background */
+  --j-box: #202020;          /* object box, toolbar */
+  --j-panel: #272727;        /* menus */
+  --j-stripe: #2c2c2c;
+  --j-element: #383838;
+  --j-edge: #141414;
+  --j-rule: #575757;
+  --j-cord: #727272;         /* patch cords */
+  --j-text: #d9d9d9;
+  --j-heading: #ececec;
+  --j-muted: #a8a8a8;
+  --j-blue: #9ebef3;
+  --j-blue-hover: #b9d1f7;
+  --j-amber: #ebb554;        /* selection */
+  --j-amber-hover: #f2c673;
+  --j-button-text: #141414;
+
   --bs-body-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --bs-body-font-size: 14px;
   --bs-body-line-height: 1.428571429;
-  --bs-body-color: #3F4040;
-  --bs-body-color-rgb: 63, 64, 64;
-  --bs-body-bg: #DDDDD9;
-  --bs-body-bg-rgb: 221, 221, 217;
-  --bs-border-color: #C7C6B9;
-  --bs-link-color: #86898e;
-  --bs-link-color-rgb: 134, 137, 142;
-  --bs-link-hover-color: #F26000;
-  --bs-link-hover-color-rgb: 242, 96, 0;
+  --bs-body-color: var(--j-text);
+  --bs-body-color-rgb: 217, 217, 217;
+  --bs-body-bg: var(--j-patcher);
+  --bs-body-bg-rgb: 60, 60, 60;
+  --bs-emphasis-color: #fff;
+  --bs-emphasis-color-rgb: 255, 255, 255;
+  --bs-secondary-color: var(--j-muted);
+  --bs-border-color: var(--j-rule);
+  --bs-link-color: var(--j-blue);
+  --bs-link-color-rgb: 158, 190, 243;
+  --bs-link-hover-color: var(--j-amber);
+  --bs-link-hover-color-rgb: 235, 181, 84;
   --bs-link-decoration: none;
   --bs-gutter-x: 30px;
 }
@@ -44,6 +65,7 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   font-family: inherit; font-weight: 500; line-height: 1.1; color: inherit;
   margin-top: 20px; margin-bottom: 10px;
 }
+h1, h2, h3, h4 { color: var(--j-heading); }
 h1, .h1 { font-size: 36px; }
 h2, .h2 { font-size: 30px; }
 h3, .h3 { font-size: 24px; }
@@ -51,8 +73,8 @@ h4, .h4 { font-size: 18px; }
 h5, .h5 { font-size: 14px; }
 h6, .h6 { font-size: 12px; }
 h1 small, h2 small, h3 small, .h1 small, .h2 small, .h3 small,
-h1 .small, h2 .small, h3 .small, .h1 .small, .h2 .small, .h3 .small { font-size: 65%; font-weight: 400; line-height: 1; color: #A6A7A6; }
-h4 small, h5 small, h6 small, h4 .small, h5 .small, h6 .small { font-size: 75%; font-weight: 400; line-height: 1; color: #A6A7A6; }
+h1 .small, h2 .small, h3 .small, .h1 .small, .h2 .small, .h3 .small { font-size: 65%; font-weight: 400; line-height: 1; color: var(--j-muted); }
+h4 small, h5 small, h6 small, h4 .small, h5 .small, h6 .small { font-size: 75%; font-weight: 400; line-height: 1; color: var(--j-muted); }
 small, .small { font-size: 85%; }
 p { margin: 0 0 10px; }
 .lead { font-size: 16px; font-weight: 300; line-height: 1.4; margin-bottom: 20px; }
@@ -61,16 +83,16 @@ ul, ol { margin-top: 0; margin-bottom: 10px; padding-left: 40px; }
 ul ul, ol ol, ul ol, ol ul { margin-bottom: 0; }
 .list-inline { padding-left: 0; list-style: none; margin-left: -5px; }
 .list-inline > li, .list-inline-item { display: inline-block; padding-left: 5px; padding-right: 5px; margin-right: 0; }
-hr { margin: 20px 0; border: 0; border-top: 1px solid #C7C6B9; opacity: 1; height: 0; color: inherit; }
-.page-header { padding-bottom: 9px; margin: 40px 0 20px; border-bottom: 1px solid #C7C6B9; }
-blockquote { padding: 10px 20px; margin: 0 0 20px; font-size: 17.5px; border-left: 5px solid #C7C6B9; }
+hr { margin: 20px 0; border: 0; border-top: 1px solid var(--j-cord); opacity: 1; height: 0; color: inherit; }
+.page-header { padding-bottom: 9px; margin: 40px 0 20px; border-bottom: 1px solid var(--j-cord); }
+blockquote { padding: 10px 20px; margin: 0 0 20px; font-size: 17.5px; border-left: 5px solid var(--j-cord); }
 blockquote p:last-child, blockquote ul:last-child, blockquote ol:last-child { margin-bottom: 0; }
 th { text-align: left; }
-code { padding: 2px 4px; font-size: 90%; color: #c7254e; background-color: #f9f2f4; border-radius: 4px; }
+code { padding: 2px 4px; font-size: 90%; color: var(--j-amber); background-color: var(--j-box); border-radius: 4px; }
 pre {
   display: block; padding: 9.5px; margin: 0 0 10px; font-size: 13px; line-height: 1.428571429;
-  word-break: break-all; word-wrap: break-word; color: #333; background-color: #f5f5f5;
-  border: 1px solid #ccc; border-radius: 4px;
+  word-break: break-all; word-wrap: break-word; color: var(--j-text); background-color: var(--j-box);
+  border: 1px solid var(--j-edge); border-radius: 4px;
 }
 pre code { padding: 0; font-size: inherit; color: inherit; white-space: pre-wrap; background-color: transparent; border-radius: 0; }
 .rounded { border-radius: 6px !important; }
@@ -78,23 +100,23 @@ pre code { padding: 0; font-size: inherit; color: inherit; white-space: pre-wrap
 /* Navigation bar */
 .navbar {
   --bs-navbar-padding-y: 0;
-  --bs-navbar-color: #CCCDCC;
-  --bs-navbar-hover-color: #F26000;
+  --bs-navbar-color: var(--j-text);
+  --bs-navbar-hover-color: var(--j-amber);
   --bs-navbar-active-color: #fff;
   --bs-navbar-brand-padding-y: 0;
   --bs-navbar-nav-link-padding-x: 15px;
-  min-height: 50px; padding: 0; background-color: #3A3E44; border-bottom: 1px solid #232528;
+  min-height: 50px; padding: 0; background-color: var(--j-box); border-bottom: 1px solid var(--j-edge);
 }
 .navbar > .container { min-height: 49px; }
 .navbar-brand { display: flex; align-items: center; height: 49px; padding: 0; margin-right: 0; }
-.navbar-nav .nav-link { padding-top: 15px; padding-bottom: 15px; color: #CCCDCC; }
-.navbar-nav .nav-link:hover, .navbar-nav .nav-link:focus, .navbar-nav .nav-link.show { color: #F26000; }
-.navbar-toggler { border-color: #333; padding: 9px 10px; margin: 8px 0; border-radius: 4px; }
+.navbar-nav .nav-link { padding-top: 15px; padding-bottom: 15px; color: var(--j-text); }
+.navbar-nav .nav-link:hover, .navbar-nav .nav-link:focus, .navbar-nav .nav-link.show { color: var(--j-amber); }
+.navbar-toggler { border-color: var(--j-rule); padding: 9px 10px; margin: 8px 0; border-radius: 4px; }
 .navbar-toggler:focus { box-shadow: none; }
 .dropdown-menu {
   --bs-dropdown-min-width: 160px; --bs-dropdown-padding-y: 5px; --bs-dropdown-font-size: 14px;
-  --bs-dropdown-border-color: rgba(0, 0, 0, .15); --bs-dropdown-border-radius: 0 0 4px 4px;
-  --bs-dropdown-link-color: #3F4040; --bs-dropdown-link-hover-bg: #f5f5f5; --bs-dropdown-link-hover-color: #323333;
+  --bs-dropdown-border-color: var(--j-edge); --bs-dropdown-bg: var(--j-panel); --bs-dropdown-border-radius: 0 0 4px 4px;
+  --bs-dropdown-link-color: var(--j-text); --bs-dropdown-link-hover-bg: var(--j-element); --bs-dropdown-link-hover-color: #fff;
   --bs-dropdown-item-padding-y: 3px; --bs-dropdown-item-padding-x: 20px; --bs-dropdown-spacer: 0;
   border-radius: 0 0 4px 4px; box-shadow: 0 6px 12px rgba(0, 0, 0, .175);
 }
@@ -102,49 +124,49 @@ pre code { padding: 0; font-size: inherit; color: inherit; white-space: pre-wrap
 .dropdown-toggle::after { margin-left: 2px; vertical-align: middle; }
 @media (max-width: 767.98px) {
   .navbar-nav .dropdown-menu { background: transparent; border: 0; box-shadow: none; padding: 0; }
-  .navbar-nav .dropdown-item { color: #CCCDCC; padding: 5px 15px 5px 25px; }
-  .navbar-nav .dropdown-item:hover { background: transparent; color: #F26000; }
+  .navbar-nav .dropdown-item { color: var(--j-text); padding: 5px 15px 5px 25px; }
+  .navbar-nav .dropdown-item:hover { background: transparent; color: var(--j-amber); }
   .navbar-nav { padding-bottom: 8px; }
 }
 
 /* Panels are cards now */
 .card {
-  --bs-card-bg: #fff; --bs-card-border-color: #ddd; --bs-card-border-radius: 4px; --bs-card-inner-border-radius: 3px;
-  --bs-card-spacer-y: 15px; --bs-card-spacer-x: 15px; --bs-card-cap-padding-y: 10px; --bs-card-cap-padding-x: 15px; --bs-card-cap-bg: #f5f5f5;
+  --bs-card-bg: var(--j-box); --bs-card-color: var(--j-text); --bs-card-border-color: var(--j-rule); --bs-card-border-radius: 4px; --bs-card-inner-border-radius: 3px;
+  --bs-card-spacer-y: 15px; --bs-card-spacer-x: 15px; --bs-card-cap-padding-y: 10px; --bs-card-cap-padding-x: 15px; --bs-card-cap-bg: var(--j-stripe);
   margin-bottom: 20px; box-shadow: 0 1px 1px rgba(0, 0, 0, .05);
 }
-.card-header { border-bottom: 1px solid #ddd; }
+.card-header { border-bottom: 1px solid var(--j-rule); }
 .card-title { margin: 0; font-size: 16px; font-weight: 500; text-transform: capitalize; }
 .card-header > .card-title { margin: 0; }
 
-/* Buttons keep the Bootstrap 3 colours and size */
+/* Buttons keep the Bootstrap 3 size; amber for the main action, blue for the others */
 .btn {
   --bs-btn-padding-x: 12px; --bs-btn-padding-y: 6px; --bs-btn-font-size: 14px; --bs-btn-line-height: 1.428571429;
   --bs-btn-border-radius: 4px; --bs-btn-font-weight: 400;
 }
+.btn-primary, .btn-success, .btn-info {
+  --bs-btn-color: var(--j-button-text); --bs-btn-hover-color: var(--j-button-text); --bs-btn-active-color: var(--j-button-text);
+}
+.btn-primary, .btn-success {
+  --bs-btn-bg: var(--j-amber); --bs-btn-border-color: var(--j-amber);
+  --bs-btn-hover-bg: var(--j-amber-hover); --bs-btn-hover-border-color: var(--j-amber-hover);
+  --bs-btn-active-bg: var(--j-amber-hover); --bs-btn-active-border-color: var(--j-amber-hover);
+}
 .btn-info {
-  --bs-btn-color: #fff; --bs-btn-bg: #5bc0de; --bs-btn-border-color: #46b8da;
-  --bs-btn-hover-color: #fff; --bs-btn-hover-bg: #31b0d5; --bs-btn-hover-border-color: #269abc;
-  --bs-btn-active-color: #fff; --bs-btn-active-bg: #31b0d5; --bs-btn-active-border-color: #269abc;
+  --bs-btn-bg: var(--j-blue); --bs-btn-border-color: var(--j-blue);
+  --bs-btn-hover-bg: var(--j-blue-hover); --bs-btn-hover-border-color: var(--j-blue-hover);
+  --bs-btn-active-bg: var(--j-blue-hover); --bs-btn-active-border-color: var(--j-blue-hover);
 }
-.btn-success {
-  --bs-btn-color: #fff; --bs-btn-bg: #5cb85c; --bs-btn-border-color: #4cae4c;
-  --bs-btn-hover-color: #fff; --bs-btn-hover-bg: #449d44; --bs-btn-hover-border-color: #398439;
-  --bs-btn-active-color: #fff; --bs-btn-active-bg: #449d44; --bs-btn-active-border-color: #398439;
-}
-.btn-primary {
-  --bs-btn-color: #fff; --bs-btn-bg: #67696D; --bs-btn-border-color: #5b5c60;
-  --bs-btn-hover-color: #fff; --bs-btn-hover-bg: #4e5053; --bs-btn-hover-border-color: #3d3e40;
-  --bs-btn-active-color: #fff; --bs-btn-active-bg: #4e5053; --bs-btn-active-border-color: #3d3e40;
-}
+/* A button inside an alert keeps its own text colour, not the alert's link colour */
+.alert a.btn { color: var(--j-button-text); }
 
-/* Alerts keep the Bootstrap 3 colours */
+/* Alerts */
 .alert { --bs-alert-padding-x: 15px; --bs-alert-padding-y: 15px; --bs-alert-margin-bottom: 20px; --bs-alert-border-radius: 4px; }
-.alert-info { --bs-alert-bg: #d9edf7; --bs-alert-border-color: #bce8f1; --bs-alert-color: #31708f; --bs-alert-link-color: #245269; }
-.alert-warning { --bs-alert-bg: #fcf8e3; --bs-alert-border-color: #faebcc; --bs-alert-color: #8a6d3b; --bs-alert-link-color: #66512c; }
-.alert-info hr { border-top-color: #a6e1ec; }
-.alert-warning hr { border-top-color: #f7e1b5; }
-.bg-info { background-color: #d9edf7 !important; color: inherit; }
+.alert-info { --bs-alert-bg: var(--j-box); --bs-alert-border-color: var(--j-blue); --bs-alert-color: var(--j-text); --bs-alert-link-color: var(--j-blue); }
+.alert-warning { --bs-alert-bg: #4e3e24; --bs-alert-border-color: #7e5e24; --bs-alert-color: #ecd5b5; --bs-alert-link-color: #fff; }
+.alert-info hr { border-top-color: var(--j-cord); }
+.alert-warning hr { border-top-color: #7e5e24; }
+.bg-info { background-color: var(--j-box) !important; color: inherit; }
 .alert > p, .alert > ul { margin-bottom: 0; }
 .alert > p + p { margin-top: 5px; }
 
