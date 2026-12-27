@@ -1,25 +1,6 @@
-/*
-    Lavish colous are derived from the following image:
-
-    https://trondlossius.no/system/photos/727/original/Screen_Shot_2016-02-28_at_09.13.42.png
-
-    The seven generated colours:
-
-    Bright theme
-
-    #DDDDD9 : body background
-    #C7C6B9 : disabled input & button background, input addon background, nav & tabs & pagination link hover background, jumbotron background
-    #A6A7A6 : disabled link color, input placeholder color, dropdown header color, navbar inverse & link color
-    #837973 : nav tab link hover color
-    #67696D : link color, primary button background, pagination active background, progress bar background, label background, panel heading color
-    #3F4040 : text color, legend color, dropdown link color, panel text color	
-    #3A3E44 : navbar inverse background
-*/
-
-
 /* @group Lightbox/images */
 
-/* mouse over link for orange*/
+/* mouse over link for amber */
 
 p.fancy-paragraph {
     width: 100%;
@@ -53,15 +34,15 @@ div.imageZoom{
 /* Other customisations */
 
 a {
-    color: #86898e;
+    color: var(--j-blue);
 }
 
 a:hover {
-    color: #F26000;
+    color: var(--j-amber);
 }
 
 li.dropdown a:hover, li.dropdown a.dropdown-toggle:hover {
-    color: #F26000;
+    color: var(--j-amber);
 }
 
 /* Reducing container width on large screens */
@@ -94,7 +75,7 @@ h1, h2 {
 }
 
 li.category {
-    background:rgba(58, 62, 68, 0.15);
+    background: var(--j-element);
     border-radius: 5px;
 	padding-left: 1em;
     margin-right: 1em;
