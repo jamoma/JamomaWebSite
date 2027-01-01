@@ -1,7 +1,9 @@
 GEM
   remote: https://rubygems.org/
   specs:
-    RedCloth (4.3.4)
+    RedCloth (4.4.0)
+    RedCloth (4.4.0-arm64-darwin)
+    RedCloth (4.4.0-x86_64-linux-gnu)
     addressable (2.10.0)
       public_suffix (>= 2.0.2, < 8.0)
     adsf (1.5.3)
